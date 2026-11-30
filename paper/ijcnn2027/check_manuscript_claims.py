@@ -98,7 +98,7 @@ def main():
     assert 'figures/three_architecture_trajectories.pdf' in source
     assert 'figures/three_architecture_target_ratios.pdf' in source
     assert 'generated/three_architecture_results' in source
-    assert 'generated/three_architecture_targets' in source
+    assert 'generated/review_m1_m3_targets' in source
     for stale in ('STC is not numerically evaluated', '38.66', '3,000 rounds', 'principal four-benchmark', 'nondominated among the tested mean'):
         assert stale not in source, ('stale headline', stale)
     # The separate calibrated extension replaces historical P20 in the prose.
@@ -165,7 +165,49 @@ def main():
                      'not the theoretical', '11.64', '[-12.79,-10.49]', '[-0.01,0.85]',
                      'cannot establish the conditional expectation', '29.4\\%'):
         assert fragment in source, ('mechanism/theory qualification drift', fragment)
-    print('Validated three-architecture and calibrated participation claims, 72 target contrasts, predictive/target exceptions, historical mechanism boundaries and tuning qualifications')
+    # M1 adds exploratory targets, preserving the original declared panels.
+    late = read('review_m1_m3_late_targets.csv')
+    late_coverage = read('review_m1_m3_late_coverage.csv')
+    assert len(late) == 12 and len(late_coverage) == 15
+    target_tex = (PAPER/'generated/review_m1_m3_targets.tex').read_text()
+    for level in (70, 72, 75):
+        r = next(x for x in late if x['reference'] == 'stc' and float(x['target_percent']) == level)
+        assert r['analysis'] == 'exploratory_post_hoc'
+        assert int(r['common_hits']) == (8 if level == 75 else 10)
+        assert int(r['event_reached']) == (8 if level == 75 else 10)
+        assert int(r['reference_reached']) == 10
+        assert float(r['ratio_ci95_low']) < 1 < float(r['ratio_ci95_high'])
+        value = f"{float(r['saving_percent']):.1f} [{float(r['saving_ci95_low']):.1f}, {float(r['saving_ci95_high']):.1f}]"
+        assert value in target_tex, ('late-target table', level, value)
+    for method, hits in (('event', 8), ('stc', 10), ('ef_topk', 10), ('strom', 0), ('dense', 0)):
+        r = next(x for x in late_coverage if x['method'] == method and float(x['target_percent']) == 75)
+        assert int(r['reached']) == hits
+    ef = next(x for x in late if x['reference'] == 'ef_topk' and float(x['target_percent']) == 75)
+    assert int(ef['common_hits']) == 8 and float(ef['ratio_ci95_high']) < 1
+    assert f"{float(ef['saving_percent']):.1f}\\% [{float(ef['saving_ci95_low']):.1f},{float(ef['saving_ci95_high']):.1f}]" in source
+    # M3 makes the supporting-study settings and experimental unit explicit.
+    protocols = read('review_m1_m3_audit_protocols.csv')
+    assert len(protocols) == 7
+    for row in protocols:
+        if row['study'] == 'alignment':
+            assert int(row['rounds']) == 150 and float(row['init_scale']) == .5
+            assert int(row['reference_images_per_client']) == 6000
+        else:
+            assert int(row['rounds']) == 120 and float(row['init_scale']) == 1
+            assert float(row['threshold']) == (.01 if row['variant'] == 'memoryless_full' else .025)
+    for fragment in ('post-hoc checks of the same frozen histories', 'target attainment is 8/10 versus 10/10',
+                     'All twelve exploratory contrasts', 'eight common-hit pairs',
+                     '150 rounds with', 'initialization scale is 0.5', '6,000 training images per client',
+                     'minimum absolute log-traffic distance', 'training CE as tie breaker',
+                     'memoryless threshold is 0.01', 'seed-level summaries',
+                     'calibrated, matched-traffic operating point'):
+        assert fragment in source, ('M1/M3 qualification', fragment)
+    assert 'generated/review_m1_m3_alignment_table' in source
+    assert 'generated/review_m1_m3_operator_table' in source
+    assert 'generated/p11_alignment_table' not in source
+    assert 'generated/p15_operator_ablation_table' not in source
+    assert '31 independently audited checkpoints' not in source
+    print('Validated 72 predeclared and 12 exploratory target contrasts, predictive/coverage exceptions, supporting-audit protocols and seed-level units')
 
 
 if __name__ == '__main__':

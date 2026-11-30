@@ -32,6 +32,13 @@ At 80%, the STC/Ström cost intervals span no saving; at 87%, ratios are
 conditional on common hits, with censoring and transient crossings explicit.
 Never extend the all-target CIFAR claim to all three architectures.
 
+M1 adds explicitly exploratory ResNet targets 70/72/75% from the same frozen
+histories, without retuning. Event/STC savings are 4.9% [-1.6,11.0],
+1.8% [-4.4,7.7], and -1.9% [-10.0,5.6]. The cost advantage is unresolved.
+At 75%, Event/STC/EF hits are 8/10/10; Ström and Dense have no hits. STC and
+EF ratios use eight common-hit pairs. Keep these post-hoc results distinct
+from the original declared targets and from fixed-horizon final-cost savings.
+
 Do not claim universal predictive dominance, accuracy equivalence, a general
 faster-convergence rate, unconditional convergence, measured energy or latency
 savings, or a field-wide SOTA ranking. Competitive sparse STC development points
@@ -59,6 +66,15 @@ compressed references are 9, 6 and 7. Keep the censoring, transient-target and
 unequal-compute cross-fraction qualifications. This study does not extend the
 all-target result of the two ten-client CIFAR panels to partial participation.
 
+M3 explicitly records the alignment audit's 150 rounds, 31 separately replayed
+checkpoints, full 6,000-image/client reference gradients, initializer scale .5,
+and ten seed-level summary units. The compact-CNN operator audit has 120 rounds
+and initializer scale one. Its memoryless threshold .01 is selected to match
+reference traffic, versus .025 for the reference/subtractive variants. The
+matched-traffic contrast is not described as an unchanged-threshold memory switch.
+Historical audit numbers/accounting remain intact; revised captions/protocols
+and the late-quality tables have a separate 52-input revision freeze.
+
 Use at most ten pages with standard IEEE class and bibliography size. New MLP
 integration blocks are orange through the mlpColor/mlpRev commands; earlier
 blue consolidation edits remain. Set both color commands to empty for a clean
@@ -66,6 +82,8 @@ copy. New participation blocks and table cells are dark green through
 participationColor/participationRev; also empty participationColor for a clean
 copy. Rebuild plots/tables only from committed CSVs. Never modify campaign
 outputs, training drivers or the frozen src/neuromorphicfl inventory.
+M1/M3 changes are purple through qualityAuditColor/qualityAuditRev; also empty
+qualityAuditColor for a clean copy. See M1_M3_REVISION.md for regeneration.
 
 See THREE_ARCHITECTURE_CONSOLIDATION.md for the input freeze, regeneration,
 commit/push and paper synchronization commands.

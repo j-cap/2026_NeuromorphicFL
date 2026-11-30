@@ -28,6 +28,10 @@ are retained in the full research snapshot and declared by original hash under
 `omitted_artifact_extras`; their numerical contents are not rewritten. Complete
 raw-frame accounting audits require that full snapshot. Figure/table and paired
 statistic reproduction uses the included original histories and summaries.
+The M1/M3 revision also includes explicitly post-hoc 70/72/75% ResNet checks,
+coverage for all five methods, supporting-audit protocols and revised table
+fragments. Its input freeze references the included anonymous copies of the
+prior manifests. No new fitting or parameter selection is performed.
 
 The input manifests have an explicit anonymous artifact profile. One historical
 training-only driver and one development report containing a machine-specific

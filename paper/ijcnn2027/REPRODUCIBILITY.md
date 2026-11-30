@@ -19,6 +19,13 @@ green. Regeneration, commit/push and paper synchronization commands are in
 CALIBRATED_PARTICIPATION_INTEGRATION.md. Both standard and anonymous reproduction
 check the new builder and its predictive/target-specific qualifications.
 
+The M1/M3 revision adds build_quality_audit_revision.py: twelve explicitly
+post-hoc higher-accuracy ResNet contrasts, full target coverage, and source-derived
+supporting-study protocol records. Its 52-input freeze preserves the original
+results, previous freezes and unchanged historical table cells. Revised source
+and new target cells are purple. See M1_M3_REVISION.md for the scope and complete
+regeneration/commit/push commands. The original predeclared targets remain intact.
+
 # IJCNN reproducibility guide
 
 This guide distinguishes two reproducibility levels. The submission gate uses

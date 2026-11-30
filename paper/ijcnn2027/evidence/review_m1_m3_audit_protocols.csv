@@ -1,0 +1,8 @@
+study,variant,dataset,architecture,rounds,local_steps,local_lr,regularization,batch_size,threshold,quantum0,quantum_exponent,quantum_scale,leakage,init_scale,clients,seeds,checkpoint_stride,checkpoints_per_seed,reference_images_per_client,development_seed,selection_rule
+alignment,iid_E1,Fashion-MNIST,MLP,150,1,0.1,0.0001,32,0.025,0.005,0.1,100,0.999,0.5,10,10,5,31,6000,,historical_frozen_setting_only_regime_and_local_steps_varied
+alignment,iid_E5,Fashion-MNIST,MLP,150,5,0.1,0.0001,32,0.025,0.005,0.1,100,0.999,0.5,10,10,5,31,6000,,historical_frozen_setting_only_regime_and_local_steps_varied
+alignment,strong_E1,Fashion-MNIST,MLP,150,1,0.1,0.0001,32,0.025,0.005,0.1,100,0.999,0.5,10,10,5,31,6000,,historical_frozen_setting_only_regime_and_local_steps_varied
+alignment,strong_E5,Fashion-MNIST,MLP,150,5,0.1,0.0001,32,0.025,0.005,0.1,100,0.999,0.5,10,10,5,31,6000,,historical_frozen_setting_only_regime_and_local_steps_varied
+operator,persistent_full,CIFAR-10,compact_CNN,120,5,0.05,0.0005,32,0.025,0.005,0.2,100,0.999,1,10,10,,,,2400,minimum absolute log-traffic distance to the frozen Event-FedAvg development run within each ablation family; final_train_ce breaks ties
+operator,memoryless_full,CIFAR-10,compact_CNN,120,5,0.05,0.0005,32,0.01,0.005,0.2,100,0.999,1,10,10,,,,2400,minimum absolute log-traffic distance to the frozen Event-FedAvg development run within each ablation family; final_train_ce breaks ties
+operator,persistent_subtractive,CIFAR-10,compact_CNN,120,5,0.05,0.0005,32,0.025,0.005,0.2,100,0.999,1,10,10,,,,2400,minimum absolute log-traffic distance to the frozen Event-FedAvg development run within each ablation family; final_train_ce breaks ties

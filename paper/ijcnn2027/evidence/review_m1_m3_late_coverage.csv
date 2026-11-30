@@ -1,0 +1,16 @@
+analysis,panel,method,target_percent,n_total,reached,final_at_or_above,missed_seeds
+exploratory_post_hoc,resnet14,event,70,10,10,10,
+exploratory_post_hoc,resnet14,strom,70,10,10,10,
+exploratory_post_hoc,resnet14,stc,70,10,10,10,
+exploratory_post_hoc,resnet14,ef_topk,70,10,10,10,
+exploratory_post_hoc,resnet14,dense,70,10,3,3,7300;7500;7600;7700;7800;7900;8000
+exploratory_post_hoc,resnet14,event,72,10,10,10,
+exploratory_post_hoc,resnet14,strom,72,10,9,9,7500
+exploratory_post_hoc,resnet14,stc,72,10,10,10,
+exploratory_post_hoc,resnet14,ef_topk,72,10,10,10,
+exploratory_post_hoc,resnet14,dense,72,10,0,0,7100;7200;7300;7400;7500;7600;7700;7800;7900;8000
+exploratory_post_hoc,resnet14,event,75,10,8,7,7400;7700
+exploratory_post_hoc,resnet14,strom,75,10,0,0,7100;7200;7300;7400;7500;7600;7700;7800;7900;8000
+exploratory_post_hoc,resnet14,stc,75,10,10,9,
+exploratory_post_hoc,resnet14,ef_topk,75,10,10,10,
+exploratory_post_hoc,resnet14,dense,75,10,0,0,7100;7200;7300;7400;7500;7600;7700;7800;7900;8000

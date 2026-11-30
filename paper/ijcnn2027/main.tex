@@ -44,6 +44,11 @@
 \definecolor{participationgreen}{RGB}{0,110,80}
 \newcommand{\participationColor}{\color{participationgreen}}
 \newcommand{\participationRev}[1]{{\participationColor #1}}
+% M1/M3 review revision: new/rewritten manuscript material is purple.
+% Also empty \qualityAuditColor when preparing a clean submission copy.
+\definecolor{qualityauditpurple}{RGB}{115,35,145}
+\newcommand{\qualityAuditColor}{\color{qualityauditpurple}}
+\newcommand{\qualityAuditRev}[1]{{\qualityAuditColor #1}}
 \newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
 \newtheorem{algorithm}{Algorithm}
@@ -80,10 +85,10 @@ three architectures on CIFAR-10 and Fashion-MNIST over ten paired seeds against
 dataset- and architecture-calibrated Dense FedAvg, STC, Str\"om-style residual
 pulses, and EF-TopK. Event-FedAvg has the lowest final bidirectional unicast
 cost among the five selected operating points on all three architectures.
-At the declared middle accuracy targets, it saves 57.8\% and 23.4\% of traffic
-versus STC on the two CIFAR-10 models and 17.6\% on the Fashion-MNIST MLP.
-The MLP attains $86.94\pm0.18\%$ with 0.497~Gbit, versus
-$86.98\pm0.19\%$ with 0.796~Gbit for STC. Final ResNet accuracy favors STC
+\qualityAuditRev{At the predeclared 50\% CIFAR-10 targets, it saves 57.8\%
+and 23.4\% versus STC; at 85\% on Fashion-MNIST it saves 17.6\%.
+Exploratory ResNet checks at 70\%, 72\% and 75\% do not resolve a cost saving
+over STC; at 75\%, target attainment is 8/10 versus 10/10.} Final ResNet accuracy favors STC
 and EF-TopK in mean; residual pulses use less traffic to the MLP's 85\% target.
 \participationRev{A separate 50-client study extends the final traffic advantage
 to partial participation with exact catch-up. The evidence supports
@@ -139,8 +144,9 @@ Fashion-MNIST with conservative unicast accounting. Event-FedAvg uses the least
 total communication at each selected final operating point. Paired costs to
 declared accuracy targets quantify when this advantage holds during training;
 the MLP also identifies a target at which residual pulses are cheaper.
-Final accuracy and test loss remain visible alongside cost, and a controlled
-mechanism audit supports persistence at one operating point.
+Final accuracy and test loss remain visible alongside cost, and
+\qualityAuditRev{a traffic-matched operator audit supports persistence at its
+historical operating point.}
 \participationRev{A 50-client extension tests whether the calibrated protocols
 retain their communication advantage under intermittent participation.}
 Figure~\ref{fig:event-fedavg-method} summarizes the protocol.}
@@ -659,8 +665,6 @@ seeds, or tasks. Because we neither estimate global $L$ nor audit every round,
 these quantities diagnose the theorem's mechanism rather than certify its
 numerical bound.}
 
-\input{generated/p11_alignment_table}
-
 \section{Experimental Protocol}
 \label{sec:experiments}
 
@@ -754,6 +758,26 @@ paired seeds, summarized geometrically, and assigned descriptive unadjusted
 means and sample SDs. Both test sets have been inspected in prior studies;
 new seeds are fresh runs, not a new untouched dataset.}
 
+\qualityAuditRev{ResNet targets 70\%, 72\% and 75\% are post-hoc checks of the
+same frozen histories, using identical crossing and interval rules without retuning.}
+
+\qualityAuditRev{\textbf{Supporting audits.}
+Both audits use ten clients and ten paired seeds. The Fashion-MNIST alignment
+study runs 150 rounds with $(\vartheta,q_0,\alpha)=(0.025,0.005,0.1)$,
+$\rho=0.999$ and $r_0=100$, varying IID/strong non-IID partitions and
+$E\in\{1,5\}$. Its initialization scale is 0.5; full gradients use all
+6,000 training images per client. The compact-CNN operator study runs
+120 rounds with $(\vartheta,q_0,\alpha)=(0.025,0.005,0.2)$, the same
+$\rho,r_0$, $E=5$ and initialization scale one. Other local-learning settings
+follow the corresponding dataset above. Variant thresholds are selected on
+development partition 2400 by minimum absolute log-traffic distance to the
+reference, with training CE as tie breaker. The selected memoryless threshold
+is 0.01; the full-reset reference and subtractive variant use 0.025.
+These historical audits retain their original accounting, separate from the
+calibrated full-horizon panels.}
+
+\input{generated/review_m1_m3_alignment_table}
+
 \participationRev{\textbf{Participation robustness.}
 A separate compact-CNN study transfers all five calibrated settings unchanged
 to 50 clients, with 50, 10 or 5 selected uniformly without replacement per round.
@@ -795,12 +819,12 @@ are conditional on these hits. The MLP's 85\% Str\"om ratio exceeds one.}}
 \label{fig:calibrated-targets}
 \end{figure*}
 
-\input{generated/three_architecture_targets}
+\input{generated/review_m1_m3_targets}
 
 \section{Results and Discussion}
 \label{sec:results}
 
-\mlpRev{\textbf{Communication to declared predictive accuracy.}
+\mlpRev{\qualityAuditRev{\textbf{Communication to predeclared accuracy targets.}}
 Event-FedAvg has lower paired geometric-mean unicast cost than every comparator
 at each declared target on both CIFAR architectures (Fig.~\ref{fig:calibrated-targets}).
 At 50\% accuracy, every method succeeds on all ten seeds.
@@ -811,8 +835,17 @@ On ResNet-14, the corresponding savings are 23.4\%, 65.4\%, 51.4\%, and 98.3\%
 50\% target pair against all four references in both panels.
 The same direction holds at 45\% and 55\% in paired mean cost;
 ResNet STC at 55\% has nine individual cost wins out of ten.
-The benefit is therefore reproducible across the declared targets and is not
-an artifact of choosing one favorable crossing after inspection.}
+\qualityAuditRev{These predeclared targets span intermediate-to-late compact-CNN
+quality but an earlier phase of ResNet learning; their advantage is target-specific.}}
+
+\qualityAuditRev{\textbf{Later-quality ResNet checks.}
+All three post-hoc STC cost-saving intervals span zero
+(Table~\ref{tab:calibrated-targets}). At 75\%, Event has 8/10 hits versus
+10/10 for STC and EF-TopK; Str\"om and Dense do not reach it. Against STC the conditional saving
+is $-1.9\%$ [$-10.0,5.6$], whereas Event saves 49.2\% [46.0,52.2] versus
+EF-TopK on eight common-hit pairs. All twelve exploratory contrasts and coverage
+counts accompany the artifact. Final traffic and cost at common higher accuracy
+are therefore distinct comparisons.}
 
 \mlpRev{On the MLP, all methods reach 80\% and 85\% in every run.
 At 85\%, Event saves 17.6\% [11.9,22.8] versus STC, 93.3\% versus EF-TopK,
@@ -826,12 +859,9 @@ Only three Event runs finish at or above 87\%; first crossings can be transient
 for every family. The conditional high-target ratios are therefore read
 alongside coverage and fixed-horizon quality.}
 
-\coreRev{This result primarily concerns message cost rather than a universal
-reduction in training rounds. Against ResNet STC at 50\%, Event crosses at the
-same saved round in nine pairs and earlier in one; their mean first crossings
-are rounds 306 and 312. Exact support and aggregate transport reduce the bits
-needed for those updates. We therefore describe improved communication to
-predictive quality rather than a general faster-convergence rate.}
+\qualityAuditRev{At the predeclared 50\% ResNet target, Event and STC cross
+at the same saved round in nine pairs and Event is earlier in one (mean rounds
+306/312). The saving concerns message cost, not a general faster-convergence rate.}
 
 \mlpRev{\textbf{Final operating points and predictive tradeoffs.}
 Event has the lowest final unicast cost in all three panels and in every
@@ -924,104 +954,77 @@ under 10\% participation, Event, Str\"om, STC, EF-TopK and Dense succeed in
 The artifact reports all targets, common-hit denominators, censored runs and
 the unresolved 20\% Str\"om comparison at 45\% accuracy.}
 
-\textbf{Mechanism audit.}
-\reviewrev{Ten paired seeds isolate cross-round memory and reset
-at the original 120-round operating point.}
+\qualityAuditRev{\textbf{Traffic-matched operator audit.}
+Table~\ref{tab:operator-ablation} compares the historical reference with variants
+calibrated to similar traffic.}
 
-\input{generated/p15_operator_ablation_table}
+\input{generated/review_m1_m3_operator_table}
 
-\reviewrev{Table~\ref{tab:operator-ablation} asks whether the temporal state or
-reset rule explains the selected operating point.} Removing cross-round memory
-reduces paired accuracy by $11.64$ points, with a 95\% confidence interval of
+\qualityAuditRev{The separately calibrated memoryless variant loses $11.64$
+accuracy points, with a 95\% interval of
 $[-12.79,-10.49]$ points and a loss on every seed, although traffic is $3.3\%$
-lower. Persistent accumulation therefore contributes information beyond event
-rate control in this audit. Subtractive reset changes accuracy by only $+0.42$
+lower. This supports persistence at the calibrated, matched-traffic operating point.}
+Subtractive reset changes accuracy by only $+0.42$
 points, with a 95\% confidence interval of $[-0.01,0.85]$ points, while using
-$4.1\%$ more traffic. Thus the experiment identifies persistence as the
-important mechanism at this operating point. It does not establish predictive
+$4.1\%$ more traffic. It does not establish predictive
 superiority of full reset. We retain full reset because it defines the tested
 operator and yields the bounded-state invariant and disjoint blocks used in
 the analysis.
 
-\reviewrev{Table~\ref{tab:alignment-factorial} reports ten seeds
-and 31 independently audited checkpoints per seed.
-The displayed $\widehat\kappa_{\mathcal A}$ is the realized
-trajectory ratio in~\eqref{eq:empirical-alignment-ratio},
-not the theoretical $\kappa$ or a bound on it.}
-
-\reviewrev{Across the four audited conditions,
-$96.1$--$99.0\%$ of emitted aggregates have positive first-order
-alignment, but the fraction of objective decreases falls to
-$69.7\%$ under strong non-IID data with five local steps.
-Thus favorable sampled alignment is not sufficient for actual
-descent. At the exploratory reference $\kappa_0=8$, the
-reported $\widehat{\mathcal D}_{\mathcal A}$ and
-$\widehat{\mathcal V}_{\mathcal A}$ diagnose, respectively,
-sampled alignment shortfall and event curvature.
-A post-hoc sensitivity check over $\kappa_0\in\{4,8,12\}$
-gives $75.2$--$95.5\%$ zero-defect checkpoints and
+\qualityAuditRev{\textbf{Alignment audit.}
+Table~\ref{tab:alignment-factorial} reports variation across ten seed-level summaries;
+$\widehat\kappa_{\mathcal A}$ is a realized ratio, not the theoretical $\kappa$.
+Although $96.1$--$99.0\%$ of aggregates align positively, only $69.7\%$ decrease
+the objective under strong non-IID data with five local steps. Positive alignment
+without descent occurs at $29.4\%$ of these checkpoints, versus $0.0\%$ for
+IID data with one local step. At exploratory $\kappa_0=8$,
+$\widehat{\mathcal D}_{\mathcal A}$ and $\widehat{\mathcal V}_{\mathcal A}$
+summarize sampled defect and curvature. Varying $\kappa_0\in\{4,8,12\}$ gives
+$75.2$--$95.5\%$ zero-defect checkpoints and
 $\widehat{\mathcal D}_{\mathcal A}=0.020$--$0.073$.
-Neither these finite sampled ratios nor positive realized
-alignment validate the conditional expectation
-in~\eqref{eq:alignment-assumption-paper} or yield a numerical
-certificate without a global smoothness bound.}
-
-\reviewrev{A retrospective theory-to-trajectory audit makes this
-distinction quantitative: positive alignment without an objective
-decrease occurs at $29.4\%$ of the sampled strong-non-IID,
-five-local-step checkpoints, versus $0.0\%$ for IID data with one
-local step. Across the four conditions, mean realized curvature
-remainders increase with the sampled event-scale diagnostic.
-These associations motivate retaining both terms in
-\eqref{eq:stationarity}, but do not certify its conditional
-expectation or a global smoothness bound. \participationRev{Per-seed contrasts
-and the diagnostic plot accompany the artifact.}}
+The artifact reports the per-seed contrasts and association between realized
+curvature and its event-scale diagnostic. These observations motivate both
+terms in~\eqref{eq:stationarity}; they neither establish the conditional
+expectation nor certify a numerical bound without global $L$.}
 
 
 
 \section{Limitations}
 \label{sec:limitations}
 
-\mlpRev{The primary evidence comprises three architectures on two datasets, ten
-synchronous clients, and one development partition per architecture. Each
-method is tuned for its dataset/model, with a common bounded development budget
-on ResNet and the MLP; historical compact-CNN selection rules differ. Ten paired seeds
-measure run variation, not hyperparameter-selection uncertainty or simultaneous
-inference. STC and EF-TopK select the largest screened ResNet gain, four, so the
-bounded search need not contain their optima. The selected configurations do
-not characterize complete communication--quality frontiers. Broader datasets and model families remain
-to be evaluated under this common calibration protocol. The targets are sampled finite-training
-crossings and can be transient; the MLP's 85\% Str\"om comparison also shows
-that Event's final-cost lead need not hold at every target.
-The theorem assumes aggregate alignment and
-does not establish an unconditional convergence rate. \participationRev{The
-mechanism audit retains its original setting. The 50-client study transfers
-the compact-CNN calibrations without retuning and does not establish optimal
-partial-participation configurations or equal-compute cross-fraction rankings.}
-All communication
-costs describe serialized payload accounting; network latency, loss, transport
-headers and hardware energy are not measured.}
+\qualityAuditRev{The primary panels use ten synchronous clients and one
+development partition per architecture. Each method is calibrated for its
+dataset/model; ResNet and MLP budgets are matched, whereas historical
+compact-CNN selection rules differ. Ten paired seeds quantify run variation,
+not selection uncertainty or simultaneous inference. STC and EF-TopK select
+the largest screened ResNet gain, four; their optima may lie outside the grid.
+The selected points do not characterize complete communication--quality
+frontiers. Broader datasets and model families remain to be evaluated.
+Target crossings can be transient. The MLP's 85\% Str\"om exception and
+exploratory higher-accuracy ResNet checks limit target-cost claims.
+The theorem assumes aggregate alignment and does not establish an unconditional
+convergence rate. Supporting audits retain their historical settings.
+The 50-client study transfers compact-CNN calibrations without retuning;
+it establishes neither optimal partial-participation configurations nor
+equal-compute cross-fraction rankings. Payload accounting excludes network
+latency, loss, transport headers and hardware energy.}
 
 % Keep the heading with its paragraph after the expanded comparison table.
 \Needspace{4\baselineskip}
 \section{Conclusion}
 \label{sec:conclusion}
 
-\mlpRev{Event-FedAvg combines persistent leaky evidence, full reset, signed
+\qualityAuditRev{Event-FedAvg combines persistent leaky evidence, full reset, signed
 coordinate events, independent server quanta, and exact aggregate transport.
 Across three architectures on two datasets, it uses the least final total
 unicast communication among the five development-calibrated operating points.
-The Fashion-MNIST MLP confirms a 37.6\% final saving versus STC at competitive
-predictive quality; its accuracy interval does not establish equivalence.
-Cost to declared targets strengthens the CIFAR result and identifies an MLP
-target at which residual pulses are cheaper. Higher mean ResNet accuracy for
-STC and EF-TopK remains an explicit tradeoff. \participationRev{With 50 clients,
-the final traffic advantage persists at 20\% and 10\% participation after
-charging exact catch-up, with unresolved paired accuracy differences against
-the compressed references.} The contribution is therefore a
-communication-efficient synchronous protocol supported by calibrated comparisons.
-State and event-budget bounds characterize the encoder; optimization bounds
-remain conditional on aggregate alignment.}
+This advantage persists with 50 clients at 20\% and 10\% participation after
+charging exact catch-up. Quality-specific tradeoffs remain: residual pulses
+are cheaper at the MLP's 85\% target; later ResNet checks leave STC cost
+differences unresolved, with lower Event attainment at 75\%; and STC and
+EF-TopK have higher mean final ResNet accuracy. State and event-budget bounds
+characterize the encoder; optimization bounds remain conditional on aggregate
+alignment.}
 
 \begin{samepage}
 \section*{Acknowledgment}

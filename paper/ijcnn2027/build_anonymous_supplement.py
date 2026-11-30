@@ -57,9 +57,11 @@ def selected_files() -> set[Path]:
         "paper/ijcnn2027/build_calibrated_core.py",
         "paper/ijcnn2027/build_three_architecture.py",
         "paper/ijcnn2027/build_calibrated_participation.py",
+        "paper/ijcnn2027/build_quality_audit_revision.py",
         "paper/ijcnn2027/evidence/calibrated_core_freeze.json",
         "paper/ijcnn2027/evidence/three_architecture_freeze.json",
         "paper/ijcnn2027/evidence/calibrated_participation_freeze.json",
+        "paper/ijcnn2027/evidence/review_m1_m3_freeze.json",
         "paper/ijcnn2027/build_alignment_factorial.py",
         "paper/ijcnn2027/check_manuscript_claims.py",
         "paper/ijcnn2027/check_theory_contract.py",
@@ -73,7 +75,7 @@ def selected_files() -> set[Path]:
     # contains an identifying repository name in its help examples; it is not
     # required by any builder. Preserve that omission explicitly in the archive
     # freeze rather than rewriting a frozen scientific source.
-    for name in ("calibrated_core_freeze.json", "three_architecture_freeze.json", "calibrated_participation_freeze.json"):
+    for name in ("calibrated_core_freeze.json", "three_architecture_freeze.json", "calibrated_participation_freeze.json", "review_m1_m3_freeze.json"):
         freeze = json.loads((PAPER / "evidence" / name).read_text())
         for relative in freeze["files"]:
             if not omitted_from_profile(name, relative):
@@ -156,7 +158,7 @@ def write_member(archive: zipfile.ZipFile, name: str, content: bytes) -> None:
 def anonymous_freezes() -> dict[Path, bytes]:
     """Declare omitted identifying extras without rewriting scientific inputs."""
     output = {}
-    for name in ("calibrated_core_freeze.json", "three_architecture_freeze.json", "calibrated_participation_freeze.json"):
+    for name in ("calibrated_core_freeze.json", "three_architecture_freeze.json", "calibrated_participation_freeze.json", "review_m1_m3_freeze.json"):
         path = PAPER / "evidence" / name
         manifest = json.loads(path.read_text())
         manifest["artifact_profile"] = "anonymous_output_reproduction"
@@ -166,10 +168,10 @@ def anonymous_freezes() -> dict[Path, bytes]:
         }
         # The third-panel freeze includes the previous manifest itself.
         # Its artifact-profile hash must describe the copy actually shipped.
-        previous = PAPER / "evidence/calibrated_core_freeze.json"
-        previous_name = previous.relative_to(REPO).as_posix()
-        if previous_name in manifest["files"]:
-            manifest["files"][previous_name] = hashlib.sha256(output[previous]).hexdigest()
+        for previous, profile in output.items():
+            previous_name = previous.relative_to(REPO).as_posix()
+            if previous_name in manifest["files"]:
+                manifest["files"][previous_name] = hashlib.sha256(profile).hexdigest()
         output[path] = (json.dumps(manifest, indent=2) + "\n").encode()
     return output
 
