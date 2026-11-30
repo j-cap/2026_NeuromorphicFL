@@ -37,6 +37,10 @@ complete proofs, the historical alignment protocol/table and diagnostic
 interpretation. The main paper retains concise encoder/communication bounds.
 The relocation contract checks that the reviewed mathematical body and audit
 discussion are preserved; smoothness and expected alignment remain assumptions.
+The publication overview in Figure 1 also includes its native editable draw.io
+master, deterministic vector-PDF/PNG exporter and both exports. Its diagrams
+distinguish local encoder state from the model-synchronization loop. The
+reproduction commands check these exports without loading experiment data.
 
 The input manifests have an explicit anonymous artifact profile. One historical
 training-only driver and one development report containing a machine-specific

@@ -100,6 +100,8 @@ def main():
     ):
         assert fragment in source, ('missing MLP qualification', fragment)
     assert 'figures/three_architecture_trajectories.pdf' in source
+    assert 'figures/event_fedavg_overview.pdf' in source
+    assert 'figures/three_architecture_protocol.pdf' not in source
     assert 'figures/three_architecture_target_ratios.pdf' in source
     assert 'generated/three_architecture_results' in source
     assert 'generated/review_m1_m3_targets' in source

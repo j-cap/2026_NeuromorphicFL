@@ -96,6 +96,13 @@ purple M1/M3 changes. Also empty analysisColor for clean main and supplement
 copies. The relocation contract preserves the original analysis body (apart
 from its local results cross-reference) and alignment discussion by checksum.
 See M2_ANALYSIS_SUPPLEMENT.md for the document structure and compile commands.
+Figure 1 now uses figures/event_fedavg_overview.pdf and its native editable
+draw.io master. build_protocol_overview.py exports that master without reading
+experiment results; earlier protocol drawings/builders remain archived intact.
+The diagram distinguishes persistent client memory, model synchronization,
+pre-threshold weighting, the independent quantum and exact aggregate downlink.
+Its revised caption uses crimson markup. See FIGURE1_REDESIGN.md for export,
+commit/push and paper synchronization commands.
 
 See THREE_ARCHITECTURE_CONSOLIDATION.md for the input freeze, regeneration,
 commit/push and paper synchronization commands.

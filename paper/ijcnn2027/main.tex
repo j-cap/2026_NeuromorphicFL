@@ -251,12 +251,14 @@ conventional model.}
 
 \begin{figure*}[!t]
  \centering
- \includegraphics[width=.98\textwidth]{figures/three_architecture_protocol.pdf}
- \caption{\mlpRev{The synchronous Event-FedAvg protocol. Thresholding and full
- reset generate client pulses; lossless support coding reduces upload cost.
- The server applies its independent quantum and returns an exact aggregate
- representation, including floating-point fidelity corrections when required.
- Clients start the next round from the same server model.}}
+ \includegraphics[width=\textwidth]{figures/event_fedavg_overview.pdf}
+ \caption{\analysisRev{Full-participation Event-FedAvg within synchronous rounds.
+ Dashed arrows carry local encoder memory; the lower loop synchronizes model
+ parameters. Local SGD drives the leaky, full-reset encoder, and the uplink
+ encodes pulse indices and signs losslessly. The server aggregates before
+ applying its independent quantum. The downlink chooses aggregate counts with
+ float32 fidelity corrections or exact ordered pulses, reproducing the server
+ update on every client.}}
  \label{fig:event-fedavg-method}
 \end{figure*}
 

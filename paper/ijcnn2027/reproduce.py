@@ -145,6 +145,7 @@ def main() -> None:
         run(sys.executable, str(PAPER / "build_three_architecture.py"))
         run(sys.executable, str(PAPER / "build_calibrated_participation.py"))
         run(sys.executable, str(PAPER / "build_quality_audit_revision.py"))
+        run(sys.executable, str(PAPER / "build_protocol_overview.py"))
 
     run(sys.executable, str(PAPER / "build_evidence.py"), "--check")
     run(sys.executable, str(PAPER / "build_visuals.py"), "--check")
@@ -153,6 +154,7 @@ def main() -> None:
     run(sys.executable, str(PAPER / "build_three_architecture.py"), "--check")
     run(sys.executable, str(PAPER / "build_calibrated_participation.py"), "--check")
     run(sys.executable, str(PAPER / "build_quality_audit_revision.py"), "--check")
+    run(sys.executable, str(PAPER / "build_protocol_overview.py"), "--check")
     run(sys.executable, str(PAPER / "check_manuscript_claims.py"))
     run(sys.executable, str(PAPER / "check_theory_contract.py"))
     run(sys.executable, str(REPO / ".github" / "scripts" / "check_actions_policy.py"))

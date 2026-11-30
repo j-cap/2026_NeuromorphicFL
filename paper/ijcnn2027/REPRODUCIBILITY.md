@@ -34,6 +34,13 @@ cross-reference to change. Both standard and anonymous checks include the new
 source files; reproduce.py --compile builds and validates both documents.
 New/reworked M2 text is crimson. See M2_ANALYSIS_SUPPLEMENT.md for details.
 
+Figure 1 is exported by build_protocol_overview.py from the native editable
+figures/event_fedavg_overview.drawio master. Both PDF and PNG exports are
+checked byte for byte, with font-size and label-fit validation. No numerical
+campaign input is read or modified. Earlier protocol drawings and builders
+remain unchanged. Standard and anonymous reproduction include the new diagram;
+FIGURE1_REDESIGN.md supplies export and commit/push commands.
+
 # IJCNN reproducibility guide
 
 This guide distinguishes two reproducibility levels. The submission gate uses

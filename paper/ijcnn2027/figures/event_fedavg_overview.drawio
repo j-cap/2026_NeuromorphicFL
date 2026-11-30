@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="event-fedavg-publication-overview" name="Event-FedAvg protocol">
+    <mxGraphModel dx="1020" dy="392" grid="1" gridSize="2" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="510" pageHeight="196" math="1" shadow="0">
+      <root>
+        <mxCell id="0" value="" />
+        <mxCell id="1" parent="0" value="" />
+        <mxCell id="data" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=0.8;arcSize=8;">
+          <mxGeometry x="30" y="22" width="84" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sgd" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f9fa;strokeColor=#60707d;strokeWidth=0.8;arcSize=8;">
+          <mxGeometry x="30" y="64" width="84" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="encoder" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#edf4f9;strokeColor=#24577c;strokeWidth=0.8;arcSize=8;">
+          <mxGeometry x="140" y="64" width="178" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="memory" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f8fb;strokeColor=#24577c;strokeWidth=0.8;arcSize=8;">
+          <mxGeometry x="174" y="22" width="116" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="quantum" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f8f6;strokeColor=#28665e;strokeWidth=0.8;arcSize=8;">
+          <mxGeometry x="382" y="22" width="124" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="server" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#edf6f3;strokeColor=#28665e;strokeWidth=0.8;arcSize=8;">
+          <mxGeometry x="382" y="64" width="124" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="coder" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f9fa;strokeColor=#60707d;strokeWidth=0.8;arcSize=8;">
+          <mxGeometry x="382" y="147" width="124" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="sync" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f9fa;strokeColor=#60707d;strokeWidth=0.8;arcSize=8;">
+          <mxGeometry x="30" y="147" width="123" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="client_heading" value="CLIENT \(i=1,\ldots,M\)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9.5;fontColor=#253442;fontStyle=1;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30.0" y="3.5" width="288" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="server_heading" value="SERVER" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9.5;fontColor=#253442;fontStyle=1;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="382.0" y="3.5" width="124" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="data_title" value="Local data" vertex="1" parent="data" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=8.5;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="2.0" y="0.5" width="80" height="11" as="geometry" />
+        </mxCell>
+        <mxCell id="data_symbol" value="\(\mathcal{D}_i\)" vertex="1" parent="data" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=10;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="2.0" y="11.5" width="80" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="sgd_title" value="Local SGD" vertex="1" parent="sgd" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9.3;fontColor=#253442;fontStyle=1;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="3.0" y="5.0" width="78" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="sgd_model" value="start from \(\boldsymbol{w}^r\)" vertex="1" parent="sgd" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="3.0" y="21.5" width="78" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="sgd_steps" value="\(E_r\) local steps" vertex="1" parent="sgd" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="3.0" y="39.5" width="78" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="encoder_title" value="Leaky event encoder" vertex="1" parent="encoder" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9.3;fontColor=#24577c;fontStyle=1;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="5.0" y="5.0" width="168" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="evidence" value="\(\widetilde{\boldsymbol{z}}_i^r=\rho_r\boldsymbol{z}_i^r+(p_i/\eta_r)\boldsymbol{\delta}_i^r\)" vertex="1" parent="encoder" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=10;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="5.0" y="18.0" width="168" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="firing" value="\(c_{ij}^r=\mathrm{sign}(\widetilde{z}_{ij}^r)\mathbf{1}_{\{|\widetilde{z}_{ij}^r|\geq\vartheta\}}\)" vertex="1" parent="encoder" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9.5;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="5.0" y="35.0" width="168" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="reset" value="\(z_{ij}^{r+1}=(1-|c_{ij}^r|)\widetilde{z}_{ij}^r\)" vertex="1" parent="encoder" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=10;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="5.0" y="51.0" width="168" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="memory_title" value="Stored encoder state" vertex="1" parent="memory" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9;fontColor=#24577c;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="4.0" y="7.0" width="108" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="state_read" value="\(\boldsymbol{z}_i^r\)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9;fontColor=#24577c;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="170.0" y="50.5" width="30" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="state_write" value="\(\boldsymbol{z}_i^{r+1}\)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9;fontColor=#24577c;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="281.0" y="50.5" width="34" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="quantum_title" value="Model quantum \(q_r\)" vertex="1" parent="quantum" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9;fontColor=#28665e;fontStyle=1;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="3.0" y="3.5" width="118" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="quantum_note" value="independent of \(\vartheta\)" vertex="1" parent="quantum" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=8;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="3.0" y="16.0" width="118" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="server_title" value="Aggregate and update" vertex="1" parent="server" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9;fontColor=#28665e;fontStyle=1;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="3.0" y="5.0" width="118" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="aggregate" value="\(\boldsymbol{C}^r=\sum_{i=1}^M\boldsymbol{c}_i^r\)" vertex="1" parent="server" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=10.5;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="3.0" y="20.0" width="118" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="update" value="\(\boldsymbol{w}^{r+1}=\boldsymbol{w}^r+q_r\boldsymbol{C}^r\)" vertex="1" parent="server" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=10;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="3.0" y="43.0" width="118" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="coder_title" value="Exact downlink coding" vertex="1" parent="coder" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=8.7;fontColor=#253442;fontStyle=1;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="3.0" y="3.0" width="118" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="corrections" value="Counts + float32 corrections" vertex="1" parent="coder" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=8;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="3.0" y="16.0" width="118" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="fallback" value="or exact ordered pulses" vertex="1" parent="coder" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=8;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="3.0" y="29.0" width="118" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="sync_title" value="Synchronized model" vertex="1" parent="sync" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=9;fontColor=#253442;fontStyle=1;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="4.0" y="4.0" width="115" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="sync_model" value="\(\boldsymbol{w}_{i,0}^{r+1}=\boldsymbol{w}^{r+1}\)" vertex="1" parent="sync" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=10;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="4.0" y="20.0" width="115" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="delta" value="\(\boldsymbol{\delta}_i^r\)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=10;fontColor=#253442;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="115.0" y="78.0" width="24" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="uplink_title" value="Uplink" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=8.5;fontColor=#24577c;fontStyle=1;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="320.0" y="73.0" width="60" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="uplink_payload" value="Coded indices" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=8;fontColor=#24577c;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="319.5" y="104" width="61" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="downlink_title" value="Exact downlink to all clients" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=8.5;fontColor=#28665e;fontStyle=0;rotation=0;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="158.5" y="148.0" width="218" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="next_round" value="Next round" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=8;fontColor=#60707d;fontStyle=0;rotation=90;resizable=1;strokeColor=none;fillColor=none;">
+          <mxGeometry x="-24.0" y="117.5" width="62" height="11" as="geometry" />
+        </mxCell>
+        <mxCell id="data_input" edge="1" parent="1" source="data" target="sgd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.05;strokeColor=#60707d;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="local_delta" edge="1" parent="1" source="sgd" target="encoder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.05;strokeColor=#60707d;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="state_read_edge" edge="1" parent="1" source="memory" target="encoder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.05;strokeColor=#24577c;dashed=1;exitX=0.22413793103448276;exitY=1;entryX=0.33707865168539325;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="state_write_edge" edge="1" parent="1" source="encoder" target="memory" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.05;strokeColor=#24577c;dashed=1;exitX=0.75;exitY=0;entryX=0.8577586206896551;entryY=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="quantum_input" edge="1" parent="1" source="quantum" target="server" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.05;strokeColor=#28665e;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uplink" edge="1" parent="1" source="encoder" target="server" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.05;strokeColor=#24577c;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="server_to_coder" edge="1" parent="1" source="server" target="coder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.05;strokeColor=#28665e;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="downlink" edge="1" parent="1" source="coder" target="sync" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.05;strokeColor=#28665e;dashed=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="next_round_edge" edge="1" parent="1" source="sync" target="sgd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.05;strokeColor=#60707d;dashed=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="16" y="168" />
+              <mxPoint x="16" y="98" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uplink_signs" value="+ signs" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=8;fontColor=#24577c;strokeColor=none;fillColor=none;">
+          <mxGeometry x="319.5" y="117" width="61" height="12" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -13,6 +13,7 @@ on:
       - 'paper/ijcnn2027/build_visuals.py'
       - 'paper/ijcnn2027/build_calibrated_core.py'
       - 'paper/ijcnn2027/build_three_architecture.py'
+      - 'paper/ijcnn2027/build_protocol_overview.py'
       - 'experiments/results/core_fresh_comparison_v1/**'
       - 'experiments/results/resnet14_core_confirmation_v1/**'
       - 'experiments/results/fmnist_mlp_calibrated_v1/**'

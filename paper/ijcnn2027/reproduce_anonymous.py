@@ -34,6 +34,7 @@ def main() -> None:
         PAPER / "build_three_architecture.py",
         PAPER / "build_calibrated_participation.py",
         PAPER / "build_quality_audit_revision.py",
+        PAPER / "build_protocol_overview.py",
     )
     if args.regenerate:
         for builder in builders:
