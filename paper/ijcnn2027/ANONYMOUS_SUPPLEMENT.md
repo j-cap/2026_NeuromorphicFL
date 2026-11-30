@@ -16,6 +16,18 @@ The current headline is the closed three-architecture, five-method matrix:
 compact CNN and ResNet-14 on CIFAR-10, and MLP on Fashion-MNIST. The archive
 contains original results, rebuilt products and both current/previous builders,
 with all declared targets, MLP censoring and the 85% Ström exception visible.
+The separate 50-client compact-CNN participation extension adds 150 fresh fits
+at 100%, 20% and 10% participation. Its calibrated configurations are transferred
+unchanged; all returning-client and final synchronization costs are charged.
+The archive includes its separate freeze, original results, independent audit
+products, complete target coverage and paper builder. Accuracy intervals and
+the unresolved/censored target comparisons remain explicit.
+The participation output-reproduction profile includes every per-fit summary,
+evaluation history and receipt. Its 165 large round-by-round reconstruction logs
+are retained in the full research snapshot and declared by original hash under
+`omitted_artifact_extras`; their numerical contents are not rewritten. Complete
+raw-frame accounting audits require that full snapshot. Figure/table and paired
+statistic reproduction uses the included original histories and summaries.
 
 The input manifests have an explicit anonymous artifact profile. One historical
 training-only driver and one development report containing a machine-specific

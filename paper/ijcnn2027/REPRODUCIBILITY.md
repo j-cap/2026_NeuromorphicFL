@@ -1,4 +1,4 @@
-# Current three-architecture reproduction (2026-11-26)
+# Current manuscript reproduction (2026-11-30)
 
 The current main paper uses build_three_architecture.py with the compact-CNN,
 ResNet-14 and Fashion-MNIST MLP confirmation CSVs. Current Windows regeneration,
@@ -9,6 +9,15 @@ The reproducibility driver rebuilds/checks both sets of products, historical
 figures, theory and prose claims without training. New integration text is
 orange and earlier blue edits remain. NumPy/Matplotlib suffice for the new
 builder; no images, Torch or saved training checkpoints are loaded.
+
+The separate 50-client calibrated participation extension is rebuilt by
+build_calibrated_participation.py. It adds 150 fresh fits, a three-fraction
+communication/accuracy figure, an all-method endpoint table and complete paired
+effects/target coverage. Its separate freeze pins 719 original/audited files,
+without changing the earlier CIFAR or MLP freezes. New manuscript text is dark
+green. Regeneration, commit/push and paper synchronization commands are in
+CALIBRATED_PARTICIPATION_INTEGRATION.md. Both standard and anonymous reproduction
+check the new builder and its predictive/target-specific qualifications.
 
 # IJCNN reproducibility guide
 

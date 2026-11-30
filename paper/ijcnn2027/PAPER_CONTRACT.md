@@ -1,4 +1,4 @@
-# Event-FedAvg manuscript contract - completed 2026-11-26
+# Event-FedAvg manuscript contract - updated 2026-11-30
 
 The compact-CNN and ResNet-14 CIFAR-10 panels and Fashion-MNIST MLP panel are
 closed: three architectures, two datasets, five selected operating points,
@@ -38,15 +38,35 @@ savings, or a field-wide SOTA ranking. Competitive sparse STC development points
 remain a visible limitation of selecting one validation-CE operating point.
 
 The state/event-budget proof and conditional alignment result remain. The event
-uplink bound includes 128-bit frames plus padding. Mechanism/alignment and
-partial-participation studies retain original settings/accounting as supporting
-evidence; their conclusions are not transferred to the new calibrated matrix.
+uplink bound includes 128-bit frames plus padding. Mechanism/alignment studies
+retain their original settings as supporting evidence. A separate closed
+50-client compact-CNN extension now compares all five calibrated methods at
+100%, 20% and 10% participation, with ten new paired seeds and 1,800 rounds.
+It transfers the compact-CNN calibrations unchanged, without participation-specific
+tuning. All 150 fits are complete; 719 original/audited input files have a separate
+freeze. The historical P20 outputs remain archived and are replaced in the prose.
+
+Event has lower final conservative and operational unicast cost in every seed
+pair against every reference at every fraction, and the highest mean final
+accuracy. Partial-participation accuracy intervals versus compressed references
+span zero. Final savings versus STC are 9.4% and 4.0% at 20% and 10%; versus
+Ström they are 5.5% and 4.6%. Primary cost includes actual returning-client
+catch-up and hypothetical final exact synchronization of all 50 clients.
+Every method reaches the 50% target in 10/10 runs. At 20%, the STC comparison
+at 50% and Ström comparison at 45% remain unresolved. At 10%, 55%-target hits
+are Event 9, Ström 10, STC 7, EF-TopK 8 and Dense 0; common hits against the
+compressed references are 9, 6 and 7. Keep the censoring, transient-target and
+unequal-compute cross-fraction qualifications. This study does not extend the
+all-target result of the two ten-client CIFAR panels to partial participation.
 
 Use at most ten pages with standard IEEE class and bibliography size. New MLP
 integration blocks are orange through the mlpColor/mlpRev commands; earlier
 blue consolidation edits remain. Set both color commands to empty for a clean
+copy. New participation blocks and table cells are dark green through
+participationColor/participationRev; also empty participationColor for a clean
 copy. Rebuild plots/tables only from committed CSVs. Never modify campaign
 outputs, training drivers or the frozen src/neuromorphicfl inventory.
 
 See THREE_ARCHITECTURE_CONSOLIDATION.md for the input freeze, regeneration,
 commit/push and paper synchronization commands.
+See CALIBRATED_PARTICIPATION_INTEGRATION.md for the new extension and builder.

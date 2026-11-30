@@ -34,6 +34,15 @@ def add_if_present(paths: set[Path], relative: str) -> None:
     paths.add(path)
 
 
+def omitted_from_profile(freeze_name: str, relative: str) -> bool:
+    # The participation figure/table reproduction uses per-fit summaries and
+    # evaluation histories. Full per-round reconstruction logs remain hashed
+    # and available in the research checkout; do not inflate this output profile.
+    return relative in OMITTED or (freeze_name == "calibrated_participation_freeze.json"
+        and relative.startswith("experiments/results/calibrated_participation_v1/")
+        and relative.endswith("_rounds.csv"))
+
+
 def selected_files() -> set[Path]:
     paths: set[Path] = set()
     exact = (
@@ -47,8 +56,10 @@ def selected_files() -> set[Path]:
         "paper/ijcnn2027/build_visuals.py",
         "paper/ijcnn2027/build_calibrated_core.py",
         "paper/ijcnn2027/build_three_architecture.py",
+        "paper/ijcnn2027/build_calibrated_participation.py",
         "paper/ijcnn2027/evidence/calibrated_core_freeze.json",
         "paper/ijcnn2027/evidence/three_architecture_freeze.json",
+        "paper/ijcnn2027/evidence/calibrated_participation_freeze.json",
         "paper/ijcnn2027/build_alignment_factorial.py",
         "paper/ijcnn2027/check_manuscript_claims.py",
         "paper/ijcnn2027/check_theory_contract.py",
@@ -62,10 +73,10 @@ def selected_files() -> set[Path]:
     # contains an identifying repository name in its help examples; it is not
     # required by any builder. Preserve that omission explicitly in the archive
     # freeze rather than rewriting a frozen scientific source.
-    for name in ("calibrated_core_freeze.json", "three_architecture_freeze.json"):
+    for name in ("calibrated_core_freeze.json", "three_architecture_freeze.json", "calibrated_participation_freeze.json"):
         freeze = json.loads((PAPER / "evidence" / name).read_text())
         for relative in freeze["files"]:
-            if relative not in OMITTED:
+            if not omitted_from_profile(name, relative):
                 add_if_present(paths, relative)
 
     for relative in exact:
@@ -145,13 +156,13 @@ def write_member(archive: zipfile.ZipFile, name: str, content: bytes) -> None:
 def anonymous_freezes() -> dict[Path, bytes]:
     """Declare omitted identifying extras without rewriting scientific inputs."""
     output = {}
-    for name in ("calibrated_core_freeze.json", "three_architecture_freeze.json"):
+    for name in ("calibrated_core_freeze.json", "three_architecture_freeze.json", "calibrated_participation_freeze.json"):
         path = PAPER / "evidence" / name
         manifest = json.loads(path.read_text())
         manifest["artifact_profile"] = "anonymous_output_reproduction"
         manifest["omitted_artifact_extras"] = {
             item: manifest["files"].pop(item)
-            for item in sorted(OMITTED) if item in manifest["files"]
+            for item in sorted(manifest["files"]) if omitted_from_profile(name, item)
         }
         # The third-panel freeze includes the previous manifest itself.
         # Its artifact-profile hash must describe the copy actually shipped.

@@ -2380,7 +2380,7 @@
     {
       "path": "paper/ijcnn2027/ANONYMOUS_SUPPLEMENT.md",
       "role": "anonymous supplement guide",
-      "sha256": "78439c802765b261d0caccf3cb46adf70a25ed3699b4b159929896f46ee76289"
+      "sha256": "4acdb8647af1a4d3fb84dd1ffbaf9590fbce72e6208ec7504e0640a1aaadaf33"
     },
     {
       "path": "paper/ijcnn2027/CALIBRATED_PANEL_CONSOLIDATION.md",
@@ -2388,9 +2388,13 @@
       "sha256": "9099fe5c5262f0d3c6843f27ef741bd3616be5549671a6f8f5e88895cc823ac0"
     },
     {
+      "path": "paper/ijcnn2027/CALIBRATED_PARTICIPATION_INTEGRATION.md",
+      "sha256": "0c84a08d0830725677352b98eb5bf40cf81e6defbee651b8a99cbb4ad9cafa2e"
+    },
+    {
       "path": "paper/ijcnn2027/CLAIM_EVIDENCE.md",
       "role": "manuscript source, validation, or review snapshot",
-      "sha256": "1192a1a2ffe69d6f28f1ebb3d8e1044345f7a7136c9ba1c0e78adc2525e92278"
+      "sha256": "e359755d6c972a97fe6a956234533779ebf3597a76693e4f1a860c85584c6794"
     },
     {
       "path": "paper/ijcnn2027/EVIDENCE_FREEZE.md",
@@ -2490,7 +2494,7 @@
     {
       "path": "paper/ijcnn2027/PAPER_CONTRACT.md",
       "role": "paper contract",
-      "sha256": "4e3e180473ba17fecc9474b83cc4fd9cafc2c4b2a9c95b9d1948227205ec41b2"
+      "sha256": "5b9c1235b6e345516d9a2027a2512d87b95ae6c103af4a29e99245ec97c12445"
     },
     {
       "path": "paper/ijcnn2027/PLAN.md",
@@ -2505,7 +2509,7 @@
     {
       "path": "paper/ijcnn2027/REPRODUCIBILITY.md",
       "role": "reproducibility guide",
-      "sha256": "146cfd25df73dbcf81b9153640567cba938f96b39d1a87ed2d91a7e2828421da"
+      "sha256": "c25a1c52800899131f4ce59fe31b74f8da6826a560ff1ad4c9ce5c233b6ae669"
     },
     {
       "path": "paper/ijcnn2027/SUBMISSION_ATTESTATIONS.md",
@@ -2525,12 +2529,16 @@
     {
       "path": "paper/ijcnn2027/build_anonymous_supplement.py",
       "role": "anonymous supplement builder",
-      "sha256": "fdcdfc423d0da199524a74a6dc33718ab94f557c01f96657a34ec13ebacee6f4"
+      "sha256": "fc1beed46be0d6ba528949a4b3e8dcd124e259a1697bc6711a5779ec4d213c5c"
     },
     {
       "path": "paper/ijcnn2027/build_calibrated_core.py",
       "role": "manuscript source, validation, or review snapshot",
       "sha256": "2b293114e430392c1def3af3cd3d17423769734586858a838f9b4a376df2c3e9"
+    },
+    {
+      "path": "paper/ijcnn2027/build_calibrated_participation.py",
+      "sha256": "f4f283fb4137a6c864cee6ca98f98f844b8da8822210073f6f1a3cce52754536"
     },
     {
       "path": "paper/ijcnn2027/build_evidence.py",
@@ -2550,7 +2558,7 @@
     {
       "path": "paper/ijcnn2027/check_manuscript_claims.py",
       "role": "reproduction code",
-      "sha256": "a58dd49900369c64d026d3b0dad81dfac044bd228769f4081b860a425f8a1b76"
+      "sha256": "6d7f9ac71a20bd39e7921dc0d0cc4e467c2f9660445a451a438b905924749e68"
     },
     {
       "path": "paper/ijcnn2027/check_submission_compliance.py",
@@ -2565,7 +2573,7 @@
     {
       "path": "paper/ijcnn2027/dist/event-fedavg-anonymous-supplement.zip",
       "role": "anonymous supplementary archive",
-      "sha256": "eed82e6410e23f5289f24db67ad05ce4198b7bb4b0042f5277592cfd5d87b891"
+      "sha256": "1352bec470678161016a76ba62e15da306fe9eb1dea4a7effc152e18219dc548"
     },
     {
       "path": "paper/ijcnn2027/evidence/calibrated_core_endpoint_effects.csv",
@@ -2591,6 +2599,30 @@
       "path": "paper/ijcnn2027/evidence/calibrated_core_targets.csv",
       "role": "manuscript evidence or artifact",
       "sha256": "ed27f1b35f95b1e762a04420538e749f9c1985296ebe0ab638333f0d37977c5f"
+    },
+    {
+      "path": "paper/ijcnn2027/evidence/calibrated_participation_coverage.csv",
+      "sha256": "1cfb84c15ce7c90574a103a837080fb851302c910205d758184681caf1baf792"
+    },
+    {
+      "path": "paper/ijcnn2027/evidence/calibrated_participation_endpoint_effects.csv",
+      "sha256": "8d9780ef211b57f2178fd4978333d9c789d294e63aeaba6e4723e3619e0f721e"
+    },
+    {
+      "path": "paper/ijcnn2027/evidence/calibrated_participation_endpoints.csv",
+      "sha256": "7d3602444e27603ef129ba6feb087fcf69c6e37ff25b5682a9b009ce99fe918a"
+    },
+    {
+      "path": "paper/ijcnn2027/evidence/calibrated_participation_freeze.json",
+      "sha256": "41149f2992b2d35bd08e934c3685570cfc64b7fe50c7e1c89f5148c42646babf"
+    },
+    {
+      "path": "paper/ijcnn2027/evidence/calibrated_participation_history.csv",
+      "sha256": "3611fe8cbf287b1f75df935598c02a232b44998728a6838385d08b285235c562"
+    },
+    {
+      "path": "paper/ijcnn2027/evidence/calibrated_participation_targets.csv",
+      "sha256": "46d6f5c07ce8bea2dd7bd2460b53dce778b38d54acb2d019e026033b8d3dd13d"
     },
     {
       "path": "paper/ijcnn2027/evidence/cifar10_master_results.csv",
@@ -2696,6 +2728,14 @@
       "path": "paper/ijcnn2027/figures/calibrated_event_protocol.pdf",
       "role": "manuscript evidence or artifact",
       "sha256": "40ba1c1ce9e72bed6e9cc9fc570515ab4bf4dcbcb0c85b698fcc64ef3e3c3199"
+    },
+    {
+      "path": "paper/ijcnn2027/figures/calibrated_participation_rounds.pdf",
+      "sha256": "9c3598b5697612ed96161cc581a9372e5f943f3ea5eb76e919035882a134c985"
+    },
+    {
+      "path": "paper/ijcnn2027/figures/calibrated_participation_trajectories.pdf",
+      "sha256": "9e82be5b3e2c076176b48c7d9597c452d06b775c51b7e35735bf34cfbb480da5"
     },
     {
       "path": "paper/ijcnn2027/figures/communication_frontier_cifar_cnn.pdf",
@@ -2818,6 +2858,10 @@
       "sha256": "963b0e14dacc7f18adfe696b87c18baed1b6bc02959f1d8ae445db04216bbb39"
     },
     {
+      "path": "paper/ijcnn2027/generated/calibrated_participation_results.tex",
+      "sha256": "020ebab81e106e8682794f36b2cb20d041700937ad8e7d950278400ade7230a3"
+    },
+    {
       "path": "paper/ijcnn2027/generated/cifar10_table.tex",
       "role": "generated table",
       "sha256": "70f570f78e0286a5bb085404a15b745e49edae412dc5c7756d4937c779d23efe"
@@ -2865,7 +2909,7 @@
     {
       "path": "paper/ijcnn2027/main.tex",
       "role": "manuscript",
-      "sha256": "cf00e210157d21257e4858c01a12a214727026c52d6c7554b54314168634d2a3"
+      "sha256": "664b125bb6e43dd464b5915c88f45479ccd974caf404810d707ee4054a98987e"
     },
     {
       "path": "paper/ijcnn2027/references.bib",
@@ -2875,12 +2919,12 @@
     {
       "path": "paper/ijcnn2027/reproduce.py",
       "role": "reproduction code",
-      "sha256": "6e2b097616c50a9181b1283c19833752e41ae2ecea57190f94703a6d744d7a7a"
+      "sha256": "2a2dd009337544ffcf667e4109df8b94b662059c6aeaba35ca9ee10b364f5c44"
     },
     {
       "path": "paper/ijcnn2027/reproduce_anonymous.py",
       "role": "anonymous supplement validator",
-      "sha256": "c4a6da3b0de6dd313e1f0fbb7da80cf9cf08b0bdb312eaf07fe01ca221b7a8e6"
+      "sha256": "eb2ddbbc1015a59b1ac899b319678728664618dca02947d5cf33c924d0840e48"
     },
     {
       "path": "paper/ijcnn2027/requirements-compliance.txt",
@@ -2901,6 +2945,10 @@
       "path": "paper/ijcnn2027/review/event_fedavg_calibrated_review.pdf",
       "role": "manuscript source, validation, or review snapshot",
       "sha256": "956cd67fe0eba0fdbe8579a097375e1c4ccaedb5d89137a6b0c5d1035b98af55"
+    },
+    {
+      "path": "paper/ijcnn2027/review/event_fedavg_participation_review.pdf",
+      "sha256": "e8778148960f97353607efd29a69487f77359c9b3a55a08465a00e02f1042c4a"
     },
     {
       "path": "paper/ijcnn2027/review/event_fedavg_three_architecture_review.pdf",

@@ -5,7 +5,6 @@ Current headline: the closed CIFAR and Fashion-MNIST three-architecture panel.
 """
 from pathlib import Path
 import csv
-import statistics
 
 PAPER = Path(__file__).resolve().parent
 
@@ -102,23 +101,71 @@ def main():
     assert 'generated/three_architecture_targets' in source
     for stale in ('STC is not numerically evaluated', '38.66', '3,000 rounds', 'principal four-benchmark', 'nondominated among the tested mean'):
         assert stale not in source, ('stale headline', stale)
-    # Supporting participation results keep their original frozen accounting.
-    for filename in ("ten_seed_runs.csv", "stress_ten_seed_runs.csv"):
-        path = PAPER.parents[1] / "experiments/results/p20_cifar10_partial_participation" / filename
-        with path.open(newline="", encoding="utf-8") as stream:
-            runs = list(csv.DictReader(stream))
-        event = [r for r in runs if r["method"] == "event"]
-        accuracy = [100*float(r["final_test_accuracy"]) for r in event]
-        endpoint = f"${statistics.mean(accuracy):.2f}\\pm{statistics.stdev(accuracy):.2f}\\%$"
-        assert endpoint in source, ("P20 supporting accuracy", endpoint)
-        cost = statistics.mean(float(r["unicast_hybrid_total_bits"]) for r in event)/1e9
-        assert f"{cost:.2f}" in source, ("P20 supporting cost", cost)
+    # The separate calibrated extension replaces historical P20 in the prose.
+    part = read('calibrated_participation_endpoints.csv')
+    part_effects = read('calibrated_participation_endpoint_effects.csv')
+    part_targets = read('calibrated_participation_targets.csv')
+    part_coverage = read('calibrated_participation_coverage.csv')
+    part_table = (PAPER/'generated/calibrated_participation_results.tex').read_text()
+    assert len(part) == 15 and len(part_effects) == 72 and len(part_targets) == 36
+    for active in (50, 10, 5):
+        rows = [r for r in part if int(r['active_clients']) == active]
+        event = next(r for r in rows if r['method'] == 'event')
+        assert all(int(r['n']) == 10 and int(r['rounds']) == 1800 for r in rows)
+        assert all(float(event['unicast_total_bits_mean']) < float(r['unicast_total_bits_mean'])
+                   and float(event['final_test_accuracy_mean']) > float(r['final_test_accuracy_mean'])
+                   for r in rows if r['method'] != 'event')
+        for row in part_effects:
+            if int(row['active_clients']) != active:
+                continue
+            if row['metric'] in ('unicast_ratio', 'operational_ratio'):
+                assert int(row['event_fewer_bits']) == 10 and float(row['ci95_high']) < 1
+            if active != 50 and row['reference'] != 'dense' and row['metric'] == 'accuracy_difference_pp':
+                assert float(row['ci95_low']) < 0 < float(row['ci95_high'])
+        for row in part_coverage:
+            if int(row['active_clients']) == active and float(row['target_accuracy']) in (.45, .50):
+                assert int(row['reached']) == 10
+        if active != 50:
+            endpoint = f"{100*float(event['final_test_accuracy_mean']):.2f}\\pm{100*float(event['final_test_accuracy_std']):.2f}"
+            assert endpoint in part_table, ('participation accuracy', endpoint)
+            assert f"{float(event['unicast_total_bits_mean'])/1e9:.3f}" in part_table
+            for method in ('stc', 'strom'):
+                row = next(r for r in part_effects if int(r['active_clients']) == active
+                           and r['reference'] == method and r['metric'] == 'unicast_ratio')
+                phrase = f"{float(row['saving_percent']):.1f}\\% [{float(row['saving_ci95_low']):.1f},{float(row['saving_ci95_high']):.1f}]"
+                assert phrase in source, ('participation saving', active, method, phrase)
+    p50 = next(r for r in part_targets if int(r['active_clients']) == 10
+               and r['reference'] == 'stc' and float(r['target_accuracy']) == .5)
+    assert int(p50['common_hits']) == 10 and float(p50['ci95_low']) < 1 < float(p50['ci95_high'])
+    unresolved = [r for r in part_targets if r['estimate'] and float(r['ci95_low']) < 1 < float(r['ci95_high'])]
+    assert {(int(r['active_clients']), r['reference'], float(r['target_accuracy'])) for r in unresolved} == {
+        (10, 'stc', .50), (10, 'strom', .45)}
+    for method, count in (('event', 9), ('strom', 10), ('stc', 7), ('ef_topk', 8), ('dense', 0)):
+        row = next(r for r in part_coverage if int(r['active_clients']) == 5
+                   and r['method'] == method and float(r['target_accuracy']) == .55)
+        assert int(row['reached']) == count
+    for method, count in (('strom', 9), ('stc', 6), ('ef_topk', 7)):
+        row = next(r for r in part_targets if int(r['active_clients']) == 5
+                   and r['reference'] == method and float(r['target_accuracy']) == .55)
+        assert int(row['common_hits']) == count
+    for fragment in ('transfers all five calibrated settings unchanged', 'All 150 fits start fresh',
+                     '450,000, 90,000 and 45,000', 'hypothetical final synchronization',
+                     'participation-specific retuning', 'smaller exact dense checkpoint',
+                     'partial-participation accuracy intervals', 'Operational traffic excludes only',
+                     '75.8\\% and 84.9\\%', '16.6\\% with interval [$-5.0,33.8$]',
+                     '26.2\\% [17.8,33.7]', '9, 10, 7, 8 and 0 runs', 'common-hit denominators'):
+        assert fragment in source, ('participation qualification', fragment)
+    assert 'figures/calibrated_participation_trajectories.pdf' in source
+    assert 'generated/calibrated_participation_results' in source
+    for stale in ('figures/p20_participation_accuracy.pdf', 'The new five-method ranking is untested here',
+                  '$56.44\\pm0.61\\%$', '$55.39\\pm0.80\\%$'):
+        assert stale not in source, ('historical participation narrative', stale)
     # Preserve the reviewed finite-trajectory/conditional-expectation boundary.
     for fragment in ('This normalized trajectory ratio compares realized first-order descent',
                      'not the theoretical', '11.64', '[-12.79,-10.49]', '[-0.01,0.85]',
                      'cannot establish the conditional expectation', '29.4\\%'):
         assert fragment in source, ('mechanism/theory qualification drift', fragment)
-    print('Validated three-architecture cost/quality claims, all 36 target contrasts, MLP Ström exception/censoring, historical audit boundaries and tuning qualifications')
+    print('Validated three-architecture and calibrated participation claims, 72 target contrasts, predictive/target exceptions, historical mechanism boundaries and tuning qualifications')
 
 
 if __name__ == '__main__':
