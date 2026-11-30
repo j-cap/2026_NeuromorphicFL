@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'paper/ijcnn2027/main.tex'
+      - 'paper/ijcnn2027/supplement.tex'
+      - 'paper/ijcnn2027/supplementary/*.tex'
       - 'paper/ijcnn2027/references.bib'
       - 'paper/ijcnn2027/check_submission_compliance.py'
       - 'paper/ijcnn2027/requirements-compliance.txt'
@@ -35,25 +37,29 @@ jobs:
           fi
       - name: Compile manuscript
         working-directory: paper/ijcnn2027
-        run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex supplement.tex
       - name: Enforce manuscript layout contract
         working-directory: paper/ijcnn2027
         run: |
           pages="$(pdfinfo main.pdf | awk '/^Pages:/ {print $2}')"
           test -n "$pages"
-          test "$pages" -le 6
-          if grep -Eq 'Overfull \\[hv]box|Citation .* undefined|Reference .* undefined' main.log; then
+          test "$pages" -le 10
+          if grep -Eq 'Overfull \\[hv]box|Citation .* undefined|Reference .* undefined' main.log supplement.log; then
             echo 'LaTeX layout or reference warning detected.' >&2
-            grep -En 'Overfull \\[hv]box|Citation .* undefined|Reference .* undefined' main.log
+            grep -En 'Overfull \\[hv]box|Citation .* undefined|Reference .* undefined' main.log supplement.log
             exit 1
           fi
           echo "Compiled manuscript: ${pages} pages."
       - name: Enforce submission PDF contract
         working-directory: paper/ijcnn2027
-        run: python check_submission_compliance.py
+        run: |
+          python check_submission_compliance.py
+          python check_submission_compliance.py --tex supplement.tex --pdf supplement.pdf
       - uses: actions/upload-artifact@v4
         with:
           retention-days: 7
           name: ijcnn-manuscript
-          path: paper/ijcnn2027/main.pdf
+          path: |
+            paper/ijcnn2027/main.pdf
+            paper/ijcnn2027/supplement.pdf
           if-no-files-found: error

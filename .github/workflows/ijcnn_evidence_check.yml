@@ -23,6 +23,8 @@ on:
       - 'paper/ijcnn2027/reproducibility_manifest.json'
       - 'paper/ijcnn2027/requirements-reproduction.txt'
       - 'paper/ijcnn2027/main.tex'
+      - 'paper/ijcnn2027/supplement.tex'
+      - 'paper/ijcnn2027/supplementary/*.tex'
       - 'paper/ijcnn2027/evidence/**'
       - 'paper/ijcnn2027/figures/**'
       - 'paper/ijcnn2027/generated/**'

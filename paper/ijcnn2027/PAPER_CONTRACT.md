@@ -44,9 +44,16 @@ faster-convergence rate, unconditional convergence, measured energy or latency
 savings, or a field-wide SOTA ranking. Competitive sparse STC development points
 remain a visible limitation of selecting one validation-CE operating point.
 
-The state/event-budget proof and conditional alignment result remain. The event
-uplink bound includes 128-bit frames plus padding. Mechanism/alignment studies
-retain their original settings as supporting evidence. A separate closed
+The main paper retains the state/event-budget proof and the serialized-uplink
+bound, including 128-bit frames plus padding. The complete reviewed alignment
+decomposition, conditional smooth-objective theorem and proof, diagnostic
+definitions, historical alignment protocol and table are relocated to the
+standalone supplement.tex document. These are supporting interpretation, not
+a convergence guarantee or a headline theoretical contribution. The supplement
+states the expected-alignment and ReLU/global-smoothness limits explicitly.
+The main paper includes the fixed-leakage, fixed-threshold silent-state example;
+no optimization rate or predictive error bound follows from the encoder budget.
+Mechanism/alignment studies retain their original settings. A separate closed
 50-client compact-CNN extension now compares all five calibrated methods at
 100%, 20% and 10% participation, with ten new paired seeds and 1,800 rounds.
 It transfers the compact-CNN calibrations unchanged, without participation-specific
@@ -84,6 +91,11 @@ copy. Rebuild plots/tables only from committed CSVs. Never modify campaign
 outputs, training drivers or the frozen src/neuromorphicfl inventory.
 M1/M3 changes are purple through qualityAuditColor/qualityAuditRev; also empty
 qualityAuditColor for a clean copy. See M1_M3_REVISION.md for regeneration.
+M2 changes are crimson through analysisColor/analysisRev, distinct from the
+purple M1/M3 changes. Also empty analysisColor for clean main and supplement
+copies. The relocation contract preserves the original analysis body (apart
+from its local results cross-reference) and alignment discussion by checksum.
+See M2_ANALYSIS_SUPPLEMENT.md for the document structure and compile commands.
 
 See THREE_ARCHITECTURE_CONSOLIDATION.md for the input freeze, regeneration,
 commit/push and paper synchronization commands.

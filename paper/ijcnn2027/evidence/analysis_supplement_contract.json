@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scope": "Relocation of the reviewed extended analysis; no scientific input or numerical output changed",
+  "research_base_commit": "a5d6a12a1f06a4357986a165639a459648945aaa",
+  "paper_base_commit": "eeeababc0eb7719a7c27af2b78eb54b7d02223bd",
+  "original_analysis_body_sha256": "e131a60ecf17da5fa89c11a0dd84b96d7ceb14598e02a4d95ca0d00e473804e9",
+  "relocation_substitutions": {
+    "Section~\\ref{sec:results}": "Section~\\ref{sec:supplement-audit}"
+  },
+  "alignment_discussion_sha256": "08b8d29d4997aaa4e9a76429614a46df4a52659f625fa076ec878d071e61ca50",
+  "analysis_trailing_lf_count": 2,
+  "audit_trailing_lf_count": 4,
+  "whitespace_normalization": "Standalone included files omit trailing blank lines; restore the recorded original LF count for reviewed-body checksum comparison"
+}

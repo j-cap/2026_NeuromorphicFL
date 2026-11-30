@@ -16,6 +16,10 @@ def read(name):
 
 def main():
     source = ' '.join((PAPER / 'main.tex').read_text(encoding='utf-8').split())
+    supplement = ' '.join((PAPER / 'supplement.tex').read_text(encoding='utf-8').split())
+    supporting_source = ' '.join((source, supplement,
+        ' '.join((PAPER/'supplementary/extended_analysis.tex').read_text().split()),
+        ' '.join((PAPER/'supplementary/alignment_audit.tex').read_text().split())))
     endpoints = read('calibrated_core_endpoints.csv')
     targets = read('calibrated_core_targets.csv')
     effects = read('calibrated_core_endpoint_effects.csv')
@@ -164,7 +168,7 @@ def main():
     for fragment in ('This normalized trajectory ratio compares realized first-order descent',
                      'not the theoretical', '11.64', '[-12.79,-10.49]', '[-0.01,0.85]',
                      'cannot establish the conditional expectation', '29.4\\%'):
-        assert fragment in source, ('mechanism/theory qualification drift', fragment)
+        assert fragment in supporting_source, ('mechanism/theory qualification drift', fragment)
     # M1 adds exploratory targets, preserving the original declared panels.
     late = read('review_m1_m3_late_targets.csv')
     late_coverage = read('review_m1_m3_late_coverage.csv')
@@ -201,8 +205,9 @@ def main():
                      'minimum absolute log-traffic distance', 'training CE as tie breaker',
                      'memoryless threshold is 0.01', 'seed-level summaries',
                      'calibrated, matched-traffic operating point'):
-        assert fragment in source, ('M1/M3 qualification', fragment)
-    assert 'generated/review_m1_m3_alignment_table' in source
+        assert fragment in supporting_source, ('M1/M3 qualification', fragment)
+    assert 'generated/review_m1_m3_alignment_table' in supplement
+    assert 'generated/review_m1_m3_alignment_table' not in source
     assert 'generated/review_m1_m3_operator_table' in source
     assert 'generated/p11_alignment_table' not in source
     assert 'generated/p15_operator_ablation_table' not in source

@@ -1,0 +1,233 @@
+\newrev{We analyze the event budget, realized gradient alignment,
+and a conditional finite-horizon optimization bound.}
+
+\newrev{For the first $R$ rounds, let $N_R^{\rm coord}$ denote the total number of
+client-coordinate events. Every fired coordinate of every client contributes
+one count, even when another client's opposite event later cancels it at the
+server:}
+\begin{equation}
+ \newrev{N_R^{\rm coord}=\sum_{r=1}^R\sum_{i=1}^M\sum_{j=1}^d m_{ij}^r.}
+ \label{eq:coordinate-event-count}
+\end{equation}
+
+\begin{proposition}[State and pathwise event budget]
+Assume $|z_{ij}^1|<\vartheta$ initially. The full-reset encoder keeps
+$|z_{ij}^r|<\vartheta$ in every round. \rev{The total in
+\eqref{eq:coordinate-event-count} satisfies}
+\begin{equation}
+ N_R^{\rm coord}\leq\frac{1}{\vartheta}
+ \left(\sum_i\norm{\vect{z}_i^1}_1+
+ \sum_{r=1}^R\sum_i\norm{\vect{a}_i^r}_1\right).
+ \label{eq:event-budget}
+\end{equation}
+\coreRev{Let $P_R$ count nonempty client packets and
+$b_d=\lceil\log_2d\rceil$. The serialized event uplink satisfies}
+\begin{equation}
+ \coreRev{U_R\leq135P_R+(b_d+1)N_R^{\rm coord}.}
+ \label{eq:encoded-uplink-bound}
+\end{equation}
+\coreRev{The bound includes 128 header bits and at most seven padding bits
+per packet: the codec can always select explicit indices plus signs.
+It concerns client event payloads; synchronization and request costs are
+accounted separately.}
+\end{proposition}
+The threshold test and reset prove the state claim. Partition each \newrev{coordinate-state}
+trajectory into disjoint reset-to-event blocks. On a block $s{:}t$, the
+recurrence and $0\leq\rho_r\leq1$ give
+$|\widetilde z_{ij}^{t}|\leq|z_{ij}^{s}|+\sum_{\tau=s}^{t}|a_{ij}^{\tau}|$.
+At an event the left side is at least $\vartheta$. Summing the blocks, of which
+only the first uses the initial state, proves~\eqref{eq:event-budget}. The bound
+\rev{is pathwise: it holds for each realized sequence of local updates, without
+averaging over training randomness or assuming independence. It therefore
+gives a deterministic accounting link between accumulated evidence and event
+traffic. The result does not imply that weak evidence must eventually fire.}
+
+\rev{Let $\vect{g}^r=\nabla F(\vect{w}^r)$ be the global gradient at the current
+server model,} and let
+$N_r=\sum_i\norm{\vect{c}_i^r}_0$ denote the number of client-coordinate events in
+round $r$. To distinguish pulses that agree with a descent direction from those
+that oppose it, define
+\begin{align}
+ D_r&=\sum_{i,j:\,c_{ij}^rg_j^r<0}|g_j^r|,
+ &H_r&=\sum_{i,j:\,c_{ij}^rg_j^r>0}|g_j^r| .
+\end{align}
+The realized aggregate alignment is then
+\begin{equation}
+ A_r=-\langle\vect{g}^r,\vect{C}^r\rangle=D_r-H_r,
+ \label{eq:alignment}
+\end{equation}
+Here $D_r$ and $H_r$ are helpful and harmful global-gradient mass.
+\rev{For an emitted pulse, $c_{ij}^rg_j^r<0$ means that the pulse points
+opposite the gradient and hence toward first-order descent, whereas
+$c_{ij}^rg_j^r>0$ means that it points with the gradient and is harmful to
+first order.}
+\rev{Aggregation includes same-\newrev{parameter} reinforcement and cancellation. This
+is the same $A_r$ as in~\eqref{eq:alignment-decomposition}.} Coordinatewise,
+\rev{the aggregate entry is $C_j^r=\sum_i c_{ij}^r$. Applying
+Cauchy--Schwarz to the vectors $(1,\ldots,1)$ and
+$(c_{1j}^r,\ldots,c_{Mj}^r)$ gives}
+$(\sum_i c_{ij}^r)^2\leq M\sum_i(c_{ij}^r)^2$. Because
+$(c_{ij}^r)^2=m_{ij}^r$, summing over $j$ yields
+$\norm{\vect{C}^r}_2^2\leq MN_r$. \rev{Thus cancellation can make the actual
+aggregate smaller, while $MN_r$ remains a worst-case bound determined only by
+the transmitted event count.}
+
+\newrev{$A_r$ indicates whether the aggregate update follows a first-order
+descent direction, but not which mechanism causes that alignment.
+To separate the effects of current local updates, \newrev{stored} encoder memory,
+local optimization, and client heterogeneity, let}
+$\mathcal S_i^r=\{j:c_{ij}^r\neq0\}$, \newrev{the set of parameter indices on
+which client $i$ emits in round $r$}. Write $s_{ij}^r=c_{ij}^r$ on this set,
+and define the local gradient
+$\vect{g}_i^r=\nabla F_i(\vect{w}^r)$ and update proxy
+$\vect{v}_i^r=\vect{\delta}_i^r/(\eta_rE_r)$. For emitted client-\newrev{parameter}
+pairs, set
+\begin{align}
+ P_r&=\sum_{i,j\in\mathcal S_i^r}|v_{ij}^r|,
+ &R_r&=2\sum_{i,j\in\mathcal S_i^r}|v_{ij}^r|
+ \ind{s_{ij}^rv_{ij}^r<0}, \notag\\
+ L_r&=\sum_{i,j\in\mathcal S_i^r}(-g_{ij}^r-v_{ij}^r)s_{ij}^r,
+ &B_r&=\sum_{i,j\in\mathcal S_i^r}(g_{ij}^r-g_j^r)s_{ij}^r.
+ \label{eq:alignment-components}
+\end{align}
+\rev{$P_r$ is the alignment obtained if every pulse follows the current
+local-update proxy. The correction $R_r$ subtracts twice the proxy magnitude
+when \newrev{stored} memory makes a pulse oppose that proxy. The terms $L_r$ and
+$B_r$ then account, respectively, for the mismatch between the multi-step
+stochastic update and the current local gradient, and between the local and
+global gradients.}
+
+\begin{proposition}[Exact alignment decomposition]
+For every realized round,
+\begin{equation}
+ A_r=P_r-R_r+L_r+B_r.
+ \label{eq:alignment-decomposition}
+\end{equation}
+\end{proposition}
+For each emitted pair, add and subtract $g_{ij}^r$ and $v_{ij}^r$
+from $-g_j^rs_{ij}^r$. The identity
+$v_{ij}^rs_{ij}^r=|v_{ij}^r|-2|v_{ij}^r|
+\ind{s_{ij}^rv_{ij}^r<0}$ then yields
+\eqref{eq:alignment-decomposition} upon summation.
+The mismatch terms $L_r$ and $B_r$ have unrestricted signs,
+so the identity alone does not guarantee descent.
+
+\begin{proposition}[\rev{One-round descent}]
+If $F$ is $L$-smooth, the server update and the aggregate-norm bound give
+\vspace{-3pt}
+\begin{align}
+ F(\vect{w}^{r+1})
+ &\leq F(\vect{w}^r)+q_r\langle\nabla F(\vect{w}^r),\vect{C}^r\rangle
+ +\frac{L}{2}q_r^2\norm{\vect{C}^r}_2^2 \notag\\
+ &\leq F(\vect{w}^r)-q_rA_r+\frac{LM}{2}q_r^2N_r.
+ \label{eq:descent}
+\end{align}
+\end{proposition}
+\rev{This inequality holds pathwise. A stationarity result additionally
+requires the emitted aggregate to align with global descent.}
+
+\begin{theorem}[\reviewrev{Conditional finite-horizon gradient-norm bound}]
+\label{thm:conditional-stationarity}
+\rev{Fix a horizon $R$ and assume that (i) $F$ is $L$-smooth and bounded below by
+$F_{\inf}$, (ii) $\vect{w}^1$ and the positive schedule
+$q_1,\ldots,q_R$ are deterministic, and (iii) there are constants $\kappa>0$
+and deterministic $\beta_r\geq0$ such that
+}
+\begin{equation}
+ \rev{\E[A_r\mid\mathcal{F}_r]\geq
+ \kappa\norm{\nabla F(\vect{w}^r)}_2^2-\beta_r,}
+ \label{eq:alignment-assumption-paper}
+\end{equation}
+\rev{where $\mathcal{F}_r$ contains all randomness revealed before the local
+computation in round $r$. Define $Q_R=\sum_{r=1}^Rq_r$ and independently draw
+$J_R$ with $\Pr(J_R=r)=q_r/Q_R$. Then}
+\begin{align}
+ \E\norm{\nabla F(\vect{w}^{J_R})}_2^2
+ &\leq
+ \underbrace{\frac{F(\vect{w}^1)-F_{\inf}}{\kappa Q_R}}_{
+   \substack{\scriptscriptstyle\text{initial}\\[-2pt]\scriptscriptstyle\text{gap}}}
+ + \underbrace{\frac{\sum_{r=1}^Rq_r\beta_r}{\kappa Q_R}}_{
+   \substack{\scriptscriptstyle\text{alignment}\\[-2pt]\scriptscriptstyle\text{defect}}}
+ \notag\\
+ &\quad+
+ \underbrace{\frac{LM}{2\kappa Q_R}
+ \sum_{r=1}^Rq_r^2\E N_r}_{
+   \substack{\scriptscriptstyle\text{event}\\[-2pt]\scriptscriptstyle\text{curvature}}}.
+ \label{eq:stationarity}
+\end{align}
+\end{theorem}
+
+\reviewrev{The event-budget bound is pathwise, whereas
+Theorem~\ref{thm:conditional-stationarity} additionally assumes conditional
+expected descent alignment; this property does not follow from the encoder.
+Equation~\eqref{eq:stationarity} controls a $q_r$-weighted random iterate,
+not necessarily the final model. In particular, a useful small bound requires
+the initial-gap term $1/Q_R$, the normalized defect
+$\sum_r q_r\beta_r/Q_R$, and the normalized event-curvature term
+$\sum_r q_r^2\E N_r/Q_R$ to be collectively small.
+Since the theorem does not bound $\beta_r$ or establish its decay,
+it does not by itself guarantee vanishing gradients.
+The diagnostics below examine realized alignment and these two
+event-dependent terms on finite trajectories, not the assumed
+conditional expectation or an asymptotic rate.}
+
+\rev{Taking expectations in~\eqref{eq:descent} and applying
+\eqref{eq:alignment-assumption-paper}, then dividing by $\kappa q_r$, yields}
+\vspace{-3pt}
+\begin{align*}
+ \E\norm{\nabla F(\vect{w}^r)}_2^2
+ &\leq \frac{\E F(\vect{w}^r)-\E F(\vect{w}^{r+1})}
+ {\kappa q_r}+\frac{\beta_r}{\kappa}\\
+ &\quad+\frac{LMq_r}{2\kappa}\E N_r.
+\end{align*}
+\rev{Multiplying this inequality by $q_r$ and summing over $r$ telescopes the
+objective values. The lower bound $F\geq F_{\inf}$ and division by $Q_R$ then
+give~\eqref{eq:stationarity}. Moreover,
+$\E\norm{\nabla F(\vect{w}^{J_R})}_2^2=Q_R^{-1}\sum_rq_r
+\E\norm{\nabla F(\vect{w}^r)}_2^2$. Thus, $J_R$ reports a
+$q_r$-weighted random iterate for analysis without changing the algorithm or
+claiming that the final iterate is best.}
+
+At selected rounds, we \rev{independently rerun training from the same seed to
+the audited round} and compute full client and global gradients after the event
+decision. \rev{This diagnostic recomputation} evaluates $A_r$ and
+\eqref{eq:alignment-decomposition} without altering training or later events.
+For audited rounds $\mathcal A$, define
+\begin{equation}
+ \widehat\kappa_{\mathcal A}=
+ \frac{\sum_{r\in\mathcal A}q_rA_r}
+ {\sum_{r\in\mathcal A}q_r\norm{\nabla F(\vect{w}^r)}_2^2}.
+ \label{eq:empirical-alignment-ratio}
+\end{equation}
+This normalized trajectory ratio compares realized first-order descent with
+gradient energy. Positivity means average $q_r$-weighted alignment. It is
+neither mean $A_r$ nor theoretical
+$\kappa$ (only an analogue when $\beta_r=0$). \rev{It provides a descriptive
+check of alignment along the recorded finite trajectories, but it cannot
+establish the conditional expectation for unseen rounds or training runs in
+\eqref{eq:alignment-assumption-paper}. Section~\ref{sec:supplement-audit} therefore uses
+the audit to interpret observed mechanisms rather than to claim that the
+assumption has been proved.}
+
+\reviewrev{We also assess two empirical terms that map to the theorem. The
+reference $\kappa_0=8$ was selected from exploratory trajectories and then held
+fixed across all four audit cells. It is neither an estimate nor a lower
+confidence bound for theoretical $\kappa$. We define the realized defect
+$\widehat\beta_r=[\kappa_0\norm{\vect{g}^r}_2^2-A_r]_+$. Over the audited
+checkpoints $\mathcal A$, we report the zero-defect frequency and
+\begin{equation}
+ \widehat{\mathcal D}_{\mathcal A}
+ =\frac{\sum_{r\in\mathcal A}q_r\widehat\beta_r}
+ {\kappa_0\sum_{r\in\mathcal A}q_r},\qquad
+ \widehat{\mathcal V}_{\mathcal A}
+ =\frac{M\sum_{r\in\mathcal A}q_r^2N_r}
+ {\sum_{r\in\mathcal A}q_r}.
+ \label{eq:empirical-theorem-diagnostics}
+\end{equation}
+Here $\widehat{\mathcal D}_{\mathcal A}$ measures sampled violations of this
+reference, while $\widehat{\mathcal V}_{\mathcal A}$ becomes the curvature term
+after multiplication by $L/(2\kappa_0)$. Zero defect shows consistency at an
+audited checkpoint, not the required conditional expectation for other rounds,
+seeds, or tasks. Because we neither estimate global $L$ nor audit every round,
+these quantities diagnose the theorem's mechanism rather than certify its
+numerical bound.}

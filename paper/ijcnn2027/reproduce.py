@@ -90,33 +90,25 @@ def compile_manuscript() -> None:
     for executable in ("latexmk", "pdfinfo"):
         if shutil.which(executable) is None:
             raise SystemExit(f"{executable} is required for --compile")
-    run("latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "main.tex", cwd=PAPER)
-    info = subprocess.run(
-        ["pdfinfo", "main.pdf"],
-        cwd=PAPER,
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout
-    pages = next(
-        (int(line.split(":", 1)[1]) for line in info.splitlines() if line.startswith("Pages:")),
-        None,
-    )
-    if pages is None or pages > 10:
-        raise AssertionError(f"manuscript page limit failed: {pages}")
-    log = (PAPER / "main.log").read_text(encoding="utf-8", errors="replace")
-    forbidden = ("Overfull \\hbox", "Overfull \\vbox", "Citation `", "Reference `")
-    warnings = [marker for marker in forbidden if marker in log]
-    if warnings:
-        raise AssertionError(f"manuscript log contains forbidden warnings: {warnings}")
-    run(
-        sys.executable,
-        str(PAPER / "check_submission_compliance.py"),
-        "--max-pages",
-        "10",
-        cwd=PAPER,
-    )
-    print(f"compiled manuscript successfully: {pages} pages")
+    for document in ("main", "supplement"):
+        run("latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", document+".tex", cwd=PAPER)
+        info = subprocess.run(
+            ["pdfinfo", document+".pdf"], cwd=PAPER, check=True,
+            capture_output=True, text=True,
+        ).stdout
+        pages = next(
+            (int(line.split(":", 1)[1]) for line in info.splitlines() if line.startswith("Pages:")), None,
+        )
+        if pages is None or pages > 10:
+            raise AssertionError(f"{document} page check failed: {pages}")
+        log = (PAPER / (document+".log")).read_text(encoding="utf-8", errors="replace")
+        forbidden = ("Overfull \\hbox", "Overfull \\vbox", "Citation `", "Reference `")
+        warnings = [marker for marker in forbidden if marker in log]
+        if warnings:
+            raise AssertionError(f"{document} log contains forbidden warnings: {warnings}")
+        run(sys.executable, str(PAPER / "check_submission_compliance.py"),
+            "--tex", document+".tex", "--pdf", document+".pdf", "--max-pages", "10", cwd=PAPER)
+        print(f"compiled {document} successfully: {pages} pages")
 
 
 def main() -> None:

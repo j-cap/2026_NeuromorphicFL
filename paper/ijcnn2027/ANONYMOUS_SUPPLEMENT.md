@@ -32,6 +32,11 @@ The M1/M3 revision also includes explicitly post-hoc 70/72/75% ResNet checks,
 coverage for all five methods, supporting-audit protocols and revised table
 fragments. Its input freeze references the included anonymous copies of the
 prior manifests. No new fitting or parameter selection is performed.
+The separate supplement.tex document contains the extended analysis, its
+complete proofs, the historical alignment protocol/table and diagnostic
+interpretation. The main paper retains concise encoder/communication bounds.
+The relocation contract checks that the reviewed mathematical body and audit
+discussion are preserved; smoothness and expected alignment remain assumptions.
 
 The input manifests have an explicit anonymous artifact profile. One historical
 training-only driver and one development report containing a machine-specific
@@ -69,6 +74,9 @@ The archive-level checksum file can be checked independently with
   required by the builders.
 - `paper/ijcnn2027/evidence/` contains normalized evidence tables.
 - `paper/ijcnn2027/generated/` contains generated LaTeX table fragments.
+- `paper/ijcnn2027/supplement.tex` and `supplementary/*.tex` form the separate
+  supplementary analysis document. Compile from the paper directory with
+  `latexmk -pdf -interaction=nonstopmode -halt-on-error supplement.tex`.
 - `paper/ijcnn2027/figures/` contains the generated vector plots and the
   editable method diagram.
 - `src/neuromorphicfl/` and `experiments/*.py` contain the communication-layer

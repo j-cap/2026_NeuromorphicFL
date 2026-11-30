@@ -26,6 +26,14 @@ results, previous freezes and unchanged historical table cells. Revised source
 and new target cells are purple. See M1_M3_REVISION.md for the scope and complete
 regeneration/commit/push commands. The original predeclared targets remain intact.
 
+M2 separates the concise encoder properties in main.tex from the standalone
+supplement.tex analysis document. The latter preserves all reviewed proofs,
+alignment definitions and historical alignment results. The relocation contract
+checksums the original analysis and discussion, allowing only the results
+cross-reference to change. Both standard and anonymous checks include the new
+source files; reproduce.py --compile builds and validates both documents.
+New/reworked M2 text is crimson. See M2_ANALYSIS_SUPPLEMENT.md for details.
+
 # IJCNN reproducibility guide
 
 This guide distinguishes two reproducibility levels. The submission gate uses
@@ -62,11 +70,10 @@ LaTeX distribution containing the standard IEEE dependencies, then run:
 python paper/ijcnn2027/reproduce.py --compile --strict-environment
 ```
 
-The compile step rejects a manuscript over ten pages, the IJCNN maximum with
-paid extra pages, and fails on overfull
-boxes or unresolved citations/references. It then runs the P10 submission
-checker for anonymity, PDF structure, page size, font embedding, and the
-AI-use disclosure.
+The compile step checks main.tex and supplement.tex separately, enforcing the
+ten-page main-paper contract and rejecting overfull boxes or unresolved
+citations/references in either document. Both PDFs undergo the existing
+anonymity, PDF structure, page size, font embedding and AI-disclosure checks.
 
 ## Full experiment reproduction
 

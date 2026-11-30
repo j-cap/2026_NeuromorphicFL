@@ -8,6 +8,8 @@ transition and the frozen implementation against accidental drift.
 from __future__ import annotations
 
 import math
+import hashlib
+import json
 from pathlib import Path
 import random
 
@@ -15,6 +17,7 @@ import random
 REPO = Path(__file__).resolve().parents[2]
 IMPLEMENTATION = REPO / "src" / "neuromorphicfl" / "final_baseline_campaign.py"
 PAPER = REPO / "paper" / "ijcnn2027" / "main.tex"
+SUPPLEMENT = PAPER.with_name("supplement.tex")
 
 
 def check_scalar_encoder() -> None:
@@ -137,13 +140,40 @@ def check_implementation_correspondence() -> None:
         "\\vect{a}_i^r=\\frac{p_i}{\\eta_r}\\vect{\\delta}_i^r",
         "\\vect{C}^r=\\sum_{i=1}^M\\vect{c}_i^r",
         "\\vect{w}^{r+1}=\\vect{w}^r+q_r\\vect{C}^r",
-        "A_r=P_r-R_r+L_r+B_r",
-        "\\E[A_r\\mid\\mathcal{F}_r]",
-        "This normalized trajectory ratio compares realized first-order descent",
+        "N_R^{\\rm coord}\\leq",
+        "U_R\\leq135P_R",
+        "\\label{eq:silent-state}",
+        "Supplementary Analysis",
     )
     absent = [snippet for snippet in paper_requirements if snippet not in paper]
     if absent:
         raise AssertionError(f"paper theory contract drift: {absent}")
+
+    # The complete reviewed argument is retained in a separate document.
+    # Only its results cross-reference and trailing blank lines are normalized.
+    contract = json.loads((PAPER.parent / "evidence/analysis_supplement_contract.json").read_text())
+    extended = (PAPER.parent / "supplementary/extended_analysis.tex").read_text()
+    original = extended
+    for old, new in contract["relocation_substitutions"].items():
+        original = original.replace(new, old)
+    original = original.rstrip("\n") + "\n" * contract["analysis_trailing_lf_count"]
+    assert hashlib.sha256(original.encode()).hexdigest() == contract["original_analysis_body_sha256"]
+    audit = (PAPER.parent / "supplementary/alignment_audit.tex").read_text(encoding="utf-8")
+    audit = audit.rstrip("\n") + "\n" * contract["audit_trailing_lf_count"]
+    assert hashlib.sha256(audit.encode()).hexdigest() == contract["alignment_discussion_sha256"]
+    for fragment in ("A_r=P_r-R_r+L_r+B_r", "\\E[A_r\\mid\\mathcal{F}_r]",
+                     "This normalized trajectory ratio compares realized first-order descent",
+                     "Since the theorem does not bound", "\\label{eq:stationarity}"):
+        assert fragment in extended, ("missing relocated analysis", fragment)
+    for fragment in ("\\begin{theorem}", "\\label{eq:stationarity}",
+                     "\\input{generated/review_m1_m3_alignment_table}"):
+        assert fragment not in paper, ("extended analysis returned to main paper", fragment)
+    supplement = " ".join(SUPPLEMENT.read_text().split())
+    for fragment in ("expected aggregate alignment is not proved", "ReLU",
+                     "global smoothness", "not a convergence guarantee",
+                     "\\input{supplementary/extended_analysis}",
+                     "\\input{supplementary/alignment_audit}"):
+        assert fragment in supplement, ("missing supplement scope", fragment)
 
 
 def main() -> None:

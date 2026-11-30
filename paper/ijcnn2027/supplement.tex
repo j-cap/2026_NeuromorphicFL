@@ -1,0 +1,193 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{xcolor}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+% Historical revision wrappers remain only to avoid rewriting reviewed text.
+% They produce ordinary black manuscript text.
+\newcommand{\rev}[1]{#1}
+\newcommand{\prov}[1]{#1}
+\newcommand{\newrev}[1]{#1}
+\newcommand{\spacerev}[1]{#1}
+\newcommand{\actionrev}[1]{#1}
+\definecolor{p19blue}{RGB}{0,85,170}
+\newcommand{\pNineteenRev}[1]{#1}
+\definecolor{reviewred}{RGB}{190,0,0}
+\newcommand{\reviewrev}[1]{#1}
+% Historical M1 revision wrappers now render black.
+% New consolidation changes are highlighted separately by \coreColor.
+\newcommand{\mOneColor}{}
+\newcommand{\mOneRev}[1]{{\mOneColor #1}}
+% November 26 consolidation: all newly written manuscript text is blue.
+% Set \coreColor to empty for a clean submission copy.
+\definecolor{coreblue}{RGB}{0,75,155}
+\newcommand{\coreColor}{\color{coreblue}}
+\newcommand{\coreRev}[1]{{\coreColor #1}}
+% Completed MLP integration: new/rewritten blocks are orange.
+% Set both \coreColor and \mlpColor to empty for a clean submission copy.
+\definecolor{mlporange}{RGB}{175,75,0}
+\newcommand{\mlpColor}{\color{mlporange}}
+\newcommand{\mlpRev}[1]{{\mlpColor #1}}
+% Calibrated participation integration: new/rewritten text is dark green.
+% Also set \participationColor to empty for a clean submission copy.
+\definecolor{participationgreen}{RGB}{0,110,80}
+\newcommand{\participationColor}{\color{participationgreen}}
+\newcommand{\participationRev}[1]{{\participationColor #1}}
+% M1/M3 review revision: new/rewritten manuscript material is purple.
+% Also empty \qualityAuditColor when preparing a clean submission copy.
+\definecolor{qualityauditpurple}{RGB}{115,35,145}
+\newcommand{\qualityAuditColor}{\color{qualityauditpurple}}
+\newcommand{\qualityAuditRev}[1]{{\qualityAuditColor #1}}
+% M2 restructuring: new/rewritten main and supplement text is crimson.
+% Also empty \analysisColor when preparing clean copies.
+\definecolor{analysiscrimson}{RGB}{160,25,55}
+\newcommand{\analysisColor}{\color{analysiscrimson}}
+\newcommand{\analysisRev}[1]{{\analysisColor #1}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{algorithm}{Algorithm}
+
+% IEEEtran uses stretchable display skips to align the bottoms of adjacent
+% columns.  In equation-heavy columns, that stretch can become conspicuous.
+% Retain normal separation while limiting how much the page builder may add.
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}%
+}
+
+
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thetable}{S\Roman{table}}
+\title{Supplementary Analysis for Event-FedAvg}
+\author{\IEEEauthorblockN{Anonymous Authors}}
+\begin{document}
+\maketitle
+
+\section{Scope and Operator}
+\analysisRev{This document collects the extended communication and optimization
+analysis accompanying Event-FedAvg. The state and event-budget bounds hold
+pathwise, and the alignment decomposition is an exact identity wherever the
+gradients exist. The smooth-objective descent and gradient-norm bounds require
+additional assumptions: expected aggregate alignment is not proved for this
+encoder, and its defect is not controlled. The CNN and ResNet implementations
+use ReLU, which does not imply global smoothness in the network parameters.
+The conditional result is an idealized optimization interpretation, not a
+convergence guarantee for the reported networks.}
+
+{\analysisColor
+We consider full participation by $M$ clients over rounds $r=1,\ldots,R$,
+with common server model $\vect w^r\in\mathbb R^d$. Client objectives $F_i$
+have fixed weights $p_i>0$, $\sum_i p_i=1$, and
+$F(\vect w)=\sum_i p_iF_i(\vect w)$. Each client starts from $\vect w^r$ and
+performs $E_r$ local SGD steps of size $\eta_r>0$:
+\begin{equation}
+ \vect\delta_i^r=\vect w_{i,E_r}^r-\vect w^r
+ =-\eta_r\sum_{e=0}^{E_r-1}\vect g_{i,e}^r.
+ \label{eq:local-delta}
+\end{equation}
+Here $\vect g_{i,e}^r$ is the stochastic local gradient. With coordinate
+threshold $\vartheta>0$, leak $0\leq\rho_r\leq1$, and post-reset state
+$\vect z_i^1=\vect0$, the client computes
+\begin{align}
+ \vect a_i^r&=\frac{p_i}{\eta_r}\vect\delta_i^r,
+ &\widetilde{\vect z}_i^r&=\rho_r\vect z_i^r+\vect a_i^r,\\
+ m_{ij}^r&=\ind{|\widetilde z_{ij}^r|\geq\vartheta},
+ &c_{ij}^r&=m_{ij}^r\operatorname{sign}(\widetilde z_{ij}^r),\\
+ \vect z_i^{r+1}&=(\vect1-\vect m_i^r)\odot\widetilde{\vect z}_i^r.
+\end{align}
+Thus a fired coordinate resets fully, including overshoot. The independent
+quantum $q_r>0$ scales the server aggregate:
+\begin{equation}
+ \vect C^r=\sum_i\vect c_i^r,\qquad
+ \vect w^{r+1}=\vect w^r+q_r\vect C^r.
+ \label{eq:server-update}
+\end{equation}
+The experiments use $q_r=q_0(1+r/r_0)^{-\alpha}$. The following analysis uses
+this mathematical update in real arithmetic. Exact lossless transport preserves
+the implementation's ordered float32 update through charged fidelity corrections,
+as specified in the main paper. The bounds below concern the full-participation
+operator and do not prove convergence under client sampling.
+}
+
+% Queue the wide audit table before the long analysis so it stays within the
+% document rather than forming an isolated terminal float page.
+\input{generated/review_m1_m3_alignment_table}
+\section{Extended Communication and Alignment Analysis}
+\input{supplementary/extended_analysis}
+
+\section{Fixed-Threshold Limitation}
+\analysisRev{A silent nonstationary trajectory is possible for fixed
+$0\leq\rho<1$ and $\vartheta>0$. Consider $M=1$, $E_r=1$, the exact gradient
+of $F(w)=w^2/2$, and $z^1=0$. For any local learning rate $\eta_r>0$,
+$\delta^r=-\eta_rw^r$ and $a^r=-w^r$. Choose
+$0<|w^1|<(1-\rho)\vartheta$. As long as no event occurs,
+\begin{equation}
+ \widetilde z^r=-w^1\sum_{k=0}^{r-1}\rho^k
+ =-w^1\frac{1-\rho^r}{1-\rho}.
+\end{equation}
+Its magnitude stays strictly below $\vartheta$, so induction shows that
+no event ever occurs, for any positive quantum schedule. Hence $w^r=w^1$
+and $\nabla F(w^r)=w^1\neq0$ for every round. This smooth quadratic
+counterexample rules out a general exact-stationarity guarantee with fixed
+leakage and thresholding. It does not quantify the predictive error of the
+reported neural-network experiments. It is consistent with the conditional
+theorem: here $A_r=0$, so its alignment assumption requires
+$\beta_r\geq\kappa|w^1|^2$, and the defect term cannot vanish.}
+
+\Needspace{5\baselineskip}
+\section{Historical Alignment Audit}
+\label{sec:supplement-audit}
+\label{sec:experiments}
+\analysisRev{The supporting Fashion-MNIST study uses the 25,818-parameter tanh
+MLP (784--32--16--10), ten equally weighted clients and ten paired seeds per
+condition. It runs 150 rounds with
+$(\vartheta,q_0,\alpha)=(0.025,0.005,0.1)$, $\rho=0.999$ and $r_0=100$,
+crossing IID/strong non-IID partitions with $E\in\{1,5\}$.
+Local learning rate is 0.1, L2 coefficient 0.0001, batch size 32, and
+initialization scale is 0.5. Each client holds 6,000 training examples;
+strong non-IID clients receive 55\% from their dominant class and 5\% from
+each other class. Partition seeds are 2500--3400 in steps of 100, paired with
+training seeds 72500--73400. These settings and the original accounting are
+separate from the primary calibrated full-horizon panels.}
+
+\qualityAuditRev{Checkpoints at round one and every five rounds give 31
+observations per seed, each reconstructed by a separate seeded replay.
+Full reference gradients use all 6,000 training images per client, or
+60,000 in total. Table~\ref{tab:alignment-factorial} summarizes the ten
+seed-level values in each condition; checkpoints within a seed are correlated.}
+
+\input{supplementary/alignment_audit}
+
+\analysisRev{The recorded reference-objective change admits the identity
+$\Delta F_r=-q_rA_r+\mathcal R_r$, where
+$\mathcal R_r=\Delta F_r+q_rA_r$. The association between this realized
+remainder and the sampled event scale is descriptive. Neither the exploratory
+$\kappa_0$ reference nor positive observed alignment estimates a global
+smoothness constant or establishes the theorem's conditional expectation.
+The thirty-one checkpoints are not complete-round sums for the 150-round
+trajectory. The detailed checkpoint records, per-seed contrasts and sensitivity
+analysis accompany the reproducibility artifact.}
+
+\section*{Acknowledgment}
+OpenAI ChatGPT and Codex~\cite{openai2026chatgpt} assisted language editing
+and development of experimental and validation code. The authors designed
+the study, and the authors verified all scientific claims and take
+responsibility for the content. AI output did not serve as scientific evidence.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

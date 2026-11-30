@@ -47,6 +47,8 @@ def selected_files() -> set[Path]:
     paths: set[Path] = set()
     exact = (
         "paper/ijcnn2027/main.tex",
+        "paper/ijcnn2027/supplement.tex",
+        "paper/ijcnn2027/evidence/analysis_supplement_contract.json",
         "paper/ijcnn2027/references.bib",
         "paper/ijcnn2027/IEEEtran.cls",
         "paper/ijcnn2027/IEEEtran.bst",
@@ -94,6 +96,7 @@ def selected_files() -> set[Path]:
         "paper/ijcnn2027/figures/three_architecture_*.pdf",
         "paper/ijcnn2027/figures/p20_*.pdf",
         "paper/ijcnn2027/supplementary/*.md",
+        "paper/ijcnn2027/supplementary/*.tex",
         "experiments/p*.py",
         "experiments/final_baseline_*.py",
         "experiments/results/p3_cifar10/*.csv",
