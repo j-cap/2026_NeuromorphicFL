@@ -153,3 +153,11 @@ fmnist_mlp_calibrated.log
 !experiments/results/calibrated_participation_v1/*.json
 !experiments/results/calibrated_participation_v1/*_comparison.pdf
 !experiments/results/calibrated_participation_v1/*_comparison.png
+
+# Fresh common-budget CNN calibration and confirmation; local state stays local.
+!experiments/results/cifar10_cnn_calibrated_v1/
+!experiments/results/cifar10_cnn_calibrated_v1/*.csv
+!experiments/results/cifar10_cnn_calibrated_v1/*.json
+!experiments/results/cifar10_cnn_calibrated_v1/comparison.pdf
+!experiments/results/cifar10_cnn_calibrated_v1/comparison.png
+cifar10_cnn_calibrated.log

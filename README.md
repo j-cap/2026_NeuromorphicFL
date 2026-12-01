@@ -102,3 +102,12 @@ message bytes, native updates, predictions and communication accounting while
 reducing the dominant STC serialization cost. Run commands stay the same.
 
 The report in `report/main.tex` is intentionally more detailed than a paper draft. It is the project knowledge base from which the manuscript is distilled, and it records both successful mechanisms and falsified hypotheses.
+
+## Common-budget CNN replacement
+
+The fresh five-method CNN calibration and ten-seed confirmation are prepared in
+[`experiments/CIFAR10_CNN_CALIBRATED.md`](experiments/CIFAR10_CNN_CALIBRATED.md).
+All methods use one validation criterion, 18 screening configurations, and
+three full-horizon continuations. Run calibration first, inspect the frozen
+selection, then run all fifty fresh confirmation fits. The guide includes
+parallel execution, resume, and result-commit commands.
