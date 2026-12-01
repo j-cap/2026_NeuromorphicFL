@@ -1,0 +1,10 @@
+{
+  "contract_sha256": "6dd1dd1794cd8f58bbc8e51c1a0ae13a133316a509788fdd1225475ed461ff34",
+  "frozen_selection_sha256": "b28acf94e40361e6c745c97f07d0e7670651e4737790855852372193750bf6a3",
+  "raw_receipts_unchanged": true,
+  "round_records": 90000,
+  "runs": 50,
+  "sampled_fingerprints": 1550,
+  "selection_sha256": "7cd29e7ce9380cbd27ae0dfa6f9e3defac7f74a1ed82eb3f8d0ffe214466bb64",
+  "statistics": "descriptive_unadjusted_paired_Student_t_log_ratios"
+}

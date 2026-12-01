@@ -1,0 +1,168 @@
+{
+  "data_manifest": {
+    "class_counts": [
+      [
+        2750,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250
+      ],
+      [
+        250,
+        2750,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250
+      ],
+      [
+        250,
+        250,
+        2750,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250
+      ],
+      [
+        250,
+        250,
+        250,
+        2750,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250
+      ],
+      [
+        250,
+        250,
+        250,
+        250,
+        2750,
+        250,
+        250,
+        250,
+        250,
+        250
+      ],
+      [
+        250,
+        250,
+        250,
+        250,
+        250,
+        2750,
+        250,
+        250,
+        250,
+        250
+      ],
+      [
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        2750,
+        250,
+        250,
+        250
+      ],
+      [
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        2750,
+        250,
+        250
+      ],
+      [
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        2750,
+        250
+      ],
+      [
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        2750
+      ]
+    ],
+    "client_indices_sha256": [
+      "399239817e001fdd0e576bdbcf32a22e2687cd4d565ba7cc2771d491c587d72e",
+      "2dacc3d97357c8fd1a80185aebb83bf9b692490a11e886c38217df7c41bdba57",
+      "8579c845890e1df4cfbf67d254187d3755292d049ebf8ce441890b7497669a3c",
+      "add4e5072bbe59b7805a4bfa0b9d3ae154ed2cfd5ca5ec1f496c4ec8498f9179",
+      "d1c9b302e857f38b711aaf2f8f8e3f13648d3f134819ce7589798229baf8904a",
+      "c9904fc9ef4ada34c46dd4b9450eb9fe502d413dcd29ed61d6670587eb2481d4",
+      "527d5989b760614e304decdd5f6b0fc6e37027b716cbcecc942d149b4f35c198",
+      "4fe6b9ab84992dcec9505bb335347cf8f40e1009795768ee30ef75c3d63acf6f",
+      "6dfeaecd55df718ab63dc1042258464622f538c879b6f06e752afd128194cd66",
+      "eb3cb88b7d89f0325372bc84b14f338d82f75ba97b4d694a0b7363017314dadc"
+    ],
+    "diagnostic_indices_sha256": "b35dff072e4adc8ed7f6da96e491f6d179bbabb8d9cf573090c404173e403f42",
+    "examples_per_client": 5000,
+    "heldout_indices_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "partition_seed": 15400,
+    "scope": "test",
+    "split_seed": null,
+    "test_manifest_sha256": "1f664e182ed21b82eac7426288e39af0141c04821095a2dc2829d726aa76ba9d",
+    "training_examples": 50000,
+    "validation_examples": 0
+  },
+  "identity": {
+    "architecture": "cnn_20570",
+    "config_sha256": "38912a998cae6e76c4a19bb649e3873d7a97b317e7eb96d4a0c76ace2ac6ceef",
+    "contract_sha256": "6dd1dd1794cd8f58bbc8e51c1a0ae13a133316a509788fdd1225475ed461ff34",
+    "dataset": "cifar10",
+    "method": "event",
+    "partition_seed": 15400,
+    "phase": "confirmation",
+    "point_id": "event_t0p025_q0p005_a0p2",
+    "selection_sha256": "7cd29e7ce9380cbd27ae0dfa6f9e3defac7f74a1ed82eb3f8d0ffe214466bb64",
+    "stage_horizon": 1800,
+    "train_seed": 105400
+  },
+  "invocation_wall_seconds": 1441.8716909000068,
+  "sha256": {
+    "evaluation": "d1419dd8da5f8aa4dba0a97f46c592191d42624a156af43dab02ad2fd50e22bf",
+    "history": "d5b412a989641a21c83a8daf93e6605e1bed1cb58d871543b21114c998a3c2e7",
+    "rounds": "0c23a3f89df3cce22ce056ce30381fda48e9435d06e30b5141ddfea785071f3c",
+    "summary": "3adfb1da2aea25a51224eb0bd519f0790b1472ecd6ca55733cd3d1b3721a0fe5"
+  },
+  "state": "complete"
+}

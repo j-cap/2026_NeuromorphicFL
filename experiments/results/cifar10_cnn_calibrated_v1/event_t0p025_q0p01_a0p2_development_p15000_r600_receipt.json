@@ -1,0 +1,167 @@
+{
+  "data_manifest": {
+    "class_counts": [
+      [
+        2475,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225
+      ],
+      [
+        225,
+        2475,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225
+      ],
+      [
+        225,
+        225,
+        2475,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225
+      ],
+      [
+        225,
+        225,
+        225,
+        2475,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225
+      ],
+      [
+        225,
+        225,
+        225,
+        225,
+        2475,
+        225,
+        225,
+        225,
+        225,
+        225
+      ],
+      [
+        225,
+        225,
+        225,
+        225,
+        225,
+        2475,
+        225,
+        225,
+        225,
+        225
+      ],
+      [
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        2475,
+        225,
+        225,
+        225
+      ],
+      [
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        2475,
+        225,
+        225
+      ],
+      [
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        2475,
+        225
+      ],
+      [
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        2475
+      ]
+    ],
+    "client_indices_sha256": [
+      "b81b15c9086a3c95a51e9ffc92ee3794475122b759e528953e25212237c5fd4c",
+      "674710d2a26b6310b0e19da06340a12243c6b274dd7f3ab6685f4dfc311882c8",
+      "87498ae6fa1e5a768db0bb220f71ec6794fe4bcca54fed8b70cb09d9daa786b4",
+      "f27126d4f87606b02f0efa3fd7d1c52eec34ea35cab5e0b2b0a91cacab310138",
+      "b50b1659256cc72634ad07042cfb3374885d1e12716963fbb9935c136e595bf3",
+      "fbd4bf65e2b7af8de89b05d861e95968be75afab67410eeb17620c5f1a4022b1",
+      "8ed1549a5faa15682267ef9641dfb7b314e562c012a0a731e22ace4276673e97",
+      "5692835555cfd6565b921f839625a53f40aceef2021fa5cf565776eeb41a4254",
+      "5fa9cf886f50928b823a0723a1add8aa0bbb53c60e5458cbce67b5a36cfe01d9",
+      "fb34bf2c3bcedc3e43118cbe61ad600affedec8d3e2a6b4dd6cba22f0138c712"
+    ],
+    "diagnostic_indices_sha256": "984f9416f8c15f99579e168902e9f85d64a8472224b892c2fdc9b3e3b9d8722e",
+    "examples_per_client": 4500,
+    "heldout_indices_sha256": "1df1a3f85460363b60bc75b4171d8fd7806eee1aa37ed521097d29bdedad9b9b",
+    "partition_seed": 15000,
+    "scope": "validation",
+    "split_seed": 25000,
+    "training_examples": 45000,
+    "validation_examples": 5000
+  },
+  "identity": {
+    "architecture": "cnn_20570",
+    "config_sha256": "31ff8472fa48bfc3bcf3ad5c1ab0826d8d7194662e572cc0662f29ccc4761369",
+    "contract_sha256": "6dd1dd1794cd8f58bbc8e51c1a0ae13a133316a509788fdd1225475ed461ff34",
+    "dataset": "cifar10",
+    "method": "event",
+    "partition_seed": 15000,
+    "phase": "development",
+    "point_id": "event_t0p025_q0p01_a0p2",
+    "selection_sha256": null,
+    "stage_horizon": 600,
+    "train_seed": 105000
+  },
+  "invocation_wall_seconds": 477.53757440001937,
+  "sha256": {
+    "evaluation": "6c72fd9a0b8be3abef386c7734ebf7d26d9c202c53976d4c2a4d0cf84863b8c1",
+    "history": "f8462c0c4a5f9141fcdbd71bcbed5faa8614d25e8ba970238bf579d12c37dd11",
+    "rounds": "6ccf06b2067d29073053974ac7724f41b498ff2b82155751fc605d8247582fc9",
+    "summary": "d6b9407998be8a5eaf795d01bd14e113665695c8172c7fd901c097cf89ac590f"
+  },
+  "state": "complete"
+}

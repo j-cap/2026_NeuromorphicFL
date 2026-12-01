@@ -1,0 +1,259 @@
+{
+  "complete": true,
+  "contract_sha256": "6dd1dd1794cd8f58bbc8e51c1a0ae13a133316a509788fdd1225475ed461ff34",
+  "expected": 50,
+  "finished": 50,
+  "selection_sha256": "7cd29e7ce9380cbd27ae0dfa6f9e3defac7f74a1ed82eb3f8d0ffe214466bb64",
+  "states": [
+    {
+      "method": "event",
+      "partition_seed": 15100,
+      "state": "complete"
+    },
+    {
+      "method": "event",
+      "partition_seed": 15200,
+      "state": "complete"
+    },
+    {
+      "method": "event",
+      "partition_seed": 15300,
+      "state": "complete"
+    },
+    {
+      "method": "event",
+      "partition_seed": 15400,
+      "state": "complete"
+    },
+    {
+      "method": "event",
+      "partition_seed": 15500,
+      "state": "complete"
+    },
+    {
+      "method": "event",
+      "partition_seed": 15600,
+      "state": "complete"
+    },
+    {
+      "method": "event",
+      "partition_seed": 15700,
+      "state": "complete"
+    },
+    {
+      "method": "event",
+      "partition_seed": 15800,
+      "state": "complete"
+    },
+    {
+      "method": "event",
+      "partition_seed": 15900,
+      "state": "complete"
+    },
+    {
+      "method": "event",
+      "partition_seed": 16000,
+      "state": "complete"
+    },
+    {
+      "method": "strom",
+      "partition_seed": 15100,
+      "state": "complete"
+    },
+    {
+      "method": "strom",
+      "partition_seed": 15200,
+      "state": "complete"
+    },
+    {
+      "method": "strom",
+      "partition_seed": 15300,
+      "state": "complete"
+    },
+    {
+      "method": "strom",
+      "partition_seed": 15400,
+      "state": "complete"
+    },
+    {
+      "method": "strom",
+      "partition_seed": 15500,
+      "state": "complete"
+    },
+    {
+      "method": "strom",
+      "partition_seed": 15600,
+      "state": "complete"
+    },
+    {
+      "method": "strom",
+      "partition_seed": 15700,
+      "state": "complete"
+    },
+    {
+      "method": "strom",
+      "partition_seed": 15800,
+      "state": "complete"
+    },
+    {
+      "method": "strom",
+      "partition_seed": 15900,
+      "state": "complete"
+    },
+    {
+      "method": "strom",
+      "partition_seed": 16000,
+      "state": "complete"
+    },
+    {
+      "method": "dense",
+      "partition_seed": 15100,
+      "state": "complete"
+    },
+    {
+      "method": "dense",
+      "partition_seed": 15200,
+      "state": "complete"
+    },
+    {
+      "method": "dense",
+      "partition_seed": 15300,
+      "state": "complete"
+    },
+    {
+      "method": "dense",
+      "partition_seed": 15400,
+      "state": "complete"
+    },
+    {
+      "method": "dense",
+      "partition_seed": 15500,
+      "state": "complete"
+    },
+    {
+      "method": "dense",
+      "partition_seed": 15600,
+      "state": "complete"
+    },
+    {
+      "method": "dense",
+      "partition_seed": 15700,
+      "state": "complete"
+    },
+    {
+      "method": "dense",
+      "partition_seed": 15800,
+      "state": "complete"
+    },
+    {
+      "method": "dense",
+      "partition_seed": 15900,
+      "state": "complete"
+    },
+    {
+      "method": "dense",
+      "partition_seed": 16000,
+      "state": "complete"
+    },
+    {
+      "method": "stc",
+      "partition_seed": 15100,
+      "state": "complete"
+    },
+    {
+      "method": "stc",
+      "partition_seed": 15200,
+      "state": "complete"
+    },
+    {
+      "method": "stc",
+      "partition_seed": 15300,
+      "state": "complete"
+    },
+    {
+      "method": "stc",
+      "partition_seed": 15400,
+      "state": "complete"
+    },
+    {
+      "method": "stc",
+      "partition_seed": 15500,
+      "state": "complete"
+    },
+    {
+      "method": "stc",
+      "partition_seed": 15600,
+      "state": "complete"
+    },
+    {
+      "method": "stc",
+      "partition_seed": 15700,
+      "state": "complete"
+    },
+    {
+      "method": "stc",
+      "partition_seed": 15800,
+      "state": "complete"
+    },
+    {
+      "method": "stc",
+      "partition_seed": 15900,
+      "state": "complete"
+    },
+    {
+      "method": "stc",
+      "partition_seed": 16000,
+      "state": "complete"
+    },
+    {
+      "method": "ef_topk",
+      "partition_seed": 15100,
+      "state": "complete"
+    },
+    {
+      "method": "ef_topk",
+      "partition_seed": 15200,
+      "state": "complete"
+    },
+    {
+      "method": "ef_topk",
+      "partition_seed": 15300,
+      "state": "complete"
+    },
+    {
+      "method": "ef_topk",
+      "partition_seed": 15400,
+      "state": "complete"
+    },
+    {
+      "method": "ef_topk",
+      "partition_seed": 15500,
+      "state": "complete"
+    },
+    {
+      "method": "ef_topk",
+      "partition_seed": 15600,
+      "state": "complete"
+    },
+    {
+      "method": "ef_topk",
+      "partition_seed": 15700,
+      "state": "complete"
+    },
+    {
+      "method": "ef_topk",
+      "partition_seed": 15800,
+      "state": "complete"
+    },
+    {
+      "method": "ef_topk",
+      "partition_seed": 15900,
+      "state": "complete"
+    },
+    {
+      "method": "ef_topk",
+      "partition_seed": 16000,
+      "state": "complete"
+    }
+  ]
+}
