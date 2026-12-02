@@ -1,0 +1,36 @@
+{
+  "all_original_text_files_unchanged": true,
+  "confirmation_rounds": 90000,
+  "confirmation_runs": 50,
+  "continued_stages": 15,
+  "contract_sha256": "6dd1dd1794cd8f58bbc8e51c1a0ae13a133316a509788fdd1225475ed461ff34",
+  "exact_continuation_prefixes": 15,
+  "final_cost_wins": {
+    "dense": 10,
+    "ef_topk": 10,
+    "stc": 7,
+    "strom": 9
+  },
+  "independent_accounting": true,
+  "independent_selection_and_statistics": true,
+  "raw_stage_csvs": 620,
+  "raw_stage_round_records": 171000,
+  "rebuilt_numerical_products": [
+    "confirmation_coverage.csv",
+    "confirmation_completion.json",
+    "confirmation_runs.csv",
+    "confirmation_history.csv",
+    "endpoint_summary.csv",
+    "paired_endpoints.csv",
+    "target_crossings.csv",
+    "paired_targets.csv",
+    "analysis_audit.json"
+  ],
+  "results_commit": "6f938a0478d84ae3ba8325440deddbe35f2675c7",
+  "sampled_stage_fingerprints": 3005,
+  "screen_stages": 90,
+  "selection_sha256": "7cd29e7ce9380cbd27ae0dfa6f9e3defac7f74a1ed82eb3f8d0ffe214466bb64",
+  "training_or_image_access": false,
+  "unique_calibration_rounds": 72000,
+  "verified_training_sources": 49
+}
