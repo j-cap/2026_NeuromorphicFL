@@ -161,3 +161,11 @@ fmnist_mlp_calibrated.log
 !experiments/results/cifar10_cnn_calibrated_v1/comparison.pdf
 !experiments/results/cifar10_cnn_calibrated_v1/comparison.png
 cifar10_cnn_calibrated.log
+
+# Matched participation rerun with confirmed CNN settings.
+!experiments/results/confirmed_participation_v1/
+!experiments/results/confirmed_participation_v1/*.csv
+!experiments/results/confirmed_participation_v1/*.json
+!experiments/results/confirmed_participation_v1/*_comparison.pdf
+!experiments/results/confirmed_participation_v1/*_comparison.png
+confirmed_participation.log

@@ -1,0 +1,21 @@
+{
+  "CNN_raw_results_commit": "6f938a0478d84ae3ba8325440deddbe35f2675c7",
+  "files": {
+    "experiments/results/cifar10_cnn_calibrated_v1/analysis_confirmation_audit.json": "77929287404e9b838f93273aa25fd06567aaa2e1843183d7a173ec1ed7355888",
+    "experiments/results/cifar10_cnn_calibrated_v1/confirmation_history.csv": "aa3e4ff4e48cd8352d91675dbbdf8b9f4925909da17da97a79626f765eaf207c",
+    "experiments/results/cifar10_cnn_calibrated_v1/confirmation_runs.csv": "c4abb8ecbeb113771af5d61788654db582c37ab2ebe595fa88cfa8bcf90d0639",
+    "experiments/results/cifar10_cnn_calibrated_v1/endpoint_summary.csv": "de5040a1f52baea1aeed872218fbcf7fedca67ef9f2ab976fcbaaab67b83b08f",
+    "experiments/results/cifar10_cnn_calibrated_v1/frozen_selection.json": "b28acf94e40361e6c745c97f07d0e7670651e4737790855852372193750bf6a3",
+    "experiments/results/cifar10_cnn_calibrated_v1/protocol.json": "96c03dfb245956ebd851e0f20c35178a9ea52b0dad01fc4c167028a8839f1552",
+    "experiments/results/fmnist_mlp_calibrated_v1/confirmation_history.csv": "797209e03cfb82cbb81fbeb03ce308b62ae0c59bd280dd9aa32aed162afc1d57",
+    "experiments/results/fmnist_mlp_calibrated_v1/confirmation_runs.csv": "5f02078faffa8bc76273d458addd6bbf1e780c11e73fbadc381d4796a594a381",
+    "experiments/results/resnet14_core_confirmation_v1/confirmation_history.csv": "8a5112753a2eac72e3bc25511f8d53f32819cc9ac5f666d2ce021b525b333e2f",
+    "experiments/results/resnet14_core_confirmation_v1/confirmation_runs.csv": "d5a6dfb6e8359e9af252a05849bcf8380144daa7f7f863918667f0d4be62dfda",
+    "paper/ijcnn2027/build_calibrated_core.py": "2b293114e430392c1def3af3cd3d17423769734586858a838f9b4a376df2c3e9",
+    "paper/ijcnn2027/evidence/three_architecture_endpoint_effects.csv": "2399acf16695dfe0454e1975f4ee543fdf7c7deaf06a8c8803ab0bfe06095d05",
+    "paper/ijcnn2027/evidence/three_architecture_endpoints.csv": "cee66491d13b6b1fd8a1381ba872d56595cb0ad7e2530d2ae593901b0e9a396f",
+    "paper/ijcnn2027/evidence/three_architecture_targets.csv": "e59e1b6c179318a0de122bd9c88e98693080ec06dac822818d0cf57d746ac946"
+  },
+  "research_input_commit": "f37969cbc65187c83f50dceda3f80160aaa14722",
+  "status": "confirmed_CNN_replacement_only"
+}

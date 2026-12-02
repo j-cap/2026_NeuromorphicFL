@@ -1,0 +1,13 @@
+panel,analysis,reference,target_percent,event_reached,reference_reached,common_hits,saving_percent,saving_ci95_low,saving_ci95_high
+resnet14,post_hoc,strom,70,10,10,10,49.8569016117,47.9010134734,51.7393622487
+resnet14,post_hoc,stc,70,10,10,10,4.93452540553,-1.59037330955,11.0403459948
+resnet14,post_hoc,ef_topk,70,10,10,10,52.783046889,51.111330916,54.3975996309
+resnet14,post_hoc,dense,70,10,3,3,98.3577762647,98.049666689,98.6172113343
+resnet14,post_hoc,strom,72,10,9,9,49.9785878282,47.4190495211,52.4135327933
+resnet14,post_hoc,stc,72,10,10,10,1.82536971616,-4.36739484382,7.65067916286
+resnet14,post_hoc,ef_topk,72,10,10,10,51.2426505619,49.4201101649,52.9995195327
+resnet14,post_hoc,dense,72,10,0,0,,,
+resnet14,post_hoc,strom,75,8,0,0,,,
+resnet14,post_hoc,stc,75,8,10,8,-1.89214949048,-9.96335665366,5.58663864282
+resnet14,post_hoc,ef_topk,75,8,10,8,49.2073845577,46.0121246724,52.2135337274
+resnet14,post_hoc,dense,75,8,0,0,,,

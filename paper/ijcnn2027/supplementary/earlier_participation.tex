@@ -1,0 +1,59 @@
+\section{Earlier-Setting Partial-Participation Study}
+\label{sec:supplement-earlier-participation}
+{\readerColor
+The following completed study uses the earlier CNN calibration and remains
+separate from the recalibrated full-participation comparisons in the main
+paper. It does not evaluate the newly selected CNN configurations.
+Event uses $(\vartheta,q_0,\alpha)=(0.05,0.01,0.2)$, Str\"om-style pulses use
+$(\vartheta,\gamma)=(0.05,2)$, and FedAvg uses
+$\gamma_r=4(1+r/100)^{-0.3}$. STC uses $(p_{\rm up},p_{\rm down},\gamma)=(1,1,2)$;
+EF-TopK uses global retention 0.05 and gain one.
+These settings transfer unchanged to 50 clients, with 1,000 training images
+each, 55\% dominant-class examples, and 5\% from each other class.
+The study uses ten paired partition seeds (13100--14000 in steps of 100),
+local-SGD seeds offset by 100000, and sampling seeds offset by 200000.
+Fifty, ten, or five clients participate per round over 1,800 rounds.
+Inactive residuals persist; Event applies leakage for elapsed global rounds.
+Exact catch-up replays missed server messages or uses a smaller dense checkpoint.
+Conservative unicast includes final synchronization of all clients;
+operational accounting omits that final step.}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{figures/calibrated_participation_trajectories.pdf}
+\caption{\readerRev{Earlier-setting CNN participation study with 50
+registered clients and (a) 100\%, (b) 20\%, or (c) 10\% participation. Each cell
+contains ten paired seeds with 1,800 rounds. Lines show arithmetic mean test
+accuracy against mean conservative total unicast cost; bands are $\pm$ one
+sample SD of accuracy. Costs include exact returning-client catch-up and a final
+synchronization of all clients. The logarithmic cost axis includes recipient
+copies. These curves do not define the per-run target crossings.}}
+\label{fig:partial-participation}
+\end{figure*}
+
+\input{generated/historical_participation_results}
+
+\Needspace{6\baselineskip}
+\readerRev{\textbf{Partial participation and exact catch-up.}
+Event has the lowest final traffic in every paired comparison at all fractions
+(Fig.~\ref{fig:partial-participation}, Table~\ref{tab:calibrated-participation})
+and the highest mean final accuracy. At 20\% and 10\% participation,
+it uses 2.088 and 1.970~Gbit.
+The paired final savings versus STC are 9.4\% [8.6,10.2] and
+4.0\% [2.6,5.5]; versus Str\"om they are 5.5\% [4.5,6.4] and
+4.6\% [2.6,6.6]. All
+partial-participation accuracy intervals against the compressed references
+span zero; competitive observed quality does not establish equivalence.}
+
+\readerRev{Returning-client catch-up accounts for 75.8\% and 84.9\% of
+Event's final traffic at 20\% and 10\% participation, narrowing the savings
+against compressed protocols. The final ranking persists under operational
+accounting. Every method reaches 50\% accuracy in all ten seeds. Event's 20\%
+STC saving at this target is
+16.6\% with interval [$-5.0,33.8$], so the target-cost advantage remains
+unresolved there; at 10\% it saves 26.2\% [17.8,33.7]. At the 55\% target
+under 10\% participation, Event, Str\"om, STC, EF-TopK and FedAvg succeed in
+9, 10, 7, 8 and 0 runs; cost ratios are conditional on common hits.
+The artifact reports all targets, common-hit denominators, censored runs and
+the unresolved 20\% Str\"om comparison at 45\% accuracy.}
+

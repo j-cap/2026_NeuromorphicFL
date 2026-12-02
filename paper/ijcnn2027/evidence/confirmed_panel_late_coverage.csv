@@ -1,0 +1,16 @@
+panel,analysis,method,target_percent,reached,n_total
+resnet14,post_hoc,event,70,10,10
+resnet14,post_hoc,strom,70,10,10
+resnet14,post_hoc,stc,70,10,10
+resnet14,post_hoc,ef_topk,70,10,10
+resnet14,post_hoc,dense,70,3,10
+resnet14,post_hoc,event,72,10,10
+resnet14,post_hoc,strom,72,9,10
+resnet14,post_hoc,stc,72,10,10
+resnet14,post_hoc,ef_topk,72,10,10
+resnet14,post_hoc,dense,72,0,10
+resnet14,post_hoc,event,75,8,10
+resnet14,post_hoc,strom,75,0,10
+resnet14,post_hoc,stc,75,10,10
+resnet14,post_hoc,ef_topk,75,10,10
+resnet14,post_hoc,dense,75,0,10

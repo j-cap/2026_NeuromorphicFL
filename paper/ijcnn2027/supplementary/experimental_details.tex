@@ -1,0 +1,167 @@
+% Author-readthrough additions: implementation and experiment records moved
+% out of the main scientific description. CNN calibration and confirmation are complete.
+\begingroup
+\readerColor
+
+\section{Lossless Message Encoding and Accounting}
+\label{sec:supplement-encoding}
+Client event messages encode parameter positions and signs. The encoder
+selects the shortest byte-padded representation from Rice-coded position gaps,
+explicit indices, bitmap support, and dense alternatives. Each nonempty
+integer frame includes a 128-bit header; an empty client event set is silent.
+The explicit-index alternative provides the upper bound used in the main
+paper: at most $\lceil\log_2d\rceil$ position bits and one sign bit per event,
+plus the header and at most seven padding bits per message.
+
+The server first sums client pulses into an integer count vector.
+Scaling these counts by $q_r$ can differ in the last floating-point bits from
+the implementation's ordered accumulation of client pulses. The downlink
+therefore includes a sparse mask and 32-bit floating-point corrections where
+needed. The encoder compares this corrected aggregate representation with an
+exact ordered-pulse representation and transmits the smaller frame.
+Both preserve the implemented server update bit for bit; their complete byte
+lengths are charged. Every round has a server synchronization message,
+including rounds with an empty aggregate.
+
+Str\"om-style pulses use the same lossless position/sign encoding and exact
+downlink selection as Event. EF-TopK transmits sparse 32-bit values and retains
+its client error-feedback residual, without a second lossy server compressor.
+STC retains its native client and server compression residuals, ternary
+messages, tensor scales, and lossy server recompression.
+Encoding and decoding checks verify the transmitted values and reconstructed
+client models. The accelerated bound-one encoding routines produce the same
+bytes and format choices as the reference routines; parallel execution changes
+job scheduling, not client aggregation order.
+
+Primary unicast accounting includes encoded upload bytes, metadata, byte
+padding, initial model distribution, 32-bit per-client round requests, and
+one copy of each server frame per recipient. For full participation by $M$
+clients, a shared server frame of $B$ bits contributes $MB$ downlink bits.
+The supplementary logical-broadcast convention charges that shared frame
+once, contributing $B$ bits. This alternative models availability of a common
+delivery channel and is not the primary communication measure.
+Neither convention measures transport headers, packet loss, latency, or energy.
+
+\section{Completed Calibration Records}
+\label{sec:supplement-calibration}
+The completed CNN, ResNet-14, and MLP studies select configurations by final
+unregularized validation cross-entropy, breaking ties by total unicast traffic
+and then configuration identifier. Development uses one training/validation
+split per architecture. Confirmation uses the full official training set and
+the official test set, with initialization and local minibatch draws matched
+between methods within each seed pair.
+
+The ResNet pulse studies first screen 15 candidates per method for 600 rounds
+and continue the best two to 1,800 rounds. A bounded extension screens three
+additional candidates per method and continues one new finalist.
+Final selection compares that finalist with the preceding incumbent.
+The three remaining ResNet methods screen 18 candidates and continue their
+best three. Thus the maximum unique training-round allowance is
+$18\cdot600+3(1800-600)=14{,}400$ per method, while promotion paths differ.
+The MLP study screens 18 candidates per method for 500 rounds and continues
+the best three to 1,500, giving $12{,}000$ unique rounds per method.
+These budgets count continued prefixes once.
+
+The CNN campaign uses the same validation-CE selection criterion for all
+five methods, replacing the earlier comparison with differing selection rules.
+Its single-screen promotion rule matches the MLP rule with CIFAR-10 horizons.
+
+The CNN campaign calibrates for all five methods using one fixed
+45,000/5,000 training/validation split, with 4,500 training examples per client
+and the same class proportions as the main study.
+Each method receives 18 candidates, all screened for 600 rounds; the best
+three continue to 1,800 rounds, after which validation cross-entropy selects
+one configuration. Ties use unicast traffic and then configuration identifier.
+This is the MLP's single-screen promotion rule with the CIFAR-10 horizons and
+the same maximum per-method allowance as ResNet-14.
+Table~\ref{tab:supplement-cnn-grid} specifies the fixed search grids.
+
+\begin{table*}[t]
+\caption{\readerRev{Fixed grids for the completed CNN recalibration.
+Each method has 18 configurations.}}
+\label{tab:supplement-cnn-grid}
+\centering\footnotesize\readerColor
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{.14\textwidth}p{.82\textwidth}@{}}
+\toprule
+Method & Grid \\
+\midrule
+Event & $\vartheta\in\{0.0125,0.025,0.05\}$,
+ $q_0\in\{0.0025,0.005,0.01\}$,
+ $\alpha\in\{0.1,0.2\}$; $\rho=0.999$, full reset, gain one. \\
+Str\"om-style & $\vartheta\in\{0.0025,0.005,0.01,0.025,0.05,0.1\}$;
+ native gain in $\{0.05,0.1,0.5\}$, equivalent to FedAvg gains $\{1,2,10\}$;
+ nonleaky subtractive residuals. \\
+FedAvg & Initial server gain in $\{0.25,0.5,1,1.5,2,4\}$ and
+ decay exponent in $\{0,0.1,0.3\}$. \\
+STC & Symmetric per-tensor upload/download retention in $\{0.01,0.05,0.25,1\}$
+ and gain in $\{0.5,1,2,4\}$; two further configurations use
+ upload retention $0.01$ or $0.25$, download retention one, and gain one. \\
+EF-TopK & Global retention in $\{0.01,0.025,0.05,0.1\}$ and gain in
+ $\{0.5,1,2,4\}$; two further configurations use retention $0.005$ or $0.25$
+ and gain one. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The CNN campaign uses development partition seed 15000, holdout-split seed
+25000, and local-SGD seed 105000. Ten subsequent partition seeds are
+15100--16000 in steps of 100, paired with local-SGD seeds 105100--106000.
+These are checked against prior recorded partition seeds.
+All fifty confirmation fits start from initialization on the full
+50,000-image training set; no historical outcome or development checkpoint
+is reused for confirmation.
+The official test batch is not parsed, hashed, or evaluated during tuning,
+although it is contained in the downloaded CIFAR archive.
+The selected configurations are frozen and independently reconstructed from
+validation records before test arrays are opened.
+
+Common CNN settings remain five local SGD steps, batch size 32, learning rate
+0.05, L2 coefficient 0.0005, and the original initialization with scale one.
+The MLP uses initialization scale 0.5. Evaluation is after round one and every
+60 CIFAR-10 rounds or 50 Fashion-MNIST rounds.
+Continued candidates retain their model, encoder or residual state, RNG,
+communication counters, and evaluation history. Independent configurations
+and seed pairs run in a Windows-compatible process pool with one BLAS thread
+per worker and read-only shared image arrays.
+Numerical failures remain recorded; they do not trigger extra configurations,
+replacement seeds, or an enlarged grid.
+
+The full CNN allowance is 72,000 unique calibration rounds and 90,000
+confirmation rounds. All 90 screening runs, 15 continuations, and 50 fresh confirmation fits
+completed. Independent reconstruction verified the selection records, all stage
+receipts and CSV hashes, model fingerprints, accounting identities, and numerical
+analysis products. Previous CNN settings informed the fixed grid, and
+the official test dataset has been examined in prior studies; fresh seed pairs
+do not constitute an untouched dataset.
+Bounded equal budgets do not establish global hyperparameter optimality.
+The runnable protocol and result-commit commands are provided in
+\path{experiments/CIFAR10_CNN_CALIBRATED.md} in the research repository.
+
+\section{Historical Operator-Audit Protocol}
+\label{sec:supplement-operator}
+The separate historical CNN study uses ten clients and ten paired seeds over
+120 rounds, with $(\vartheta,q_0,\alpha)=(0.025,0.005,0.2)$,
+$\rho=0.999$, $r_0=100$, $E=5$, and initialization scale one.
+Other local-learning settings match the CIFAR-10 setup in the main paper.
+Variant thresholds are selected on development partition 2400 by minimum
+absolute log-traffic distance to the reference, with training CE breaking ties.
+The memoryless threshold is 0.01; the full-reset reference and subtractive
+variant use 0.025. The audit retains its original accounting, separate from
+the calibrated full-horizon comparisons. It evaluates calibrated variants at
+similar traffic rather than an unchanged-threshold memory switch.
+
+\endgroup
+
+{\readerColor
+\section{Alternative Downlink Accounting}
+Logical-broadcast accounting charges each server message once rather than
+once per recipient. It represents a distinct delivery assumption and is
+secondary to the main paper's bidirectional unicast metric.
+At the final CNN budget, Event's paired saving against STC is 53.7\% under
+logical broadcast, compared with 0.6\% under unicast. For ResNet-14, the
+corresponding savings are 59.7\% and 11.0\%. The difference reflects Event's
+lower upload cost and larger downlink relative to the selected STC protocol.
+These figures do not represent measured network traffic under a specific
+multicast implementation.
+}

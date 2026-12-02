@@ -54,6 +54,10 @@
 \definecolor{analysiscrimson}{RGB}{160,25,55}
 \newcommand{\analysisColor}{\color{analysiscrimson}}
 \newcommand{\analysisRev}[1]{{\analysisColor #1}}
+% Author-readthrough additions are green, matching the main manuscript.
+\definecolor{readergreen}{RGB}{0,115,20}
+\newcommand{\readerColor}{\color{readergreen}}
+\newcommand{\readerRev}[1]{{\readerColor #1}}
 \newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
 \newtheorem{algorithm}{Algorithm}
@@ -73,6 +77,7 @@
 \renewcommand{\theproposition}{S\arabic{proposition}}
 \renewcommand{\thetheorem}{S\arabic{theorem}}
 \renewcommand{\thetable}{S\Roman{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 \title{Supplementary Analysis for Event-FedAvg}
 \author{\IEEEauthorblockN{Anonymous Authors}}
 \begin{document}
@@ -120,7 +125,8 @@ quantum $q_r>0$ scales the server aggregate:
 The experiments use $q_r=q_0(1+r/r_0)^{-\alpha}$. The following analysis uses
 this mathematical update in real arithmetic. Exact lossless transport preserves
 the implementation's ordered float32 update through charged fidelity corrections,
-as specified in the main paper. The bounds below concern the full-participation
+\readerRev{as detailed in Section~\ref{sec:supplement-encoding}.}
+The bounds below concern the full-participation
 operator and do not prove convergence under client sampling.
 }
 
@@ -182,6 +188,20 @@ smoothness constant or establishes the theorem's conditional expectation.
 The thirty-one checkpoints are not complete-round sums for the 150-round
 trajectory. The detailed checkpoint records, per-seed contrasts and sensitivity
 analysis accompany the reproducibility artifact.}
+
+\input{supplementary/experimental_details}
+
+\section{Historical Operator-Audit Results}
+{\readerColor
+Table~\ref{tab:operator-ablation} compares the historical reference with variants
+calibrated to similar traffic. The memoryless variant loses 11.64 accuracy
+points, with a 95\% interval of [$-12.79,-10.49$], while traffic is 3.3\% lower.
+This supports persistence at that calibrated operating point. Subtractive reset
+changes accuracy by $+0.42$ points [$-0.01,0.85$] while using 4.1\% more traffic;
+it does not establish predictive superiority of full reset.}
+\input{generated/historical_operator_results}
+
+\input{supplementary/earlier_participation}
 
 \section*{Acknowledgment}
 OpenAI ChatGPT and Codex~\cite{openai2026chatgpt} assisted language editing

@@ -54,6 +54,11 @@
 \definecolor{analysiscrimson}{RGB}{160,25,55}
 \newcommand{\analysisColor}{\color{analysiscrimson}}
 \newcommand{\analysisRev}[1]{{\analysisColor #1}}
+% December 1 author-readthrough revision: revised manuscript text is green.
+% Set \readerColor to empty for a clean copy of these changes.
+\definecolor{readergreen}{RGB}{0,115,20}
+\newcommand{\readerColor}{\color{readergreen}}
+\newcommand{\readerRev}[1]{{\readerColor #1}}
 \newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
 \newtheorem{algorithm}{Algorithm}
@@ -79,25 +84,22 @@
 \maketitle
 
 \begin{abstract}
-\mlpRev{Event-FedAvg reduces federated communication by converting persistent,
-leaky client evidence into signed coordinate events. Fired coordinates reset
-fully; an independently scheduled model quantum scales the server aggregate.
-Lossless support encoding and aggregate-first downlink encoding synchronize
-clients exactly within conventional synchronous rounds. \analysisRev{We establish pathwise bounds on encoder state, coordinate-event
-counts and serialized uplink cost.} We evaluate
-three architectures on CIFAR-10 and Fashion-MNIST over ten paired seeds against
-dataset- and architecture-calibrated Dense FedAvg, STC, Str\"om-style residual
-pulses, and EF-TopK. Event-FedAvg has the lowest final bidirectional unicast
-cost among the five selected operating points on all three architectures.
-\qualityAuditRev{At the predeclared 50\% CIFAR-10 targets, it saves 57.8\%
-and 23.4\% versus STC; at 85\% on Fashion-MNIST it saves 17.6\%.
-Exploratory ResNet checks at 70\%, 72\% and 75\% do not resolve a cost saving
-over STC; at 75\%, target attainment is 8/10 versus 10/10.} Final ResNet accuracy favors STC
-and EF-TopK in mean; residual pulses use less traffic to the MLP's 85\% target.
-\participationRev{A separate 50-client study extends the final traffic advantage
-to partial participation with exact catch-up. The evidence supports
-communication-efficient operating points with predictive and target-specific
-tradeoffs.}}
+\readerRev{Federated learning repeatedly exchanges high-dimensional model
+updates, creating a communication bottleneck for bandwidth-limited clients.
+Event-FedAvg accumulates local updates in a leaky memory and transmits signed
+events for selected model parameters. Memory entries reset on transmission,
+while an independent server step determines the model change per net event.
+Lossless encoding of event positions and aggregated server messages maintains
+exact client--server synchronization within synchronous rounds.
+We evaluate three architectures on CIFAR-10 and Fashion-MNIST over ten paired
+seeds against FedAvg, STC, Str\"om-style residual pulses, and EF-TopK.
+Each method is calibrated separately for its dataset and architecture using
+validation cross-entropy and a matched maximum training-round budget.
+At 50\% CIFAR-10 accuracy, Event-FedAvg requires 34.5\% less bidirectional
+unicast traffic than STC with the CNN and 23.4\% less with ResNet-14.
+At 85\% Fashion-MNIST accuracy, the MLP saves 17.6\%.
+Final accuracy, test loss, and traffic reveal architecture- and target-dependent
+tradeoffs among the calibrated methods.}
 \end{abstract}
 
 \section{Introduction}
@@ -111,72 +113,59 @@ message that brings all clients to the next common model. For bandwidth-limited
 edge systems, this repeated exchange can become the main scaling bottleneck of
 federated averaging (FedAvg) \cite{mcmahan2017fedavg}.
 
-\mOneRev{Cross-round accumulation is already used in error feedback and
-coordinate residual thresholding
+\readerRev{Error feedback and residual thresholding already accumulate
+untransmitted corrections across rounds
 \cite{stich2018memory,richtarik2021ef21,strom2015distributed}.
-These methods retain untransmitted corrections for later application.
-Here we study an encoder that intentionally discards part of its accumulated
-evidence through leakage and full reset. The question is whether this choice,
-combined with signed coordinate messages and separately scheduled server steps,
-can provide a favorable bidirectional communication--accuracy tradeoff while
-maintaining exact synchronization. Communication savings and optimization
-behavior must therefore be assessed together.}
+Event-FedAvg applies leakage and full reset to accumulated local updates.
+We investigate whether this stateful encoding rule, combined with signed
+messages and separately scheduled server steps, provides a favorable
+bidirectional communication--accuracy tradeoff within synchronous FL.}
 
-\spacerev{Event-FedAvg is a stateful communication layer for a conventional
-model and optimizer. Inspired by leaky integrate-and-fire neurons
-\cite{gerstner2014neuronal}, its client encoder retains part of a parameter-wise
-state, adds new local evidence, emits an index and sign at a threshold, and
-resets. An independent \emph{model quantum} determines how far each net event
-moves the server parameter. Only coordinate-payload generation is event-driven.
-The full-participation protocol remains synchronous; sparse client
-sampling is separately evaluated.}
+\readerRev{Event-FedAvg is a communication layer around a conventional model
+and optimizer. Inspired by leaky integrate-and-fire neurons
+\cite{gerstner2014neuronal}, its client encoder carries a memory entry for each
+model parameter. It retains part of the preceding state, adds the scaled local
+training update, transmits a parameter index and sign when a threshold is
+reached, and resets that entry to zero. An independent \emph{model quantum}
+sets the server-model change per net event. This event mechanism selects
+message contents within conventional synchronous rounds.}
 
-\coreRev{With full participation, lossless encoding of client pulse positions
-reduces upload cost. The server first aggregates coincident pulses, then
-encodes the integer counts and any floating-point fidelity corrections.
-This returns the exact update to every client without retransmitting each
-client's pulse list. A smaller exact ordered representation remains available.
-\participationRev{A separate five-method study tests intermittent participation
-with exact returning-client synchronization and conservative unicast accounting.}}
+\readerRev{Lossless encoding of pulse positions reduces client upload size.
+The server aggregates pulses before encoding its downlink message, allowing
+recipients to reconstruct the server update exactly without receiving every
+client's pulse list. Together, these steps reduce the size of client and server
+messages while preserving client--server synchronization.}
 
-\mlpRev{We provide three contributions: (i) a complete synchronous signed-event
-protocol with leaky evidence, full reset, independent model quanta, and exact
-bidirectional transport; \analysisRev{(ii) pathwise encoder-state, event-count and serialized-payload bounds;}
-and (iii) three calibrated five-method, ten-seed panels on CIFAR-10 and
-Fashion-MNIST with conservative unicast accounting. Event-FedAvg uses the least
-total communication at each selected final operating point. Paired costs to
-declared accuracy targets quantify when this advantage holds during training;
-the MLP also identifies a target at which residual pulses are cheaper.
-Final accuracy and test loss remain visible alongside cost, and
-\qualityAuditRev{a traffic-matched operator audit supports persistence at its
-historical operating point.}
-\participationRev{A 50-client extension tests whether the calibrated protocols
-retain their communication advantage under intermittent participation.}
+\readerRev{We provide three contributions:
+\begin{itemize}
+ \item a synchronous signed-event protocol with leaky memory, full reset,
+ independent model quanta, and lossless client and server message encoding;
+ \item pathwise bounds on encoder state, event counts, and encoded uplink traffic;
+ \item experiments with three architectures on CIFAR-10 and Fashion-MNIST,
+ four dataset- and architecture-calibrated baselines, and ten paired seeds.
+\end{itemize}
+Communication costs charge a separate copy of every server message to each
+recipient. Costs to specified accuracy targets quantify the communication
+required to achieve predictive quality; final accuracy, test loss, and traffic
+at fixed training budgets show the resulting operating points.
 Figure~\ref{fig:event-fedavg-method} summarizes the protocol.}
 
-\section{\rev{Related Work}}
-\label{sec:related-work}
+\section{\rev{Related Work}} \label{sec:related-work}
 
 
 
-\mOneRev{One-bit, sign, and sparse methods reduce message precision or density,
-while error feedback retains untransmitted corrections
-\cite{seide2014onebit,bernstein2018signsgd,stich2018memory,richtarik2021ef21}.
-Str\"om's residual-pulse method is the closest coordinate-encoder predecessor:
-it accumulates gradients, emits signed threshold-sized updates, and subtracts
-the transmitted quantum so that overshoot remains
-\cite{strom2015distributed}. Event-FedAvg leaks gradient-scale evidence and
-sets a fired coordinate's entire state to zero. Its server applies a
-separately scheduled model quantum. These choices specify a different operator;
-their individual predictive advantages are not established by the protocol
-comparison.}
+\mOneRev{One-bit, sign, and sparse methods reduce message precision or density, while error feedback retains untransmitted corrections \cite{seide2014onebit,bernstein2018signsgd,stich2018memory,richtarik2021ef21}.
+Str\"om's residual-pulse method is the closest coordinate-encoder predecessor: it accumulates gradients, emits signed threshold-sized updates, and subtracts the transmitted quantum so that overshoot remains \cite{strom2015distributed}.
+\readerRev{Event-FedAvg applies leakage to accumulated, gradient-scale local
+updates and resets each activated memory entry fully.
+Its server applies a separately scheduled model quantum.}}
 
 \begin{table*}[!t]
-\caption{\coreRev{Communication rules and comparison scope. The four numerical
-comparators share a synchronous FedAvg host with Event-FedAvg. The final two
-rows describe original protocols used only for structural context.}}
+\caption{\readerRev{Communication rules and comparison scope. The four
+experimental baselines share a synchronous FedAvg training framework with
+Event-FedAvg. LENA and SPARQ-SGD are included to compare protocol structures.}}
 \label{tab:structural-comparison}
-\centering\footnotesize\coreColor
+\centering\footnotesize\readerColor
 \setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.13\textwidth}
  >{\raggedright\arraybackslash}p{.19\textwidth}
@@ -184,81 +173,71 @@ rows describe original protocols used only for structural context.}}
  >{\raggedright\arraybackslash}p{.20\textwidth}
  >{\raggedright\arraybackslash}p{.18\textwidth}@{}}
 \toprule
-Method & Coordinate/message rule & Stored state & Uplink and downlink & Comparison scope \\
+Method & Transmission rule & Stored state & Uplink and downlink & Role in this study \\
 \midrule
-Dense FedAvg~\cite{mcmahan2017fedavg}
- & All model coordinates & No compression residual
- & Float32 deltas and model synchronization & Numerical; server gain tuned \\
+FedAvg~\cite{mcmahan2017fedavg}
+ & All model parameters & No compression residual
+ & Full-precision updates and model synchronization & Baseline; server gain tuned \\
 STC~\cite{sattler2020stc}
  & Per-tensor top-$k$ and ternarization & Client and server error-feedback residuals
  & Sparse support, signs and tensor scales; server recompression
- & Numerical; native two-sided residual protocol \\
+ & Baseline; native bidirectional residual protocol \\
 Str\"om-style~\cite{strom2015distributed}
- & Coordinate residual threshold & Subtract transmitted quantum; retain overshoot
+ & Parameter-wise residual threshold & Subtract transmitted quantum; retain overshoot
  & Signed pulses; exact aggregate downlink
- & Numerical; residual encoder adapted to FedAvg \\
+ & Baseline; residual encoder adapted to FedAvg \\
 EF-TopK~\cite{stich2018memory}
  & Global top-$k$ selection & Weighted client-delta error feedback
- & Float32 sparse values; exact server-update transport
- & Numerical; no second lossy server compressor \\
+ & Sparse full-precision values; exact server-update encoding
+ & Baseline; no second lossy server compressor \\
 Event-FedAvg
- & Coordinate threshold once per active round & Leaky evidence; full reset on firing
- & Signed pulses; scheduled quantum; exact aggregate downlink
- & Proposed synchronous server protocol \\
+ & Parameter threshold once per active round & Leaky memory; full reset on transmission
+ & Signed pulses; independent model quantum; exact aggregate downlink
+ & Proposed method; synchronous server protocol \\
 \midrule
 LENA~\cite{ghadikolaei2021lena}
  & Vector significance test & Accumulated error; clear on upload in basic algorithm
  & Vector correction and drift; model broadcast
- & Structural context; parameter server \\
+ & Related protocol; parameter server \\
 SPARQ-SGD~\cite{singh2023sparq}
  & Scheduled vector-deviation test & Own and neighbor model estimates
- & Compressed model differences & Structural context; neighbor consensus \\
+ & Compressed model differences & Related protocol; neighbor consensus \\
 \bottomrule
 \end{tabular}
 \par\smallskip\parbox{.99\textwidth}{\footnotesize
-Str\"om's original protocol exchanges updates peer to peer. The numerical row
-refers explicitly to its residual-pulse encoder inside the common FedAvg host,
-not a reproduction of that original distributed system. LENA's full clearing
-retains the accumulated correction in its message; Event-FedAvg discards fired
-evidence. Lossless transport extensions preserve each numerical comparator's
-specified update and residual semantics.}
+Str\"om-style denotes the residual-pulse encoder adapted to synchronous FedAvg;
+the original peer-to-peer protocol is not reproduced. LENA transmits its
+accumulated correction when clearing memory; Event-FedAvg transmits a signed
+event and discards the fired state. Lossless message encoding preserves each
+experimental baseline's specified updates and residuals.}
 \end{table*}
 
-\mOneRev{Full clearing of accumulated memory also appears in LENA: its basic
-algorithm clears an error vector on upload, transmits a vector-valued
-correction, and uses drift information for silent workers
-\cite{ghadikolaei2021lena}. Sparse ternary compression (STC) already combines
-client/server residuals, sparse indices and signs, a data-dependent magnitude,
-and bidirectional FL communication~\cite{sattler2020stc}.
-SPARQ-SGD triggers compressed model-difference messages from vector deviations
-and updates model estimates used for neighbor consensus
-\cite{singh2023sparq}. Other event-triggered methods likewise regulate model
-or gradient messages~\cite{he2023etfl,yoon2025etfl,zhai2026gossip}.
-Table~\ref{tab:structural-comparison} separates the transmission rule, state
-update, message representation, and coordination in the original protocols.
-Accumulation, thresholding, full clearing, and sparse downlink are established
-ingredients. We assess their specified combination here. \coreRev{STC, residual pulses,
-EF-TopK, and Dense FedAvg form the numerical core; LENA and SPARQ-SGD supply
-structural context because their original communication/coordination rules
-differ from this numerical host.}}
+\mOneRev{Full clearing of accumulated memory also appears in LENA: its basic algorithm clears an error vector on upload, transmits a vector-valued correction, and uses drift information for silent workers \cite{ghadikolaei2021lena}.
+Sparse ternary compression (STC) already combines client/server residuals, sparse indices and signs, a data-dependent magnitude, and bidirectional FL communication~\cite{sattler2020stc}.
+SPARQ-SGD triggers compressed model-difference messages from vector deviations and updates model estimates used for neighbor consensus \cite{singh2023sparq}.
+Other event-triggered methods likewise regulate model or gradient messages~\cite{he2023etfl,yoon2025etfl,zhai2026gossip}.
+\readerRev{Table~\ref{tab:structural-comparison} compares transmission rules,
+stored states, message representations, and coordination.}
+Accumulation, thresholding, full clearing, and sparse downlink are established ingredients.
+We assess their specified combination here.
+\readerRev{FedAvg, STC, Str\"om-style residual pulses, and EF-TopK are the four
+experimental baselines. LENA and SPARQ-SGD provide related protocol structures;
+their original communication and coordination rules differ from the shared
+synchronous training setup used in our experiments.}}
 
-
-\spacerev{Federated spiking-neural-network work trains models whose neurons exchange
-spikes and maintain LIF states
-\cite{venkatesha2021fedsnn,chaki2023tradeoffs,tao2026sfedhifi}. Here, the
-LIF-inspired state belongs only to the communication layer around a
-conventional model.}
+\spacerev{Federated spiking-neural-network work trains models whose neurons exchange spikes and maintain LIF states \cite{venkatesha2021fedsnn,chaki2023tradeoffs,tao2026sfedhifi}.
+Here, the LIF-inspired state belongs only to the communication layer around a conventional model.}
 
 \begin{figure*}[!t]
  \centering
  \includegraphics[width=\textwidth]{figures/event_fedavg_overview.pdf}
  \caption{\analysisRev{Full-participation Event-FedAvg within synchronous rounds.
  Dashed arrows carry local encoder memory; the lower loop synchronizes model
- parameters. Local SGD drives the leaky, full-reset encoder, and the uplink
- encodes pulse indices and signs losslessly. The server aggregates before
- applying its independent quantum. The downlink chooses aggregate counts with
- float32 fidelity corrections or exact ordered pulses, reproducing the server
- update on every client.}}
+ parameters. \readerRev{Local SGD produces the local model change
+ $\vect{\delta}_i^r$, which drives the leaky, full-reset encoder. The uplink
+ encodes pulse indices and signs losslessly. The server aggregates pulses before
+ applying its independent model quantum, and the lossless downlink reproduces
+ the implemented server update on every client.}}}
  \label{fig:event-fedavg-method}
 \end{figure*}
 
@@ -306,8 +285,9 @@ $\vect{z}_i^1=\vect{0}$. This state accumulates weighted, gradient-scale local
 changes before thresholding. The client retains $\vect{z}_i^{r+1}$, while every
 client receives the synchronized model $\vect{w}^{r+1}$.}
 
-The weighted evidence input $\vect{a}_i^r$ and state
+\readerRev{The weighted local-update input $\vect{a}_i^r$ and state
 immediately before the threshold test, $\widetilde{\vect{z}}_i^r$, are
+}
 \begin{equation}
  \vect{a}_i^r=\frac{p_i}{\eta_r}\vect{\delta}_i^r,
  \qquad
@@ -338,6 +318,12 @@ pre-trigger state, including overshoot, rather than subtracting the threshold
 or preserving a compression residual
 \cite{stich2018memory,strom2015distributed}.}
 
+\readerRev{A client message contains the positions and signs of nonzero entries
+of $\vect c_i^r$, with no floating-point magnitude per event. The encoder
+chooses the smallest byte-padded lossless representation, including its
+128-bit header. A client with no events sends no update message.
+The available representations are specified in the Supplementary Analysis.}
+
 \vspace{-3pt}
 \subsection{Server update and synchronization}
 
@@ -357,29 +343,17 @@ $\alpha\geq0$. Clients infer $q_r$ from the round index, so an event carries no
 floating-point magnitude. Pulses for the same parameter and round reinforce
 when their signs agree and cancel otherwise.}
 
-\coreRev{Client pulses use an exact integer frame with a 128-bit header.
-The encoder selects the shortest byte-padded representation from Rice-coded
-position gaps, explicit indices, bitmap support, and dense alternatives.
-For signed unit pulses, the selected payload carries support and signs, with
-no floating-point magnitude per coordinate. Empty client supports are silent.}
+\readerRev{The server encodes the aggregated pulse counts instead of
+concatenating client messages. The lossless downlink reproduces the implemented
+server update exactly on every receiving client, preserving synchronization.
+Numerical corrections needed for this exact reconstruction are included in
+the transmitted message and its communication cost; their construction is
+described in the Supplementary Analysis.
+Algorithm~\ref{alg:event-fedavg} states the round ordering.}
 
-\coreRev{The downlink encodes the aggregate integer count vector rather than
-concatenating client messages. In real arithmetic, this vector and the known
-$q_r$ specify~\eqref{eq:server-update}. The implementation preserves its native
-ordered float32 update: when canonical count scaling differs in the last bits,
-a sparse mask and float32 fidelity corrections are included and charged.
-The server chooses the smaller exact counts-plus-corrections frame or an exact
-ordered-pulse frame. Decoding reproduces the update bit for bit; this transport
-step adds no second lossy optimization operator.}
-
-\coreRev{Primary accounting sums all serialized upload bytes, metadata and
-padding, initial model synchronization, 32-bit per-client round requests, and
-a separate copy of each server message for each recipient. Logical broadcast,
-which charges a shared server payload once, is supplementary. These modeled
-payload costs do not include a physical network's transport headers or latency.
-Algorithm~\ref{alg:event-fedavg} states the ordering.}
-
-\begin{samepage}
+% A single-column float keeps the algorithm together without stretching the
+% shortened server description to fill the opposite column.
+\begin{figure}[!t]
 \noindent\rule{\columnwidth}{0.8pt}
 \begin{algorithm}[Event-FedAvg communication layer]
 \label{alg:event-fedavg}
@@ -396,19 +370,19 @@ round $r=1,\ldots,R$:
   (p_i/\eta_r)\vect{\delta}_i^r$ and forms $\vect{m}_i^r$ and
   $\vect{c}_i^r$ using~\eqref{eq:event-pulse}.
   \item Client $i$ resets the fired states using~\eqref{eq:full-reset} and
-  \coreRev{sends an exactly encoded support and signs of the nonzero entries
-  of $\vect{c}_i^r$.}
+  \readerRev{sends the losslessly encoded parameter positions and signs of
+  the nonzero entries of $\vect{c}_i^r$.}
   \item \textbf{Server update:} The server forms
   $\vect{C}^r=\sum_i\vect{c}_i^r$ and sets
   $\vect{w}^{r+1}=\vect{w}^r+q_r\vect{C}^r$.
-  \item \textbf{Synchronization after every round:} \coreRev{The server returns the smaller exact aggregate-with-corrections
-  or ordered-pulse representation, including for an empty aggregate.
+  \item \textbf{Synchronization after every round:} \readerRev{The server sends
+  a lossless update message, including when the aggregate is empty.
   Every client then holds $\vect{w}^{r+1}$.}
 \end{enumerate}
 \end{algorithm}
 \vspace{-2pt}
 \noindent\rule{\columnwidth}{0.8pt}
-\end{samepage}
+\end{figure}
 
 \noindent\textbf{Partial-participation extension.}
 Let $\mathcal P_r$ contain the selected clients, with inclusion
@@ -423,8 +397,10 @@ This identity does \emph{not} extend to the emitted event aggregate:
 the stateful threshold, sign, and full reset are nonlinear,
 and inactive clients emit nothing. The server sums only selected
 events without applying a second sampling weight.
-Inactive encoder states persist; upon return after $g$ rounds,
-a client applies $\rho^g$ before adding new evidence.
+\readerRev{An inactive client's encoder state is stored. If its preceding
+participation was $g$ global rounds earlier, the returning client multiplies
+that state by $\rho^g$ before adding its new local-update input.
+Thus leakage accounts for elapsed global rounds, including inactive rounds.}
 \participationRev{Before training, returning clients replay the actual missed
 server frames in order or receive a smaller exact dense checkpoint. Selected
 clients also receive the current server frame after aggregation. Initial
@@ -436,12 +412,11 @@ clients are charged to traffic.}
 \section{\analysisRev{Encoder Properties}}
 \label{sec:theory}
 
-{\analysisColor
-The following bounds characterize the full-participation encoder without
-assuming smoothness or gradient alignment. Let
-$N_R^{\rm coord}=\sum_{r=1}^R\sum_{i,j}m_{ij}^r$ count all client-coordinate
-events, including those that cancel at the server. Let $P_R$ count nonempty
-client event packets and $b_d=\lceil\log_2d\rceil$.
+{\readerColor
+The following bounds characterize the full-participation encoder. Let
+$N_R^{\rm coord}=\sum_{r=1}^R\sum_{i,j}m_{ij}^r$ count all client events,
+including those that cancel at the server, and let $P_R$ count nonempty
+client messages. Set $b_d=\lceil\log_2d\rceil$.
 
 \begin{proposition}[Encoder state and communication budget]
 If $|z_{ij}^1|<\vartheta$ and $0\leq\rho_r\leq1$, then
@@ -451,385 +426,299 @@ $|z_{ij}^r|<\vartheta$ for every round, and
  \sum_{r=1}^R\sum_i\norm{\vect{a}_i^r}_1}{\vartheta}.
  \label{eq:event-budget}
 \end{equation}
-The serialized event uplink satisfies
+The encoded event uplink, measured in bits, satisfies
 \begin{equation}
  U_R\leq135P_R+(b_d+1)N_R^{\rm coord}.
  \label{eq:encoded-uplink-bound}
 \end{equation}
 \end{proposition}
-An unfired coordinate stays below threshold; a fired coordinate resets to
-zero. On each disjoint reset-to-event block $s{:}t$,
+An unfired memory entry stays below threshold; a fired entry resets to zero.
+For each interval starting at initialization or immediately after a reset
+and ending at the next event for the same client and parameter, over rounds
+$s{:}t$,
 $\vartheta\leq|\widetilde z_{ij}^t|
 \leq|z_{ij}^s|+\sum_{\tau=s}^t|a_{ij}^{\tau}|$.
-Summing these blocks proves~\eqref{eq:event-budget}; only the first can use
-the initial state. The codec can always select explicit indices and signs,
-giving~\eqref{eq:encoded-uplink-bound} with 128 header bits and at most seven
-padding bits per packet. Requests and model synchronization are charged
-separately. This pathwise bound relates realized evidence to traffic, without
-predicting the accuracy achieved at that cost.
+These intervals are disjoint. Only the first can start with a nonzero initial
+encoder state; every later interval starts at zero after the preceding reset.
+Summing the interval bounds gives~\eqref{eq:event-budget}.
 
-\textbf{Fixed-threshold limitation.}
-Leakage can keep persistent weak evidence silent. With one client, one local
-full-gradient step on $F(w)=w^2/2$, $z^1=0$, fixed $0\leq\rho<1$, and
-$0<|w^1|<(1-\rho)\vartheta$, the no-event trajectory has $a^r=-w^1$ and
-\begin{equation}
- |\widetilde z^r|=|w^1|\frac{1-\rho^r}{1-\rho}<\vartheta.
- \label{eq:silent-state}
-\end{equation}
-Thus no event occurs and $w^r=w^1$ with a nonzero gradient. Fixed leakage and
-thresholding therefore permit nonstationary silent states. This example does
-not quantify predictive error in the reported experiments. The accompanying
-Supplementary Analysis provides the extended proofs, alignment decomposition
-and conditional smooth-objective interpretation; it establishes no general
-convergence guarantee for the tested networks.
+The message encoder can always select explicit parameter indices and one sign
+bit per event. Its 128-bit header and at most seven byte-padding bits account
+for the constant $135=128+7$ in~\eqref{eq:encoded-uplink-bound}.
+Requests and model synchronization are accounted for separately.
+The bounds relate accumulated local-update inputs to communication, without
+establishing optimization convergence. In particular, leakage with a fixed
+threshold can keep weak persistent updates silent; the Supplementary Analysis
+gives the counterexample, extended proofs, and conditional optimization analysis.
 }
 
 \section{Experimental Protocol}
 \label{sec:experiments}
 
-\mlpRev{\textbf{Purpose and common host.}
-We test whether the complete protocol reduces bidirectional communication for
-predictive quality against close, calibrated alternatives. The primary panels
-use CIFAR-10 with a 20,570-parameter compact CNN and a 175,258-parameter
-GroupNorm ResNet-14, and Fashion-MNIST with a 25,818-parameter tanh MLP
-(784--32--16--10). Ten clients participate in every synchronous round.
-Each holds 5,000 CIFAR-10 or 6,000 Fashion-MNIST examples: 55\% from its
-dominant class and 5\% from each other class. CIFAR methods run 1,800 rounds
-with learning rate 0.05 and L2 coefficient 0.0005; MLP methods run 1,500 rounds
-with learning rate 0.1 and L2 coefficient 0.0001. All use five local SGD steps,
-batch size 32, and initialization seed 7777. Data, initialization,
-local minibatch order and evaluation cadence are matched within each seed.
-Only the communication operator and its server gain differ.}
+\subsection{\readerRev{Evaluation design and shared training setup}}
+\readerRev{We evaluate communication required to reach a specified predictive
+accuracy and predictive performance obtained after a common training budget.
+The main comparisons use full participation; a separate protocol examines
+partial participation and synchronization of returning clients.}
 
-\mlpRev{\textbf{Architecture-specific calibration.}
-Every method uses a development-calibrated setting for the dataset and model;
-none is selected from the new common-seed test outcomes. ResNet-14 and the MLP
-each receive a common bounded budget per method: 18 configurations screened
-for 600 or 500 rounds, then the best three continued to 1,800 or 1,500 rounds,
-respectively. This gives 14,400 unique training rounds per ResNet family and
-12,000 per MLP family. Selection minimizes validation CE on 45,000/5,000
-(CIFAR-10) or 54,000/6,000 (Fashion-MNIST) training/validation splits, with
-traffic and configuration identifier as tie breakers. Families receive the
-same accumulated budget within a panel but have different search geometries.
-These bounded searches do not guarantee global hyperparameter optimality.}
+\readerRev{The main experiments use CIFAR-10 with a 20,570-parameter CNN and a
+175,258-parameter GroupNorm ResNet-14, and Fashion-MNIST with a 25,818-parameter
+tanh MLP (784--32--16--10). Ten equally weighted clients participate in each
+synchronous round. Each holds 5,000 CIFAR-10 or 6,000 Fashion-MNIST training
+examples, with 55\% from its dominant class and 5\% from each other class.
+All methods perform five local SGD steps per round with batch size 32.
+CIFAR-10 runs use 1,800 rounds, learning rate 0.05, and L2 coefficient 0.0005;
+Fashion-MNIST runs use 1,500 rounds, learning rate 0.1, and L2 coefficient
+0.0001. Initialization, data partitions, local minibatch sequences, and
+evaluation rounds are matched across methods within each paired seed.
+Model parameters and transmitted full-precision values use 32-bit floating
+point.}
 
-\mlpRev{The compact-CNN panel preserves its earlier dataset-specific
-calibrations: Event and Str\"om use validation CE; STC uses regularized training
-objective; EF-TopK uses its archived training-CE selection; Dense uses the
-training-objective-selected schedule. Historical budgets and selection rules
-therefore differ in that panel. The ResNet and MLP panels supply the controlled
-common-budget comparisons. Full grids, continuations and selection records
-accompany the frozen evidence.}
+\subsection{\readerRev{Calibration and selected settings}}
+\readerRev{The common calibration protocol uses a development split of the
+official training data: 45,000/5,000
+training/validation examples for CIFAR-10 and 54,000/6,000 for Fashion-MNIST.
+Selection minimizes unregularized validation cross-entropy (CE), with total
+unicast traffic and then configuration identifier breaking ties.
+The official test set is excluded from this selection.
+Selected settings remain fixed across the subsequent paired confirmation runs.}
 
-\coreRev{\textbf{Frozen operating points.}
-Both Event models use $\rho=0.999$, $r_0=100$, $\alpha=0.2$ and gain one;
-$(\vartheta,q_0)=(0.05,0.01)$ for the compact CNN and $(0.01,0.0025)$
-for ResNet-14. Str\"om-style residual pulses use thresholds 0.05 and 0.005,
-respectively, and native gain 0.10 (FedAvg-equivalent gain two). They preserve
-nonleaky subtractive residuals in the common server host. Dense uses
-$\gamma_r=4(1+r/100)^{-0.3}$ for the compact CNN and constant 1.5 for ResNet.
-EF-TopK retains the largest 5\% and 1\% of weighted client-delta coordinates,
-with gains one and four. STC uses per-tensor upload/download retention $p=1$
-and gains two and four; ternarization and both error-feedback residuals remain
-active, so $p=1$ is not full-precision Dense FedAvg.}
+\readerRev{The CNN and MLP studies screen 18 configurations per method and
+continue the best three to the full training budget. Screening uses 600 rounds
+for the CNN and 500 for the MLP.
+ResNet-14 uses the same total allowance of 18 screened configurations and three
+full-horizon continuations per method; its pulse methods allocate that
+allowance through an initial search and a bounded extension.
+Methods have different search parameters but the same maximum training-round
+budget within each of these comparisons. Promotion details are given in the
+Supplementary Analysis; full grids and selection records accompany the
+reproducibility artifact.}
 
-\mlpRev{The MLP's selected Event setting is
-$(\vartheta,q_0,\alpha)=(0.025,0.005,0.1)$, with $\rho=0.999$, full reset,
-$r_0=100$ and gain one. Str\"om uses threshold 0.02 and native gain 0.3
-(FedAvg-equivalent gain three at local learning rate 0.1).
-Dense uses $\gamma_r=2(1+r/100)^{-0.3}$.
-STC retains $p=1$ in both directions with gain two; EF-TopK retains 10\%
-with gain two. These selections remain fixed for all ten confirmation seeds.}
+\readerRev{Table~\ref{tab:selected-settings} collects the selected
+parameterizations for the completed confirmation runs.
+Full grids, validation selections, and confirmation records are available with
+the code.\footnote{\url{https://github.com/j-cap/2026_NeuromorphicFL}}
+Historical supporting studies use separate settings documented in the
+Supplementary Analysis.}
 
-\coreRev{\textbf{Representation fairness.}
-STC retains its native lossy server compressor and server residual.
-EF-TopK retains float32 sparse values and client residuals, without adding a
-second lossy server operator. All compressed comparators receive lossless
-support encoding and exact server-update transport where applicable;
-Str\"om and Event share the same pulse-codec portfolio. Thus the comparison
-charges serialized representations rather than granting efficient support
-coding only to the proposed method. Exact codec round trips and reconstructed
-client models are checked by the runners. The accelerated CPU codec used for
-the new ResNet baselines is byte-equivalent to the frozen original codec.}
+\begin{table*}[t]
+\caption{\readerRev{Validation-selected settings for the three completed architecture comparisons.}}
+\label{tab:selected-settings}
+\centering\footnotesize\readerColor
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{.17\textwidth}p{.26\textwidth}p{.26\textwidth}p{.26\textwidth}@{}}
+\toprule
+Method & CIFAR-10 / CNN & CIFAR-10 / ResNet-14 & Fashion-MNIST / MLP \\
+\midrule
+FedAvg, $\gamma_r$
+ & $2(1+r/100)^{-0.3}$ & $1.5$ & $2(1+r/100)^{-0.3}$ \\
+Event, $(\vartheta,q_0,\alpha)$
+ & $(0.025,0.005,0.2)$ & $(0.01,0.0025,0.2)$ & $(0.025,0.005,0.1)$ \\
+Str\"om-style, $(\vartheta,\gamma)$
+ & $(0.025,2)$ & $(0.005,2)$ & $(0.02,3)$ \\
+STC, $(p_{\rm up},p_{\rm down},\gamma)$
+ & $(1,1,2)$ & $(1,1,4)$ & $(1,1,2)$ \\
+EF-TopK, $(p,\gamma)$
+ & $(0.01,2)$ & $(0.01,4)$ & $(0.10,2)$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{.98\textwidth}{\footnotesize
+$\gamma$ is the FedAvg-equivalent server gain; Str\"om's native gain is
+$\eta\gamma$. Event uses $\rho=0.999$, full reset, gain one, and
+$q_r=q_0(1+r/100)^{-\alpha}$.
+STC's retention fractions apply per tensor; $p=1$ still ternarizes values and
+retains client and server error-feedback residuals.
+EF-TopK's $p$ specifies the retained global fraction of weighted client-update
+entries.}
+\end{table*}
 
-\mlpRev{\textbf{Confirmation and metrics.}
-Each architecture has ten common partition/SGD seed pairs, distinct from its
-development partition: 6000--6900/86000--86900 for the compact CNN and
-7100--8000/97100--98000 for ResNet-14, and 11100--12000/101100--102000 for the
-MLP, in steps of 100. Confirmation fits start fresh on all 50,000 CIFAR-10 or
-60,000 Fashion-MNIST training images and use the official 10,000-image test
-sets. The panels contain 150 method--seed outcomes; 40 CIFAR pulse runs are
-verified exact reuses. The fifty MLP fits are new and reuse no development
-checkpoints. Accuracy and unregularized test CE at the fixed final round are
-predictive endpoints. Evaluation is after round one and every 60 CIFAR rounds
-or 50 MLP rounds. Audits verify receipts, cumulative traffic prefixes,
-and sampled model fingerprints without changing training.}
+\subsection{\readerRev{Predictive metrics and communication accounting}}
+\readerRev{Each architecture comparison uses ten paired partition/SGD seeds,
+separate from its development partition. Confirmation starts from initialization
+on all 50,000 CIFAR-10 or 60,000 Fashion-MNIST training examples and evaluates
+the official 10,000-image test set. Accuracy and unregularized test CE at the
+fixed final round are the predictive endpoints. Evaluation occurs after round
+one and every 60 CIFAR-10 rounds or 50 Fashion-MNIST rounds.}
 
-\mlpRev{Targets 45\%, 50\%, and 55\% for CIFAR-10 and 80\%, 85\%, and 87\%
-for Fashion-MNIST were declared before the corresponding common-seed
-confirmation. Cost to target is the first saved per-run crossing,
-without interpolation or a requirement to remain above it. All fits continue
-to their fixed horizon. These targets complement final predictive quality;
-their meaning differs across datasets. A missed target is
-reported as censored, never as zero cost. Traffic ratios are computed within
-paired seeds, summarized geometrically, and assigned descriptive unadjusted
-95\% Student-$t$ intervals on the log scale. Endpoint tables show arithmetic
-means and sample SDs. Both test sets have been inspected in prior studies;
-new seeds are fresh runs, not a new untouched dataset.}
+\readerRev{The specified accuracy targets are 45\%, 50\%, and 55\% for CIFAR-10,
+and 80\%, 85\%, and 87\% for Fashion-MNIST. Cost to target is the cumulative
+communication at the first saved evaluation reaching that accuracy, without
+interpolation or a requirement to remain above it.
+All runs continue to their fixed final round.
+An unreached target has no observed cost within that budget; paired cost
+comparisons use seeds in which both methods reach the target and report
+attainment counts. We summarize within-seed cost ratios geometrically and
+compute descriptive, unadjusted 95\% Student-$t$ intervals on the log scale,
+then transform the intervals back to cost ratios.
+Final-round tables report arithmetic means and sample standard deviations.
+The additional ResNet checks at 70\%, 72\%, and 75\% accuracy are post-hoc
+analyses of the same frozen histories.}
 
-\qualityAuditRev{ResNet targets 70\%, 72\% and 75\% are post-hoc checks of the
-same frozen histories, using identical crossing and interval rules without retuning.}
+\readerRev{Primary communication accounting sums actual encoded upload and
+download lengths, including metadata, byte padding, round requests, initial
+model distribution, and a separate server-message copy for every recipient.
+Thus, both directions are charged under unicast delivery.
+Event and Str\"om use the same lossless pulse encoding.
+STC retains its native lossy downlink compressor and server residual;
+EF-TopK retains full-precision sparse values and client residuals with exact
+server-update transmission. These rules preserve the specified baseline
+operators while applying efficient message encoding consistently.
+Encoding details and alternative logical-broadcast accounting are given in
+the Supplementary Analysis.}
 
-\analysisRev{\textbf{Supporting operator audit.}
-The historical compact-CNN study uses ten clients and ten paired seeds over
-120 rounds, with $(\vartheta,q_0,\alpha)=(0.025,0.005,0.2)$,
-$\rho=0.999$, $r_0=100$, $E=5$ and initialization scale one. Other local-learning
-settings follow CIFAR-10 above. Variant thresholds are selected on development
-partition 2400 by minimum absolute log-traffic distance to the reference,
-with training CE as tie breaker. The selected memoryless threshold is 0.01;
-the full-reset reference and subtractive variant use 0.025.
-The audit retains its original accounting, separate from the calibrated
-full-horizon panels. The accompanying Supplementary Analysis specifies the
-separate 150-round Fashion-MNIST alignment audit and its historical settings.}
+\subsection{\readerRev{Partial participation}}
+\readerRev{The matched participation protocol transfers the selected CNN settings
+in Table~\ref{tab:selected-settings} to 50 clients without fraction-specific
+retuning. Each client holds 1,000 training images with the same class proportions;
+50, 10, or 5 clients are sampled uniformly without replacement per round.
+The three fractions use ten paired seeds and 1,800 rounds. Partitions, sampling
+schedules, and local minibatch sequences are matched across methods.
+Conservative total unicast includes initial model distribution, round requests,
+current server messages, exact returning-client catch-up, and final
+synchronization of all clients. Equal round counts across fractions imply
+different amounts of local training; comparisons within each fraction use
+matched work.}
 
-\participationRev{\textbf{Participation robustness.}
-A separate compact-CNN study transfers all five calibrated settings unchanged
-to 50 clients, with 50, 10 or 5 selected uniformly without replacement per round.
-Each client holds 1,000 training images with the same class proportions.
-Ten new paired seeds give 150 fits with matched partitions, selection schedules
-and local minibatches across methods. All 150 fits start fresh and run
-1,800 rounds with the compact-CNN learning and evaluation settings.
-Inactive residuals persist; Event leakage follows elapsed global rounds.
-Conservative total unicast includes initial distribution to
-all 50 clients, selected-client requests, current server frames, exact
-returning-client catch-up and hypothetical final synchronization of all clients.
-Operational traffic excludes only the final synchronization. The fixed-round
-fractions require 450,000, 90,000 and 45,000 local SGD steps per fit, respectively;
-they are not compute-matched, whereas methods within each fraction are.
-The study tests transfer robustness without participation-specific retuning.}
+\readerRev{The rerun with these CNN settings is pending. The completed study
+with earlier settings is retained separately in the Supplementary Analysis;
+its results are not used to characterize the newly selected configurations.}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.99\textwidth]{figures/three_architecture_trajectories.pdf}
-\caption{\mlpRev{Predictive accuracy against cumulative bidirectional unicast
-traffic for all three frozen five-method panels. Lines are paired-seed arithmetic
-means and shading is $\pm$ one sample SD of accuracy. The horizontal axis is
-logarithmic. These descriptive mean curves do not define the per-run target
-crossings used for the paired cost comparisons.}}
+\includegraphics[width=.99\textwidth]{figures/confirmed_panel_trajectories.pdf}
+\caption{\readerRev{Test accuracy against cumulative bidirectional unicast traffic
+for the three architecture comparisons. Lines are arithmetic means over ten
+paired seeds; shading is $\pm$ one sample SD of accuracy. The traffic axis is
+logarithmic. Target costs are calculated separately from each run's saved
+evaluations.}}
 \label{fig:calibrated-trajectories}
 \end{figure*}
 
-\input{generated/three_architecture_results}
+\input{generated/confirmed_panel_results}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.99\textwidth]{figures/three_architecture_target_ratios.pdf}
-\caption{\mlpRev{Event/reference unicast cost at each dataset's three declared
-accuracy targets. Below one favors Event; bars are descriptive unadjusted
-95\% intervals. Compact-CNN Dense at 55\% uses nine common hits; all other
-CIFAR contrasts use ten. MLP 80\%/85\% contrasts use ten pairs; at 87\%,
-common hits are 7/9/6/8 versus Str\"om/STC/EF-TopK/Dense. Ratios at 87\%
-are conditional on these hits. The MLP's 85\% Str\"om ratio exceeds one.}}
+\includegraphics[width=.99\textwidth]{figures/confirmed_panel_target_ratios.pdf}
+\caption{\readerRev{Event/reference unicast cost at the three specified accuracy
+targets for each dataset. Values below one favor Event; bars are descriptive
+95\% intervals. Each comparison uses ten paired target crossings unless
+its smaller pair count is annotated.}}
 \label{fig:calibrated-targets}
 \end{figure*}
 
-\input{generated/review_m1_m3_targets}
+\input{generated/confirmed_panel_targets}
 
 \Needspace{5\baselineskip}
 \section{Results and Discussion}
 \label{sec:results}
 
-\mlpRev{\qualityAuditRev{\textbf{Communication to predeclared accuracy targets.}}
-Event-FedAvg has lower paired geometric-mean unicast cost than every comparator
-at each declared target on both CIFAR architectures (Fig.~\ref{fig:calibrated-targets}).
-At 50\% accuracy, every method succeeds on all ten seeds.
-On the compact CNN, Event saves 57.8\% versus STC, 95.8\% versus EF-TopK,
-29.2\% versus Str\"om, and 99.1\% versus Dense.
-On ResNet-14, the corresponding savings are 23.4\%, 65.4\%, 51.4\%, and 98.3\%
-(Table~\ref{tab:calibrated-targets}). Event uses fewer bits in every individual
-50\% target pair against all four references in both panels.
-The same direction holds at 45\% and 55\% in paired mean cost;
-ResNet STC at 55\% has nine individual cost wins out of ten.
-\qualityAuditRev{These predeclared targets span intermediate-to-late compact-CNN
-quality but an earlier phase of ResNet learning; their advantage is target-specific.}}
+{\readerColor
+\textbf{Accuracy versus communication.}
+Figure~\ref{fig:calibrated-trajectories} shows the predictive trajectories
+against bidirectional unicast traffic. Event-FedAvg reaches useful accuracy
+with substantially less traffic than FedAvg on all three architectures.
+The comparisons with compressed methods are resolved by per-seed costs to
+specified accuracy targets (Fig.~\ref{fig:calibrated-targets}) and predictive
+performance at the fixed final round (Table~\ref{tab:calibrated-core}).
 
-\qualityAuditRev{\textbf{Later-quality ResNet checks.}
-All three post-hoc STC cost-saving intervals span zero
-(Table~\ref{tab:calibrated-targets}). At 75\%, Event has 8/10 hits versus
-10/10 for STC and EF-TopK; Str\"om and Dense do not reach it. Against STC the conditional saving
-is $-1.9\%$ [$-10.0,5.6$], whereas Event saves 49.2\% [46.0,52.2] versus
-EF-TopK on eight common-hit pairs. All twelve exploratory contrasts and coverage
-counts accompany the artifact. Final traffic and cost at common higher accuracy
-are therefore distinct comparisons.}
+\textbf{Communication to specified accuracy targets.}
+At 50\% CIFAR-10 accuracy, every method reaches the target in all ten runs.
+On the CNN, Event saves 34.5\% [27.7,40.7] versus STC, 28.6\% [25.7,31.4]
+versus Str\"om-style pulses, 64.5\% versus EF-TopK, and 98.1\% versus FedAvg.
+Mean first saved crossings occur at rounds 198 for Event and 270 for STC.
+On ResNet-14, the corresponding savings are 23.4\%, 51.4\%, 65.4\%, and
+98.3\% (Table~\ref{tab:calibrated-targets}). Event uses fewer bits in every
+individual 50\% target pair against each reference on both architectures.
+The paired mean cost also favors Event at 45\% and 55\% on both.
+For ResNet at 50\%, however, Event and STC cross at the same saved round in
+nine pairs and Event is earlier in one. The communication saving therefore
+does not imply a general reduction in training rounds.
 
-\mlpRev{On the MLP, all methods reach 80\% and 85\% in every run.
-At 85\%, Event saves 17.6\% [11.9,22.8] versus STC, 93.3\% versus EF-TopK,
-and 97.6\% versus Dense, but uses 10.0\% [0.7,20.3] more traffic than
-Str\"om. Event reaches this target at mean sampled round 330, compared with
-265 for STC and 255 for Str\"om. It uses fewer bits than STC in all ten pairs;
-Str\"om uses fewer bits than Event in nine. At 80\%, Event's cost intervals
-against STC and Str\"om span one on the ratio scale. At 87\%, Event/STC reach
-the target in 9/10 runs, Str\"om in 8/10, EF-TopK in 7/10 and Dense in 9/10.
-Only three Event runs finish at or above 87\%; first crossings can be transient
-for every family. The conditional high-target ratios are therefore read
-alongside coverage and fixed-horizon quality.}
+On Fashion-MNIST, all methods reach 85\% accuracy in every run.
+Event saves 17.6\% [11.9,22.8] versus STC, 93.3\% versus EF-TopK, and
+97.6\% versus FedAvg, but requires 10.0\% [0.7,20.3] more traffic than
+Str\"om-style pulses. Thus the favorable comparison with STC extends to the
+MLP, whereas the residual-pulse baseline is cheaper at this target.
+At 87\%, Event and STC each reach the target in nine runs; comparisons at
+this level are conditional on paired attainment, as indicated in
+Fig.~\ref{fig:calibrated-targets}.
 
-\qualityAuditRev{At the predeclared 50\% ResNet target, Event and STC cross
-at the same saved round in nine pairs and Event is earlier in one (mean rounds
-306/312). The saving concerns message cost, not a general faster-convergence rate.}
+\textbf{Final predictive performance and traffic.}
+For the CNN, Event finishes at $57.09\pm0.49\%$ accuracy and 0.760~Gbit,
+compared with $56.80\pm0.95\%$ and 0.765~Gbit for STC.
+The paired final traffic saving is only 0.6\% [$-0.2,1.4$], and the paired
+accuracy difference is $+0.28$ percentage points [$-0.33,0.89$].
+Str\"om-style pulses finish at $57.88\pm0.96\%$ and 0.770~Gbit;
+Event uses 1.3\% less traffic but has 0.79 points lower accuracy
+[$-1.47,-0.11$]. The main CNN advantage is the lower cost to specified
+accuracy, rather than a resolved final-cost advantage over STC or the highest
+final accuracy.
 
-\mlpRev{\textbf{Final operating points and predictive tradeoffs.}
-Event has the lowest final unicast cost in all three panels and in every
-paired comparison with each reference (Table~\ref{tab:calibrated-core}).
-This comparison concerns the frozen 1,800-round CIFAR and 1,500-round MLP
-budgets, with quality reported at the same endpoints.}
-\coreRev{
-For the compact CNN it also has the largest mean accuracy, $57.55\pm0.49\%$,
-at 0.499~Gbit. Relative to the closest pulse comparator, Str\"om, the final
-cost saving is 3.9\% [3.0,4.8], while the accuracy difference is
-$+0.27$ percentage points with interval $[-0.43,0.97]$.
-Thus the final predictive difference is unresolved; the stronger distinction
-is the 29.2\% lower cost to the declared 50\% target.}
+On ResNet-14, Event reaches $75.47\pm0.57\%$ at 5.752~Gbit,
+compared with $72.16\pm0.52\%$ at 8.305~Gbit for Str\"om-style pulses.
+The paired advantage is $+3.31$ accuracy points [2.84,3.78] with 30.7\% less
+traffic. Relative to STC, Event saves 11.0\% [10.6,11.3] with an accuracy
+difference of $-0.72$ points [$-1.61,0.16$]. Relative to EF-TopK, it saves
+53.6\% [53.4,53.8] with $-0.94$ points [$-1.58,-0.31$].
+The configurations therefore offer different communication--quality operating
+points. The test-CE columns in Table~\ref{tab:calibrated-core} also show that
+accuracy and predictive loss need not rank methods identically.
 
-\coreRev{On ResNet-14, Event reaches $75.47\pm0.57\%$ at 5.752~Gbit,
-compared with $72.16\pm0.52\%$ at 8.305~Gbit for Str\"om.
-The paired advantage is $+3.31$ points [2.84,3.78] with 30.7\% less traffic.
-EF-TopK has the highest final mean accuracy, $76.41\pm0.87\%$,
-at 12.389~Gbit. Event saves 53.6\% [53.4,53.8] but has a paired accuracy
-difference of $-0.94$ points [$-1.58,-0.31$].
-STC reaches $76.19\pm1.18\%$ at 6.460~Gbit; Event saves 11.0\% [10.6,11.3]
-with a $-0.72$-point accuracy difference [$-1.61,0.16$].
-The STC interval does not establish equivalence or noninferiority.
-Test CE is reported alongside accuracy because the two metrics need not rank
-methods identically. These are favorable cost--quality operating points,
-not predictive dominance over every comparator.}
-
-\mlpRev{On Fashion-MNIST, Event reaches $86.94\pm0.18\%$ at 0.497~Gbit,
+On Fashion-MNIST, Event reaches $86.94\pm0.18\%$ at 0.497~Gbit,
 compared with $86.98\pm0.19\%$ at 0.796~Gbit for STC and
-$86.90\pm0.24\%$ at 0.581~Gbit for Str\"om.
+$86.90\pm0.24\%$ at 0.581~Gbit for Str\"om-style pulses.
 Its paired final traffic savings are 37.6\% [37.2,37.9] and
-14.5\% [14.2,14.8], respectively. Event's accuracy differences are
-$-0.042$ points [$-0.206,0.122$] against STC and $+0.038$ points
-[$-0.120,0.196$] against Str\"om. All four MLP paired accuracy intervals span
-zero, so equivalence is not established. Test CE and directional traffic remain
-visible in Table~\ref{tab:calibrated-core}: against STC, Event saves 82.2\%
-of upload traffic while using 6.1\% more synchronization/control traffic.
-The net saving supports a favorable final communication--quality point despite
-the intermediate-target exception.}
+14.5\% [14.2,14.8], respectively. All four paired final accuracy intervals
+span zero. This supports a favorable observed final operating point without
+establishing predictive equivalence.
 
-\coreRev{\textbf{What the communication comparison establishes.}
-Savings remain after charging separate downlink copies to ten clients.
-They need not hold in each direction: versus ResNet STC, Event reduces
-uplink by 70.6\% but increases downlink by 47.8\% on the paired geometric scale,
-yielding an 11.0\% total saving. Logical-broadcast accounting gives a larger
-59.7\% total saving against this STC point, but is not the primary metric.
-The result therefore does not depend on a free broadcast assumption.
-Nor does it establish a globally superior rate--quality frontier:
-a sparse STC development point ($p=0.05$, gain four) used less validation
-traffic and had higher validation accuracy than Event, but worse validation
-CE, and was not the CE-selected confirmation point. The panel compares
-preselected, quality-calibrated configurations, not all possible STC budgets.}
+\textbf{Target and directional dependence.}
+The post-hoc ResNet checks at 70\%, 72\%, and 75\% leave Event's target-cost
+difference from STC unresolved (Table~\ref{tab:calibrated-targets}).
+At 75\%, Event reaches the target in eight runs, versus ten for STC and
+EF-TopK; Str\"om-style pulses and FedAvg do not reach it.
+The conditional saving versus STC is $-1.9\%$ [$-10.0,5.6$], whereas Event
+saves 49.2\% [46.0,52.2] versus EF-TopK on the eight paired attainments.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.99\textwidth]{figures/calibrated_participation_trajectories.pdf}
-\caption{\participationRev{Calibrated compact-CNN robustness study with 50
-registered clients and (a) 100\%, (b) 20\%, or (c) 10\% participation. Each cell
-contains ten paired seeds with 1,800 rounds. Lines show arithmetic mean test
-accuracy against mean conservative total unicast cost; bands are $\pm$ one
-sample SD of accuracy. Costs include exact returning-client catch-up and a final
-synchronization of all clients. The logarithmic cost axis includes recipient
-copies. These curves do not define the per-run target crossings.}}
-\label{fig:partial-participation}
-\end{figure*}
-
-\input{generated/calibrated_participation_results}
-
-\Needspace{6\baselineskip}
-\participationRev{\textbf{Partial participation and exact catch-up.}
-Event has the lowest final traffic in every paired comparison at all fractions
-(Fig.~\ref{fig:partial-participation}, Table~\ref{tab:calibrated-participation})
-and the highest mean final accuracy. At 20\% and 10\% participation,
-it uses 2.088 and 1.970~Gbit.
-The paired final savings versus STC are 9.4\% [8.6,10.2] and
-4.0\% [2.6,5.5]; versus Str\"om they are 5.5\% [4.5,6.4] and
-4.6\% [2.6,6.6]. All
-partial-participation accuracy intervals against the compressed references
-span zero; competitive observed quality does not establish equivalence.}
-
-\participationRev{Returning-client catch-up accounts for 75.8\% and 84.9\% of
-Event's final traffic at 20\% and 10\% participation, narrowing the savings
-against compressed protocols. The final ranking persists under operational
-accounting. Every method reaches 50\% accuracy in all ten seeds. Event's 20\%
-STC saving at this target is
-16.6\% with interval [$-5.0,33.8$], so the target-cost advantage remains
-unresolved there; at 10\% it saves 26.2\% [17.8,33.7]. At the 55\% target
-under 10\% participation, Event, Str\"om, STC, EF-TopK and Dense succeed in
-9, 10, 7, 8 and 0 runs; cost ratios are conditional on common hits.
-The artifact reports all targets, common-hit denominators, censored runs and
-the unresolved 20\% Str\"om comparison at 45\% accuracy.}
-
-\qualityAuditRev{\textbf{Traffic-matched operator audit.}
-Table~\ref{tab:operator-ablation} compares the historical reference with variants
-calibrated to similar traffic.}
-
-\input{generated/review_m1_m3_operator_table}
-
-\qualityAuditRev{The separately calibrated memoryless variant loses $11.64$
-accuracy points, with a 95\% interval of
-$[-12.79,-10.49]$ points and a loss on every seed, although traffic is $3.3\%$
-lower. This supports persistence at the calibrated, matched-traffic operating point.}
-Subtractive reset changes accuracy by only $+0.42$
-points, with a 95\% confidence interval of $[-0.01,0.85]$ points, while using
-$4.1\%$ more traffic. It does not establish predictive
-superiority of full reset. We retain full reset because it defines the tested
-operator and yields the bounded-state invariant and disjoint blocks used in
-the analysis.
-
-\analysisRev{\textbf{Supporting alignment observation.}
-In the separate Fashion-MNIST audit, $96.1$--$99.0\%$ of sampled aggregates
-align positively with the reference gradient. Under strong non-IID data and
-five local steps, $29.4\%$ of checkpoints nevertheless show positive alignment
-without an objective decrease. Positive first-order alignment alone is
-therefore insufficient for descent. The full protocol, seed-level table and
-extended diagnostics appear in the Supplementary Analysis.}
+All primary comparisons charge separate downlink copies to every recipient.
+Savings need not occur in both directions. For the CNN, Event uses 65.5\%
+less uplink traffic than STC but 63.1\% more downlink traffic on the paired
+geometric scale, leaving their final total traffic close.
+Efficient uploads alone therefore do not determine the communication ranking.
+The Supplementary Analysis provides alternative broadcast accounting and the
+separate historical supporting studies.
+}
 
 \section{Limitations}
 \label{sec:limitations}
 
-\qualityAuditRev{The primary panels use ten synchronous clients and one
-development partition per architecture. Each method is calibrated for its
-dataset/model; ResNet and MLP budgets are matched, whereas historical
-compact-CNN selection rules differ. Ten paired seeds quantify run variation,
-not selection uncertainty or simultaneous inference. STC and EF-TopK select
-the largest screened ResNet gain, four; their optima may lie outside the grid.
-The selected points do not characterize complete communication--quality
-frontiers. Broader datasets and model families remain to be evaluated.
-Target crossings can be transient. The MLP's 85\% Str\"om exception and
-exploratory higher-accuracy ResNet checks limit target-cost claims.
-\analysisRev{The encoder bounds characterize communication; the extended
-conditional optimization analysis is provided in the Supplementary Analysis.}
-Supporting audits retain their historical settings.
-The 50-client study transfers compact-CNN calibrations without retuning;
-it establishes neither optimal partial-participation configurations nor
-equal-compute cross-fraction rankings. Payload accounting excludes network
-latency, loss, transport headers and hardware energy.}
+\readerRev{The main comparisons use ten synchronous clients and one
+development partition per architecture. Every method receives the same maximum
+calibration budget within its architecture, but the bounded grids and differing
+search parameters do not identify global optima or complete communication--quality
+frontiers. Ten paired seeds quantify run variation rather than selection
+uncertainty or simultaneous inference. First target crossings can be transient,
+and unreached targets limit the pairs available for comparison. Broader datasets,
+model families, and deployment conditions remain to be evaluated.
+The matched partial-participation rerun is pending; the earlier-setting study
+is reported separately. Payload accounting excludes latency, packet loss,
+transport headers, and hardware energy.}
 
 % Keep the heading with its paragraph after the expanded comparison table.
 \Needspace{4\baselineskip}
 \section{Conclusion}
 \label{sec:conclusion}
 
-\qualityAuditRev{Event-FedAvg combines persistent leaky evidence, full reset, signed
-coordinate events, independent server quanta, and exact aggregate transport.
-Across three architectures on two datasets, it uses the least final total
-unicast communication among the five development-calibrated operating points.
-This advantage persists with 50 clients at 20\% and 10\% participation after
-charging exact catch-up. Quality-specific tradeoffs remain: residual pulses
-are cheaper at the MLP's 85\% target; later ResNet checks leave STC cost
-differences unresolved, with lower Event attainment at 75\%; and STC and
-EF-TopK have higher mean final ResNet accuracy. \analysisRev{Pathwise state, event and payload bounds characterize the encoder;
-predictive quality and its communication cost are assessed empirically.}}
+\readerRev{Repeated bidirectional model exchange limits federated learning
+under communication constraints. Event-FedAvg addresses this cost through
+persistent leaky memory, full reset, signed parameter events, independent server
+steps, and lossless encoding of uploads and aggregated downloads.
+Across three architectures with separately calibrated baselines, it reduces
+unicast traffic to the specified 50\% CIFAR-10 and 85\% Fashion-MNIST accuracy
+targets relative to STC. The residual-pulse comparison and final predictive
+endpoints show where the benefit depends on architecture and required accuracy.
+Encoder bounds characterize communication; the experiments assess predictive
+quality.}
 
 \Needspace{8\baselineskip}
 \begin{samepage}
