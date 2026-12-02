@@ -1,0 +1,78 @@
+{
+  "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+  "dataset_images_loaded_or_model_evaluation_run": false,
+  "derived_csv_sha256": {
+    "coverage": "333a657da7d1f327f91f514328dd1dee7bc6db5ef3d4673cd3d4cac733eeb493",
+    "endpoint_summary": "dd3df1196547368f5e2d33d867b352c1f6828699b00377d9f73527b4b38a8899",
+    "history": "1fdf9597280331edb83a7dc62f2f14e9fd7f094efdb2eca436ed40eb76999fd7",
+    "paired_endpoints": "556f4261f1f7798f71302ae71c5595ae068544c222690d5c09d68af87e38fbd5",
+    "paired_targets": "e11261e128212c2c36441e12ad129a6f284879966a06c24674e8755640df4a8c",
+    "runs": "c8edee562d8a371fb340cdbf71f864581ee6be93e5bfd17392b440eb84ae0f6b",
+    "target_crossings": "69f3e0ea719539d01c2cb2117b60f1adb385f8253a977fcce965f595fe95145e"
+  },
+  "evaluation_scope_read_from_result_files": "validation",
+  "original_receipts": {
+    "pilot_k05_dense_p13000": {
+      "receipt": "16a8b3e4b47ccc425c9046a92922891a7f3557230569b6ef5c358c75d3c17a7e",
+      "state": "complete"
+    },
+    "pilot_k05_ef_topk_p13000": {
+      "receipt": "f950bf2521f4c3166d93a1f1271466c5a9834b03654a328e03e99fbd080e96fb",
+      "state": "complete"
+    },
+    "pilot_k05_event_p13000": {
+      "receipt": "d0e2b419394e3d92926cfc4241bc9f377525ad39df32565bd0b37423b9873ef7",
+      "state": "complete"
+    },
+    "pilot_k05_stc_p13000": {
+      "receipt": "bd64259d9bc35fc0c7758d0e38189081a60b77f671885ed418f49162ae5c87ae",
+      "state": "complete"
+    },
+    "pilot_k05_strom_p13000": {
+      "receipt": "dced750eedc68d08c0b7a7e485c3e37da9803a2398fc19ff98cd4efe2e79105c",
+      "state": "complete"
+    },
+    "pilot_k10_dense_p13000": {
+      "receipt": "e5f0f3332450a9bc607b55802c2b9bd83fd8b06954570ae8432cc927e0ea7d09",
+      "state": "complete"
+    },
+    "pilot_k10_ef_topk_p13000": {
+      "receipt": "556d481a86696a93aff01355b6e6a7dd7eceeb27d06a2d50ec0e446df8a8ca8a",
+      "state": "complete"
+    },
+    "pilot_k10_event_p13000": {
+      "receipt": "bf306b9edd7c36ecb1746c3105fa11775f06810e96dcad7143dd352e19bae2bf",
+      "state": "complete"
+    },
+    "pilot_k10_stc_p13000": {
+      "receipt": "a21df641830327a806c2287d5a0438b1ef49688fc8edffa328a9dc1ccdde82d9",
+      "state": "complete"
+    },
+    "pilot_k10_strom_p13000": {
+      "receipt": "fdfb66d7b82e7a4f73a41533df8c70d6dc7ffe67f9073de3cd13e9ff6007aacf",
+      "state": "complete"
+    },
+    "pilot_k50_dense_p13000": {
+      "receipt": "b5ef6a10c5a3400a3024621294eb054f20e18af3a80c65cea2068af9cfaefe87",
+      "state": "complete"
+    },
+    "pilot_k50_ef_topk_p13000": {
+      "receipt": "de29d514330f6aa1b5a3164ccd2432b5c5b779aad8f32889a9fde86892392889",
+      "state": "complete"
+    },
+    "pilot_k50_event_p13000": {
+      "receipt": "05a8b923bcc3de590c3dd407fe4160320552321643942b65957c97f92c21a585",
+      "state": "complete"
+    },
+    "pilot_k50_stc_p13000": {
+      "receipt": "71e7abf3e70e855b4b992cbf2709bafd8c37d14214ba1102038ffe1cfb1a9037",
+      "state": "complete"
+    },
+    "pilot_k50_strom_p13000": {
+      "receipt": "15b5f369bd440e07430681b646283a02c81783940b9d1f5fba2c0f05eb8d219d",
+      "state": "complete"
+    }
+  },
+  "round_fingerprints_prefixes_frames_reconstruction_and_terminal_components_verified": true,
+  "training": false
+}

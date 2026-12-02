@@ -1,0 +1,72 @@
+{
+  "elapsed_seconds_this_attempt": 0.0,
+  "evidence_origin": "verified_reuse",
+  "identity": {
+    "active_clients": 50,
+    "config_sha256": "649d817253da76168104ceaf09d5c01df250718425c3f139306896ed81c94290",
+    "confirmation_freeze_sha256": "11f68edd642f37d8753a767421a43dc5ec626a791eaeef6e6fa1921964935f46",
+    "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+    "evaluation_scope": "test",
+    "horizon": 1800,
+    "method": "stc",
+    "partition_manifest_sha256": "d659358ac98a7f305640417389c8cac6b0aa12be0e338a7b136756d95e4b650f",
+    "partition_seed": 13500,
+    "phase": "confirmation",
+    "schedule_sha256": "1148e2cb5d31d356b11e7a604cf5c14eebff6d792cd9f5d85f1049a5bd1fa0dc",
+    "selection_seed": 213500,
+    "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+    "train_seed": 113500
+  },
+  "reuse": {
+    "effective_config": {
+      "batch_size": 32,
+      "eval_stride": 60,
+      "init_scale": 1.0,
+      "local_lr": 0.05,
+      "local_steps": 5,
+      "regularization": 0.0005,
+      "rounds": 1800,
+      "server_gain": 2.0,
+      "server_gain_exponent": 0.0,
+      "server_gain_scale": 100.0,
+      "stc_download_fraction": 1.0,
+      "stc_upload_fraction": 1.0
+    },
+    "native_sources_and_data_sampling_functions_verified": true,
+    "original_contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+    "original_files_sha256": {
+      "experiments/results/calibrated_participation_v1/confirmation_freeze.json": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "experiments/results/calibrated_participation_v1/confirmation_k50_stc_p13500_history.csv": "40af5fc360aa5a6e80646f20ec61456b7b1463c28fa9cc67e78117bfcefc652b",
+      "experiments/results/calibrated_participation_v1/confirmation_k50_stc_p13500_receipt.json": "852877a23586eb440fc86e0427456248fed3b1ed6479d61bed06a6fba062f929",
+      "experiments/results/calibrated_participation_v1/confirmation_k50_stc_p13500_rounds.csv": "0f56723e69f5e4c4feb8d3e28272d6080dd0e3ef5fb4abebefd776189d87182b",
+      "experiments/results/calibrated_participation_v1/confirmation_k50_stc_p13500_summary.csv": "be90e7f1f4cb9462b52a8e6975fb1469ac8add6e6b70984798dd5ba397920d22",
+      "experiments/results/calibrated_participation_v1/confirmation_test_manifest.json": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "experiments/results/calibrated_participation_v1/partition_p13500.json": "d659358ac98a7f305640417389c8cac6b0aa12be0e338a7b136756d95e4b650f",
+      "experiments/results/calibrated_participation_v1/protocol.json": "c47339521976fddc79ce586d66f5ae325f6a094b8259d1839ee86b9c52516619",
+      "experiments/results/calibrated_participation_v1/schedule_p13500.json": "5ff080df0f61b9b1fa0a3adce55db2353c2682f558c1b2dac00d26681e0fa6dc"
+    },
+    "original_identity": {
+      "active_clients": 50,
+      "config_sha256": "b868e4e319cbed388bf158ebd76c04fc30f0ff0bef411d36282f4e95a59b4365",
+      "confirmation_freeze_sha256": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+      "evaluation_scope": "test",
+      "horizon": 1800,
+      "method": "stc",
+      "partition_manifest_sha256": "d659358ac98a7f305640417389c8cac6b0aa12be0e338a7b136756d95e4b650f",
+      "partition_seed": 13500,
+      "phase": "confirmation",
+      "schedule_sha256": "1148e2cb5d31d356b11e7a604cf5c14eebff6d792cd9f5d85f1049a5bd1fa0dc",
+      "selection_seed": 213500,
+      "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "train_seed": 113500
+    },
+    "runtime_verified_equal": true
+  },
+  "sha256": {
+    "history": "b52be5a66476d772c33ce8a54fb759087eec1ce4665d0cae5794ac89dbdd79bb",
+    "rounds": "a4798c7b9aaf8a4893667713e50c8cd25ad5041bd0d79edf292c752b5f8ca894",
+    "summary": "14041cea24d5527b45bb2f013309480408b33eac6321d7ed5ce0dd0cc35c2200"
+  },
+  "state": "complete"
+}

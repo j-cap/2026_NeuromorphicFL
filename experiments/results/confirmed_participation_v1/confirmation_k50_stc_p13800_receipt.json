@@ -1,0 +1,72 @@
+{
+  "elapsed_seconds_this_attempt": 0.0,
+  "evidence_origin": "verified_reuse",
+  "identity": {
+    "active_clients": 50,
+    "config_sha256": "649d817253da76168104ceaf09d5c01df250718425c3f139306896ed81c94290",
+    "confirmation_freeze_sha256": "11f68edd642f37d8753a767421a43dc5ec626a791eaeef6e6fa1921964935f46",
+    "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+    "evaluation_scope": "test",
+    "horizon": 1800,
+    "method": "stc",
+    "partition_manifest_sha256": "ee692733e2dd80691fc41f1593329e6a16f72f9c42fe9974314437f16a726617",
+    "partition_seed": 13800,
+    "phase": "confirmation",
+    "schedule_sha256": "1148e2cb5d31d356b11e7a604cf5c14eebff6d792cd9f5d85f1049a5bd1fa0dc",
+    "selection_seed": 213800,
+    "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+    "train_seed": 113800
+  },
+  "reuse": {
+    "effective_config": {
+      "batch_size": 32,
+      "eval_stride": 60,
+      "init_scale": 1.0,
+      "local_lr": 0.05,
+      "local_steps": 5,
+      "regularization": 0.0005,
+      "rounds": 1800,
+      "server_gain": 2.0,
+      "server_gain_exponent": 0.0,
+      "server_gain_scale": 100.0,
+      "stc_download_fraction": 1.0,
+      "stc_upload_fraction": 1.0
+    },
+    "native_sources_and_data_sampling_functions_verified": true,
+    "original_contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+    "original_files_sha256": {
+      "experiments/results/calibrated_participation_v1/confirmation_freeze.json": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "experiments/results/calibrated_participation_v1/confirmation_k50_stc_p13800_history.csv": "5ed62dcbb5a93301e832f8bde22743cba72f040e45cd7e67ea939de43554782b",
+      "experiments/results/calibrated_participation_v1/confirmation_k50_stc_p13800_receipt.json": "137fdf8ee61659b789a7d7dc5544e914e64a0cab76870df7fc5e13b2f98cb806",
+      "experiments/results/calibrated_participation_v1/confirmation_k50_stc_p13800_rounds.csv": "96deb492e71a9cf8fcd92efc434ea4c26fd375277948c4b23b6916408b40fda7",
+      "experiments/results/calibrated_participation_v1/confirmation_k50_stc_p13800_summary.csv": "8f677cfbd83a384da229496fd4183de36c5c019d32ee60a048a66bee91b1b662",
+      "experiments/results/calibrated_participation_v1/confirmation_test_manifest.json": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "experiments/results/calibrated_participation_v1/partition_p13800.json": "ee692733e2dd80691fc41f1593329e6a16f72f9c42fe9974314437f16a726617",
+      "experiments/results/calibrated_participation_v1/protocol.json": "c47339521976fddc79ce586d66f5ae325f6a094b8259d1839ee86b9c52516619",
+      "experiments/results/calibrated_participation_v1/schedule_p13800.json": "9c08449ac927f25aa049658c506dc62003fb1e8630f0b8657493006ee9144c74"
+    },
+    "original_identity": {
+      "active_clients": 50,
+      "config_sha256": "b868e4e319cbed388bf158ebd76c04fc30f0ff0bef411d36282f4e95a59b4365",
+      "confirmation_freeze_sha256": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+      "evaluation_scope": "test",
+      "horizon": 1800,
+      "method": "stc",
+      "partition_manifest_sha256": "ee692733e2dd80691fc41f1593329e6a16f72f9c42fe9974314437f16a726617",
+      "partition_seed": 13800,
+      "phase": "confirmation",
+      "schedule_sha256": "1148e2cb5d31d356b11e7a604cf5c14eebff6d792cd9f5d85f1049a5bd1fa0dc",
+      "selection_seed": 213800,
+      "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "train_seed": 113800
+    },
+    "runtime_verified_equal": true
+  },
+  "sha256": {
+    "history": "cd120b7dc050f15ff1f57a7cfefe820fd94cecb7d5c249a571861883f77d379e",
+    "rounds": "1fe4ca4a29fc4646e390388a1fe33a82cb8568f79d648b530d751c339a5e4739",
+    "summary": "cf6a6c859f68c78c35a28aa87691d7b6042a85a94bef09028079e5e44e1a3dd0"
+  },
+  "state": "complete"
+}

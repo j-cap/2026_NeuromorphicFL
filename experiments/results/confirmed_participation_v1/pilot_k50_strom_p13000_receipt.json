@@ -1,0 +1,25 @@
+{
+  "elapsed_seconds_this_attempt": 980.5889344000025,
+  "identity": {
+    "active_clients": 50,
+    "config_sha256": "30c0d590d12efbb075cb8053cc27570b551b2babdb014091f3f2fe6599faeda2",
+    "confirmation_freeze_sha256": "",
+    "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+    "evaluation_scope": "validation",
+    "horizon": 300,
+    "method": "strom",
+    "partition_manifest_sha256": "564fa4e59f61675763cd24f5fc6efdb6ed0ced5d17994f547262525a86983e4e",
+    "partition_seed": 13000,
+    "phase": "pilot",
+    "schedule_sha256": "1148e2cb5d31d356b11e7a604cf5c14eebff6d792cd9f5d85f1049a5bd1fa0dc",
+    "selection_seed": 213000,
+    "test_manifest_sha256": "",
+    "train_seed": 113000
+  },
+  "sha256": {
+    "history": "70eddb1730f59c23baeab95c2fdc28b0f7e6bda5bdf412172da2e8c55f411fae",
+    "rounds": "1ee635079c86372be4fc2c366604b8b11f56562d85ae7450e9d7c3e0b9fd13b6",
+    "summary": "879bc778148ebe67e9880f1aa8c017be573e41e2e488dbbebb2ab3ea02fabe1a"
+  },
+  "state": "complete"
+}

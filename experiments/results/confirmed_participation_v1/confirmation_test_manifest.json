@@ -1,0 +1,12 @@
+{
+  "cache_sha256": {
+    "test_images.npy": "efbfa3b24c4f91c6febe8a57d87b6448f2c1226d8b2aa24d14db1eea85ad46c6",
+    "test_labels.npy": "fc48d9ecfdbeacce2dacf004498170f2df12e75e3485475017d2663b587a92f3"
+  },
+  "examples": 10000,
+  "layout": "uint8_NCHW_frozen_forward_normalizes",
+  "raw_sha256": {
+    "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+  },
+  "scope": "test"
+}

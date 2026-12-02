@@ -1,0 +1,72 @@
+{
+  "elapsed_seconds_this_attempt": 0.0,
+  "evidence_origin": "verified_reuse",
+  "identity": {
+    "active_clients": 10,
+    "config_sha256": "649d817253da76168104ceaf09d5c01df250718425c3f139306896ed81c94290",
+    "confirmation_freeze_sha256": "11f68edd642f37d8753a767421a43dc5ec626a791eaeef6e6fa1921964935f46",
+    "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+    "evaluation_scope": "test",
+    "horizon": 1800,
+    "method": "stc",
+    "partition_manifest_sha256": "db19e091c8d6ff6a2d9f76e996aeaaf1a5bb1e04817b66e1c4fb240436752498",
+    "partition_seed": 13400,
+    "phase": "confirmation",
+    "schedule_sha256": "7a02a3a418a28f5b2dbfc785a30dd6c9ad703959ff6c298dbe38454879061769",
+    "selection_seed": 213400,
+    "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+    "train_seed": 113400
+  },
+  "reuse": {
+    "effective_config": {
+      "batch_size": 32,
+      "eval_stride": 60,
+      "init_scale": 1.0,
+      "local_lr": 0.05,
+      "local_steps": 5,
+      "regularization": 0.0005,
+      "rounds": 1800,
+      "server_gain": 2.0,
+      "server_gain_exponent": 0.0,
+      "server_gain_scale": 100.0,
+      "stc_download_fraction": 1.0,
+      "stc_upload_fraction": 1.0
+    },
+    "native_sources_and_data_sampling_functions_verified": true,
+    "original_contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+    "original_files_sha256": {
+      "experiments/results/calibrated_participation_v1/confirmation_freeze.json": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "experiments/results/calibrated_participation_v1/confirmation_k10_stc_p13400_history.csv": "6415a4c777ae9e3bec7b64c8d0473c448349d7747674bcc8454ff0f53789ce6e",
+      "experiments/results/calibrated_participation_v1/confirmation_k10_stc_p13400_receipt.json": "a635b7dde6729bacbb1efcb7905a733379ed3ac202c3c0833f6c54e2aee5ec93",
+      "experiments/results/calibrated_participation_v1/confirmation_k10_stc_p13400_rounds.csv": "244c1ba7f8d1740eb9e2444e819a31da2e13357bafdc597d4b39726ee0044c88",
+      "experiments/results/calibrated_participation_v1/confirmation_k10_stc_p13400_summary.csv": "0d72fc9defbbaf2449570e355ae28a75eff29a0063b04617e6ae1e27e9271b14",
+      "experiments/results/calibrated_participation_v1/confirmation_test_manifest.json": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "experiments/results/calibrated_participation_v1/partition_p13400.json": "db19e091c8d6ff6a2d9f76e996aeaaf1a5bb1e04817b66e1c4fb240436752498",
+      "experiments/results/calibrated_participation_v1/protocol.json": "c47339521976fddc79ce586d66f5ae325f6a094b8259d1839ee86b9c52516619",
+      "experiments/results/calibrated_participation_v1/schedule_p13400.json": "b2d14afcf1d9f841e548e3bcfaa000083adfc4d690d3491592f66979cb965468"
+    },
+    "original_identity": {
+      "active_clients": 10,
+      "config_sha256": "b868e4e319cbed388bf158ebd76c04fc30f0ff0bef411d36282f4e95a59b4365",
+      "confirmation_freeze_sha256": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+      "evaluation_scope": "test",
+      "horizon": 1800,
+      "method": "stc",
+      "partition_manifest_sha256": "db19e091c8d6ff6a2d9f76e996aeaaf1a5bb1e04817b66e1c4fb240436752498",
+      "partition_seed": 13400,
+      "phase": "confirmation",
+      "schedule_sha256": "7a02a3a418a28f5b2dbfc785a30dd6c9ad703959ff6c298dbe38454879061769",
+      "selection_seed": 213400,
+      "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "train_seed": 113400
+    },
+    "runtime_verified_equal": true
+  },
+  "sha256": {
+    "history": "5054ae1ed76b025be2375ddacfa5a93fad86f21b1254603a190b53363522653a",
+    "rounds": "97ee92ed85183758c6e46bb9145b5825aa5e4d13fd988bf1a9c6b45e389bbac4",
+    "summary": "674052b69d6dd853bacbb5f1a52ac19c6871370796f8cdc31cbd8c44669c9c05"
+  },
+  "state": "complete"
+}

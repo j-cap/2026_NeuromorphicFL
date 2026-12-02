@@ -1,0 +1,72 @@
+{
+  "elapsed_seconds_this_attempt": 0.0,
+  "evidence_origin": "verified_reuse",
+  "identity": {
+    "active_clients": 5,
+    "config_sha256": "649d817253da76168104ceaf09d5c01df250718425c3f139306896ed81c94290",
+    "confirmation_freeze_sha256": "11f68edd642f37d8753a767421a43dc5ec626a791eaeef6e6fa1921964935f46",
+    "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+    "evaluation_scope": "test",
+    "horizon": 1800,
+    "method": "stc",
+    "partition_manifest_sha256": "5c732934d623e7677c060fe42f061b6508ec35fe4ed7268c7628dadf673c04ba",
+    "partition_seed": 13100,
+    "phase": "confirmation",
+    "schedule_sha256": "b547eb753adf0bb8581d0978b48cccb10b48e4915de2e79a91f057f282c86d7b",
+    "selection_seed": 213100,
+    "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+    "train_seed": 113100
+  },
+  "reuse": {
+    "effective_config": {
+      "batch_size": 32,
+      "eval_stride": 60,
+      "init_scale": 1.0,
+      "local_lr": 0.05,
+      "local_steps": 5,
+      "regularization": 0.0005,
+      "rounds": 1800,
+      "server_gain": 2.0,
+      "server_gain_exponent": 0.0,
+      "server_gain_scale": 100.0,
+      "stc_download_fraction": 1.0,
+      "stc_upload_fraction": 1.0
+    },
+    "native_sources_and_data_sampling_functions_verified": true,
+    "original_contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+    "original_files_sha256": {
+      "experiments/results/calibrated_participation_v1/confirmation_freeze.json": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13100_history.csv": "99c2661890dbbc8e542d69e8d3300c6b6836c9e571f0317898efb0e751ea6afb",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13100_receipt.json": "06eebc4b0773ee981f64708489de2af1c935559a9a3097348ea32d221205aab0",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13100_rounds.csv": "53a9f2909313c91808bc3be56ba8a47860d7bafbe8335370ed938835aec67d4b",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13100_summary.csv": "a17eaeca2ab718441dee168fdefd1209a2bdb000f9d2209321996ff4efec62a0",
+      "experiments/results/calibrated_participation_v1/confirmation_test_manifest.json": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "experiments/results/calibrated_participation_v1/partition_p13100.json": "5c732934d623e7677c060fe42f061b6508ec35fe4ed7268c7628dadf673c04ba",
+      "experiments/results/calibrated_participation_v1/protocol.json": "c47339521976fddc79ce586d66f5ae325f6a094b8259d1839ee86b9c52516619",
+      "experiments/results/calibrated_participation_v1/schedule_p13100.json": "4d3597eed41c7495eab136954c388dc1d47bd6c3beee75bd9cf3e04b4f19da98"
+    },
+    "original_identity": {
+      "active_clients": 5,
+      "config_sha256": "b868e4e319cbed388bf158ebd76c04fc30f0ff0bef411d36282f4e95a59b4365",
+      "confirmation_freeze_sha256": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+      "evaluation_scope": "test",
+      "horizon": 1800,
+      "method": "stc",
+      "partition_manifest_sha256": "5c732934d623e7677c060fe42f061b6508ec35fe4ed7268c7628dadf673c04ba",
+      "partition_seed": 13100,
+      "phase": "confirmation",
+      "schedule_sha256": "b547eb753adf0bb8581d0978b48cccb10b48e4915de2e79a91f057f282c86d7b",
+      "selection_seed": 213100,
+      "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "train_seed": 113100
+    },
+    "runtime_verified_equal": true
+  },
+  "sha256": {
+    "history": "c03232ba4cd83331ef31e454c89575b286b61d9232e52db8dd0e0ade2a114b5f",
+    "rounds": "fabbf4d41d069ff3a314afa20871fd087459480e0b7bd22c312f31b0d7bb3dfb",
+    "summary": "44e1ee8546110ca5d86f3a26759a027b70ab25c94a8f04db82d707db688bb97a"
+  },
+  "state": "complete"
+}

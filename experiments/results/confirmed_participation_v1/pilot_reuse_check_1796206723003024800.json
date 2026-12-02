@@ -1,0 +1,20 @@
+{
+  "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+  "records": [
+    {
+      "job": "pilot_k50_stc_p13000",
+      "reason": "verified",
+      "reused": true
+    },
+    {
+      "job": "pilot_k10_stc_p13000",
+      "reason": "verified",
+      "reused": true
+    },
+    {
+      "job": "pilot_k05_stc_p13000",
+      "reason": "verified",
+      "reused": true
+    }
+  ]
+}

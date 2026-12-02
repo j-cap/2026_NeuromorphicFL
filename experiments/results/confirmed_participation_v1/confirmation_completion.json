@@ -1,0 +1,13 @@
+{
+  "all_fits_complete_finite": true,
+  "all_jobs_terminal": true,
+  "complete": 150,
+  "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+  "expected": 150,
+  "failed_or_missing_seed_pairs": "reported_explicitly_endpoint_effects_blocked_not_silently_dropped",
+  "numerical_failure": 0,
+  "pending": 0,
+  "phase": "confirmation",
+  "selection_or_training_in_analysis": false,
+  "verified_reused_STC_fits": 30
+}

@@ -1,0 +1,70 @@
+{
+  "elapsed_seconds_this_attempt": 0.0,
+  "evidence_origin": "verified_reuse",
+  "identity": {
+    "active_clients": 10,
+    "config_sha256": "649d817253da76168104ceaf09d5c01df250718425c3f139306896ed81c94290",
+    "confirmation_freeze_sha256": "",
+    "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+    "evaluation_scope": "validation",
+    "horizon": 300,
+    "method": "stc",
+    "partition_manifest_sha256": "564fa4e59f61675763cd24f5fc6efdb6ed0ced5d17994f547262525a86983e4e",
+    "partition_seed": 13000,
+    "phase": "pilot",
+    "schedule_sha256": "7b1ec4965bdd9a0792302ad9b2a8cf3b4e50841aec8cb6e0171ef7889d4ad996",
+    "selection_seed": 213000,
+    "test_manifest_sha256": "",
+    "train_seed": 113000
+  },
+  "reuse": {
+    "effective_config": {
+      "batch_size": 32,
+      "eval_stride": 60,
+      "init_scale": 1.0,
+      "local_lr": 0.05,
+      "local_steps": 5,
+      "regularization": 0.0005,
+      "rounds": 1800,
+      "server_gain": 2.0,
+      "server_gain_exponent": 0.0,
+      "server_gain_scale": 100.0,
+      "stc_download_fraction": 1.0,
+      "stc_upload_fraction": 1.0
+    },
+    "native_sources_and_data_sampling_functions_verified": true,
+    "original_contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+    "original_files_sha256": {
+      "experiments/results/calibrated_participation_v1/partition_p13000.json": "564fa4e59f61675763cd24f5fc6efdb6ed0ced5d17994f547262525a86983e4e",
+      "experiments/results/calibrated_participation_v1/pilot_k10_stc_p13000_history.csv": "caba1411c4c5bda08c818369cc8939039e09236131e6477672bb391faf33bc53",
+      "experiments/results/calibrated_participation_v1/pilot_k10_stc_p13000_receipt.json": "667e57e2fb1a420ff05f01884902a9fd4ece75a8c2830b81e8228ff2b3e2d0c9",
+      "experiments/results/calibrated_participation_v1/pilot_k10_stc_p13000_rounds.csv": "bba1bc1eb2fe74a108580c620d83599b46f9e828ceff67004c105eccb068ceab",
+      "experiments/results/calibrated_participation_v1/pilot_k10_stc_p13000_summary.csv": "f80f2f3a52d38c59a5c109db76f80e358ce2ff469dfae4ded457db028a56db1f",
+      "experiments/results/calibrated_participation_v1/protocol.json": "c47339521976fddc79ce586d66f5ae325f6a094b8259d1839ee86b9c52516619",
+      "experiments/results/calibrated_participation_v1/schedule_p13000.json": "1bbd9abfc871b6e0587636315d0d76c81e7bf416b225b6927db9aa39c2af1688"
+    },
+    "original_identity": {
+      "active_clients": 10,
+      "config_sha256": "b868e4e319cbed388bf158ebd76c04fc30f0ff0bef411d36282f4e95a59b4365",
+      "confirmation_freeze_sha256": "",
+      "contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+      "evaluation_scope": "validation",
+      "horizon": 300,
+      "method": "stc",
+      "partition_manifest_sha256": "564fa4e59f61675763cd24f5fc6efdb6ed0ced5d17994f547262525a86983e4e",
+      "partition_seed": 13000,
+      "phase": "pilot",
+      "schedule_sha256": "7b1ec4965bdd9a0792302ad9b2a8cf3b4e50841aec8cb6e0171ef7889d4ad996",
+      "selection_seed": 213000,
+      "test_manifest_sha256": "",
+      "train_seed": 113000
+    },
+    "runtime_verified_equal": true
+  },
+  "sha256": {
+    "history": "cb3e29e4c7f362bba72339cf1d74ef19dcc5b47409a08dd747c3f6567d6e6a46",
+    "rounds": "642857b000d6d2889112d8e18959d5a5331cdb542c438e02b210ab025e73a549",
+    "summary": "3b5aec6bf7da6690fcd202a3db2df3651f53462d3a7198236447290f7bf614ca"
+  },
+  "state": "complete"
+}

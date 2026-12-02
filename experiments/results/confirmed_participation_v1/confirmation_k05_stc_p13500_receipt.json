@@ -1,0 +1,72 @@
+{
+  "elapsed_seconds_this_attempt": 0.0,
+  "evidence_origin": "verified_reuse",
+  "identity": {
+    "active_clients": 5,
+    "config_sha256": "649d817253da76168104ceaf09d5c01df250718425c3f139306896ed81c94290",
+    "confirmation_freeze_sha256": "11f68edd642f37d8753a767421a43dc5ec626a791eaeef6e6fa1921964935f46",
+    "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+    "evaluation_scope": "test",
+    "horizon": 1800,
+    "method": "stc",
+    "partition_manifest_sha256": "d659358ac98a7f305640417389c8cac6b0aa12be0e338a7b136756d95e4b650f",
+    "partition_seed": 13500,
+    "phase": "confirmation",
+    "schedule_sha256": "435432be0f11f594a4edd753fdf3361be914acc0183f9b7957d2834297905f06",
+    "selection_seed": 213500,
+    "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+    "train_seed": 113500
+  },
+  "reuse": {
+    "effective_config": {
+      "batch_size": 32,
+      "eval_stride": 60,
+      "init_scale": 1.0,
+      "local_lr": 0.05,
+      "local_steps": 5,
+      "regularization": 0.0005,
+      "rounds": 1800,
+      "server_gain": 2.0,
+      "server_gain_exponent": 0.0,
+      "server_gain_scale": 100.0,
+      "stc_download_fraction": 1.0,
+      "stc_upload_fraction": 1.0
+    },
+    "native_sources_and_data_sampling_functions_verified": true,
+    "original_contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+    "original_files_sha256": {
+      "experiments/results/calibrated_participation_v1/confirmation_freeze.json": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13500_history.csv": "7f186115289cea00973733d5c6eb10e290285677cc444a0ad9a54574fdda6dd5",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13500_receipt.json": "871298323217959dd629dd04469360b1bfa5e32f8597c05464cc75ce22a915ba",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13500_rounds.csv": "b77cc047f78845d3b0f42b361b920c9311cc290316ad707f418e9472a55b7748",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13500_summary.csv": "7255dbd18128428e801a2f08954a390e80ee0b696ca1c000ad4b3ca6b6a2281f",
+      "experiments/results/calibrated_participation_v1/confirmation_test_manifest.json": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "experiments/results/calibrated_participation_v1/partition_p13500.json": "d659358ac98a7f305640417389c8cac6b0aa12be0e338a7b136756d95e4b650f",
+      "experiments/results/calibrated_participation_v1/protocol.json": "c47339521976fddc79ce586d66f5ae325f6a094b8259d1839ee86b9c52516619",
+      "experiments/results/calibrated_participation_v1/schedule_p13500.json": "5ff080df0f61b9b1fa0a3adce55db2353c2682f558c1b2dac00d26681e0fa6dc"
+    },
+    "original_identity": {
+      "active_clients": 5,
+      "config_sha256": "b868e4e319cbed388bf158ebd76c04fc30f0ff0bef411d36282f4e95a59b4365",
+      "confirmation_freeze_sha256": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+      "evaluation_scope": "test",
+      "horizon": 1800,
+      "method": "stc",
+      "partition_manifest_sha256": "d659358ac98a7f305640417389c8cac6b0aa12be0e338a7b136756d95e4b650f",
+      "partition_seed": 13500,
+      "phase": "confirmation",
+      "schedule_sha256": "435432be0f11f594a4edd753fdf3361be914acc0183f9b7957d2834297905f06",
+      "selection_seed": 213500,
+      "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "train_seed": 113500
+    },
+    "runtime_verified_equal": true
+  },
+  "sha256": {
+    "history": "7552eb651401184b66b1ae015d13a6980bd274d0bdc973d809fdc658f5a4c9ba",
+    "rounds": "336856fe1bc97adebf82ad3b0656dea2a3fc2d2610ea09ed7b78c8a5b4430db0",
+    "summary": "2458198256ea868ed8f32b3a92574b28dedbf30b032bfd811308c17298f71ddf"
+  },
+  "state": "complete"
+}

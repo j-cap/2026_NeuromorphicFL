@@ -1,0 +1,72 @@
+{
+  "elapsed_seconds_this_attempt": 0.0,
+  "evidence_origin": "verified_reuse",
+  "identity": {
+    "active_clients": 5,
+    "config_sha256": "649d817253da76168104ceaf09d5c01df250718425c3f139306896ed81c94290",
+    "confirmation_freeze_sha256": "11f68edd642f37d8753a767421a43dc5ec626a791eaeef6e6fa1921964935f46",
+    "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+    "evaluation_scope": "test",
+    "horizon": 1800,
+    "method": "stc",
+    "partition_manifest_sha256": "6d4d9cd0c949ae220c32d970ddafe6324e5cbfea9456d8a023e70ac759480cf4",
+    "partition_seed": 13200,
+    "phase": "confirmation",
+    "schedule_sha256": "e572f47b53232ba277be810bd504599f5c5bb4ca0e472a4f42dd6b9726714a69",
+    "selection_seed": 213200,
+    "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+    "train_seed": 113200
+  },
+  "reuse": {
+    "effective_config": {
+      "batch_size": 32,
+      "eval_stride": 60,
+      "init_scale": 1.0,
+      "local_lr": 0.05,
+      "local_steps": 5,
+      "regularization": 0.0005,
+      "rounds": 1800,
+      "server_gain": 2.0,
+      "server_gain_exponent": 0.0,
+      "server_gain_scale": 100.0,
+      "stc_download_fraction": 1.0,
+      "stc_upload_fraction": 1.0
+    },
+    "native_sources_and_data_sampling_functions_verified": true,
+    "original_contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+    "original_files_sha256": {
+      "experiments/results/calibrated_participation_v1/confirmation_freeze.json": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13200_history.csv": "3954537abcd2952c6c2ff993625d63fc67bf706ebed66bdb189f288042c0419b",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13200_receipt.json": "214a2c4a70c4b675612f1a1460ffb9bd361f6031cd0c1e39f2a29e42286c385a",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13200_rounds.csv": "15d4a728b40fe02ebd6e61de5193c94e40a0c3d2d55c9d7aa5b94338ffa9da78",
+      "experiments/results/calibrated_participation_v1/confirmation_k05_stc_p13200_summary.csv": "93fe323c69a4b538f62f58d13bf99679e4f4d607a8192234a97465579983487f",
+      "experiments/results/calibrated_participation_v1/confirmation_test_manifest.json": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "experiments/results/calibrated_participation_v1/partition_p13200.json": "6d4d9cd0c949ae220c32d970ddafe6324e5cbfea9456d8a023e70ac759480cf4",
+      "experiments/results/calibrated_participation_v1/protocol.json": "c47339521976fddc79ce586d66f5ae325f6a094b8259d1839ee86b9c52516619",
+      "experiments/results/calibrated_participation_v1/schedule_p13200.json": "d566a7e449889c4ca64edd60691e8a2d5a3614fe0ab530b498141daddf0d185c"
+    },
+    "original_identity": {
+      "active_clients": 5,
+      "config_sha256": "b868e4e319cbed388bf158ebd76c04fc30f0ff0bef411d36282f4e95a59b4365",
+      "confirmation_freeze_sha256": "9f8bbc3be81845ad65e8a7024a1694ad0cb03fd411ef56a6814c87c6341af3c7",
+      "contract_sha256": "5549ead3970cb21c4f3b363b11ea64436dca6e3562a070822341e24d197e3a35",
+      "evaluation_scope": "test",
+      "horizon": 1800,
+      "method": "stc",
+      "partition_manifest_sha256": "6d4d9cd0c949ae220c32d970ddafe6324e5cbfea9456d8a023e70ac759480cf4",
+      "partition_seed": 13200,
+      "phase": "confirmation",
+      "schedule_sha256": "e572f47b53232ba277be810bd504599f5c5bb4ca0e472a4f42dd6b9726714a69",
+      "selection_seed": 213200,
+      "test_manifest_sha256": "5946dccb336cc5dd38a6cd7097c5ed222f07a51edd3ea321713f84e509649a37",
+      "train_seed": 113200
+    },
+    "runtime_verified_equal": true
+  },
+  "sha256": {
+    "history": "1c6742ea7acfd6a5c4a717231df2674dcbb7bd5611ac3943cd2ecb61bbb8e770",
+    "rounds": "dca2d36cc977342f3f095479deaebb96bcaa14dac72d0c8be85a864d089a146e",
+    "summary": "53013f28f05c7d68a49b0df789ff1f36c08b07c1d188f5193a9e38c53251e9fb"
+  },
+  "state": "complete"
+}

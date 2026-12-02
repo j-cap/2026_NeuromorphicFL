@@ -1,0 +1,618 @@
+{
+  "contract_sha256": "497c91add8c4cd88cd7c3a56760bb3e5f801db3ac6949edcb94d1a7cc411556c",
+  "dataset_images_loaded_or_model_evaluation_run": false,
+  "derived_csv_sha256": {
+    "coverage": "ec375b92bca5c64fcea7f5703729ff94345b32cd3ca6c34d171e9984142296a9",
+    "endpoint_summary": "98e85ae2eb51adf53a07a5b2cf0c5bccfd1f7d3e2c327de4802cc7f58dd8c917",
+    "history": "c557abe4340ab634a25059f1dba554327ecac7abea764ea36f8b6a601eee51f7",
+    "paired_endpoints": "f20689412223f8428885e911dd6d8302e718194f0ea201119166386a7ae4c140",
+    "paired_targets": "6d941184b913f10ee5c2753818009daac88197cc0bdea082f6def89a74ca2220",
+    "runs": "27d351e47791403f904ba497fef8ce6b3c7f53912e15aa55c934fc93f34f88fc",
+    "target_crossings": "c9e90f5670a45145813452c54ab6fbf85ad1e5d21029d6fe5d6a294e891420c2"
+  },
+  "evaluation_scope_read_from_result_files": "test",
+  "original_receipts": {
+    "confirmation_k05_dense_p13100": {
+      "receipt": "449d47ed506fa600bf68c89154ca4987b002edce6c90f2c4221c2fbebd429b5a",
+      "state": "complete"
+    },
+    "confirmation_k05_dense_p13200": {
+      "receipt": "54506c71a53d20b859222d01c758c683df81fa8a3011cd476d33f1c465943730",
+      "state": "complete"
+    },
+    "confirmation_k05_dense_p13300": {
+      "receipt": "a79b784cd754687cf150072ef8f3019dbc0933bb34b47143e9c2eaa710b431c9",
+      "state": "complete"
+    },
+    "confirmation_k05_dense_p13400": {
+      "receipt": "31dc7c494c6a693f9ee19f3404758b0b27e1150e6b896944a70aad535f83fb49",
+      "state": "complete"
+    },
+    "confirmation_k05_dense_p13500": {
+      "receipt": "851f4e742e8acfba7fc87a4566355518d81b706313c1cb0c676b8711aef7beeb",
+      "state": "complete"
+    },
+    "confirmation_k05_dense_p13600": {
+      "receipt": "65276eb4a13531534f42edd460f0e5ba814532c7ef8ef337e6dc704906290964",
+      "state": "complete"
+    },
+    "confirmation_k05_dense_p13700": {
+      "receipt": "4f5b4804f70ff5b005201b9f955bb658414853d3b8cdd20e6d215c9248ef2a48",
+      "state": "complete"
+    },
+    "confirmation_k05_dense_p13800": {
+      "receipt": "ec9df557dbdde2a70485494770d94ea1813ba2c083266b3bbf1a5773f7660d26",
+      "state": "complete"
+    },
+    "confirmation_k05_dense_p13900": {
+      "receipt": "9c912ffd34d2bdf138d98347b14b1179762a58966d732a35e5cbe62ebd18fb8f",
+      "state": "complete"
+    },
+    "confirmation_k05_dense_p14000": {
+      "receipt": "a8ec9d0c74190c1fb6f5ed4f4cc6cfc68edfe6c2f367b6a0a20b65699ecf9793",
+      "state": "complete"
+    },
+    "confirmation_k05_ef_topk_p13100": {
+      "receipt": "736d02cca3dbd76be60e8acfec082e8888307a5f3766498a659fac4f490714a0",
+      "state": "complete"
+    },
+    "confirmation_k05_ef_topk_p13200": {
+      "receipt": "20f99bde1fae8091d3af05667d19d2d7efa85a09a237a6bc02af9ee5c2e77e6f",
+      "state": "complete"
+    },
+    "confirmation_k05_ef_topk_p13300": {
+      "receipt": "d0b3e699d2e2b498ab907a82f350b30d926697334e59d511f8498574a1158711",
+      "state": "complete"
+    },
+    "confirmation_k05_ef_topk_p13400": {
+      "receipt": "b8fe9ebcf62466a16e7d0a1cf00de93b9ee1625a479c07b7025a4688cd74d08a",
+      "state": "complete"
+    },
+    "confirmation_k05_ef_topk_p13500": {
+      "receipt": "c0395b18fd7cad1177a3fabfacea121b7736b9c4c9211fc3e876c97a8a080dd5",
+      "state": "complete"
+    },
+    "confirmation_k05_ef_topk_p13600": {
+      "receipt": "1c385d5e488390189d92fa26a713d0ab477e41853732b1921f73607f3586c5b4",
+      "state": "complete"
+    },
+    "confirmation_k05_ef_topk_p13700": {
+      "receipt": "19cb88e2a9fee92394e0fe1902c209db48ba00b146127332c9794c4b73c99965",
+      "state": "complete"
+    },
+    "confirmation_k05_ef_topk_p13800": {
+      "receipt": "5442cdb94a15e43b534246e457b9aa310a120811aab830127aff5fd69bc331c0",
+      "state": "complete"
+    },
+    "confirmation_k05_ef_topk_p13900": {
+      "receipt": "af806480f7ddbdf1d391dca6eeef2548899b858724e8d7b6c3150b990a2c6cf3",
+      "state": "complete"
+    },
+    "confirmation_k05_ef_topk_p14000": {
+      "receipt": "44ca2d38948eb73a1ead3ff3f54a864db833d1e9143772aa50cd557a27c5bfc8",
+      "state": "complete"
+    },
+    "confirmation_k05_event_p13100": {
+      "receipt": "a0eb9a6ac01d803ea88f8ce752ba13e6916bc1b8fb7f2564a0d6b7392012932d",
+      "state": "complete"
+    },
+    "confirmation_k05_event_p13200": {
+      "receipt": "d34b8c040c77e8c307b3bd03e8884d4c5540d14c0a59c32523d3b10dd05ff138",
+      "state": "complete"
+    },
+    "confirmation_k05_event_p13300": {
+      "receipt": "50781cdecbee333207bf2f7acf0e3b4d152b7426587322937d94fff4ff5a9543",
+      "state": "complete"
+    },
+    "confirmation_k05_event_p13400": {
+      "receipt": "f376523656a4dca596554338a2f1a4df1421342af078343e239605363e455f03",
+      "state": "complete"
+    },
+    "confirmation_k05_event_p13500": {
+      "receipt": "b1726110ffa3541788d1ba1362aa6c5151e082cdf7defae572ae5cfb52e86360",
+      "state": "complete"
+    },
+    "confirmation_k05_event_p13600": {
+      "receipt": "a461c4425545fde2b70f90462d4db1ae8f317a278cb43b6a3d1d3189155b3a9f",
+      "state": "complete"
+    },
+    "confirmation_k05_event_p13700": {
+      "receipt": "a291fd4c34ba1feb6bd52cb06c453b480ac30363c6b6e417c3584fd21d81f07b",
+      "state": "complete"
+    },
+    "confirmation_k05_event_p13800": {
+      "receipt": "8ab4b1a768a3b74ae2dccc26a5326bcd60c7eb1ea4b5c4695c159bea3a9791fc",
+      "state": "complete"
+    },
+    "confirmation_k05_event_p13900": {
+      "receipt": "fae9a2bc78f96fd9edab8c294a8e7d75ec0ecc5dab68a9bd4cdda2ed6baf180b",
+      "state": "complete"
+    },
+    "confirmation_k05_event_p14000": {
+      "receipt": "0b9f3b653d16f929c212471c1eaa2fa2a5ead4ab9e2d92f9bf6c22bdda3ac895",
+      "state": "complete"
+    },
+    "confirmation_k05_stc_p13100": {
+      "receipt": "f2e5b34d72e6e35958aee3262b9f8589b12eedb0c203e628ceb9d57ed127f4c9",
+      "state": "complete"
+    },
+    "confirmation_k05_stc_p13200": {
+      "receipt": "5e4316ed7518380e0349be066882c6581bf6e27e22bc876b1eeabc36eeedd39e",
+      "state": "complete"
+    },
+    "confirmation_k05_stc_p13300": {
+      "receipt": "583d1c2ef5dd01a7d027f4b503cb44310c51adf4f9689f826f1e04363244aaa2",
+      "state": "complete"
+    },
+    "confirmation_k05_stc_p13400": {
+      "receipt": "6d6b275f385caa01f0cba64801addb2e82490b4b81cdebc9985e33e633cbf8c7",
+      "state": "complete"
+    },
+    "confirmation_k05_stc_p13500": {
+      "receipt": "e1d95b1444fde929ffdcefb2a796e246ee6c5010ff984973f73ed3fde9a4a1bd",
+      "state": "complete"
+    },
+    "confirmation_k05_stc_p13600": {
+      "receipt": "246a58ca50bff819f5d2fdc35b587f846f49892547dccdf33f3786657c298ecf",
+      "state": "complete"
+    },
+    "confirmation_k05_stc_p13700": {
+      "receipt": "b64a41fef75f649e073b93aaaba0722f02d061bd81251431eccafc3af0c9a31e",
+      "state": "complete"
+    },
+    "confirmation_k05_stc_p13800": {
+      "receipt": "72cc45ba1eadb2f9b46b3bdd26abdb6e9f3ce7516fcd55c02e4473a4d7bbe525",
+      "state": "complete"
+    },
+    "confirmation_k05_stc_p13900": {
+      "receipt": "e885e000c6573e94aa3d5aa1c5d14ab3e64fc50ebb6d8cb35fe9c4ad58301a8a",
+      "state": "complete"
+    },
+    "confirmation_k05_stc_p14000": {
+      "receipt": "3d861948e9e9f044ef8b7a0b166cc0881c342c18d9cc123d4c2cf3ce65ee96e4",
+      "state": "complete"
+    },
+    "confirmation_k05_strom_p13100": {
+      "receipt": "6bcebf7dd561d173414201d6d73aada93bcbb7f38b14d80812033f23ae598db0",
+      "state": "complete"
+    },
+    "confirmation_k05_strom_p13200": {
+      "receipt": "b9eb409d0043e94cb0940f12f675f6cef9af1e89b808b929eaf1803dc8a6f2df",
+      "state": "complete"
+    },
+    "confirmation_k05_strom_p13300": {
+      "receipt": "1bc8193f304e4fd62bbed47148450c7163a2e3be9c46552b5833b102cd934dd2",
+      "state": "complete"
+    },
+    "confirmation_k05_strom_p13400": {
+      "receipt": "7f76112fad4f5e4023acce218d38e8c9b9bc463319f52f55d5544c43bd30f7a3",
+      "state": "complete"
+    },
+    "confirmation_k05_strom_p13500": {
+      "receipt": "8ee2226bf7f4a1998285585e5d25c3269b96302f5f449a77fa9369bf89ccfbec",
+      "state": "complete"
+    },
+    "confirmation_k05_strom_p13600": {
+      "receipt": "437f2df194fca92fafad1ed71738e6d80c8a10d42de75fb823eb05180b1b1d34",
+      "state": "complete"
+    },
+    "confirmation_k05_strom_p13700": {
+      "receipt": "5d976615cd4a1cf30091d24990609e4dcdede948d943040416a5db12ad88b232",
+      "state": "complete"
+    },
+    "confirmation_k05_strom_p13800": {
+      "receipt": "9625f24ba069358d0fa9c4e261d61bb63f3444001d0360e8393f90d7a6d22576",
+      "state": "complete"
+    },
+    "confirmation_k05_strom_p13900": {
+      "receipt": "2a26f964ed7bd1bd9c66e71b0aa2fb183d1ac7ed7a488d648bf85b2260ad0d30",
+      "state": "complete"
+    },
+    "confirmation_k05_strom_p14000": {
+      "receipt": "f91d11840352979b4480500b81f1b436473f1e40a271cd03e1dfe9b9f51b5f38",
+      "state": "complete"
+    },
+    "confirmation_k10_dense_p13100": {
+      "receipt": "013e7e5883491d042bf3458c722a813c592392ea3f30df9ea132c804b2f8fdc9",
+      "state": "complete"
+    },
+    "confirmation_k10_dense_p13200": {
+      "receipt": "0a2bf8fdaa85191b54e1fdba186bd01dacb2a6b4fbf54000de721c9fe7136561",
+      "state": "complete"
+    },
+    "confirmation_k10_dense_p13300": {
+      "receipt": "d639af01d2803454d1d3ca3dbc67ff717a3d4a632ae060a649a42f194e8a78cc",
+      "state": "complete"
+    },
+    "confirmation_k10_dense_p13400": {
+      "receipt": "fe41b06d75f573d085025ef11625ca5c95b88c8f20dbd309086752ca105194f3",
+      "state": "complete"
+    },
+    "confirmation_k10_dense_p13500": {
+      "receipt": "fe5876aa63eef5344f91512563d5eeb988fc4c80ba8872aa65b8eb5f3053fc3c",
+      "state": "complete"
+    },
+    "confirmation_k10_dense_p13600": {
+      "receipt": "11492551cd9bb45a309f857e9bbfefeed2e0c96ac13d03cce89b063c89ac873e",
+      "state": "complete"
+    },
+    "confirmation_k10_dense_p13700": {
+      "receipt": "e73ca8de7634a639cb6a5d2d744c6e527061178ead473e89d8f85a45af05e408",
+      "state": "complete"
+    },
+    "confirmation_k10_dense_p13800": {
+      "receipt": "d75abeda2172c5dc618dfd66c65c380070bc072571c6d818d328552a5c827263",
+      "state": "complete"
+    },
+    "confirmation_k10_dense_p13900": {
+      "receipt": "af6da4e8aca34c8ca277f8be916bcf00fddb6f2587b45fab0d5c56c2727bd65f",
+      "state": "complete"
+    },
+    "confirmation_k10_dense_p14000": {
+      "receipt": "2dab4a41ba275d5a11d7c3e779f520e563a65c82b26991f7e4a3c86e254e5bc1",
+      "state": "complete"
+    },
+    "confirmation_k10_ef_topk_p13100": {
+      "receipt": "90711619d99d41fb830ffc6cee201d7d3368158603565eceae92d841e0d70b9e",
+      "state": "complete"
+    },
+    "confirmation_k10_ef_topk_p13200": {
+      "receipt": "3841ebfdab09e4477445eafe10916bdf9118aab59590e005a9ec1e36e78fc600",
+      "state": "complete"
+    },
+    "confirmation_k10_ef_topk_p13300": {
+      "receipt": "36d98bad7954a15c767f77a3c8ffe54f34da394650da3fe9b8a17d574eb7a9eb",
+      "state": "complete"
+    },
+    "confirmation_k10_ef_topk_p13400": {
+      "receipt": "1e3383b002ba8871d46c779d8e9fc80b3b17c2b461b2ffdd780ecd5bb8094e0e",
+      "state": "complete"
+    },
+    "confirmation_k10_ef_topk_p13500": {
+      "receipt": "be9cb9f3ed2b483343450d5770f1ec1412f26a0a839e70a6dd1ada955d1d0c4b",
+      "state": "complete"
+    },
+    "confirmation_k10_ef_topk_p13600": {
+      "receipt": "855b97b41db0075ee623573c51b7fb0ad83b415d7d8e245f0ec2eace84bb5f1c",
+      "state": "complete"
+    },
+    "confirmation_k10_ef_topk_p13700": {
+      "receipt": "41a281fb79f668be4c0aa88efb2e9310d3ad9a3ce8207be096c3fc969fd3dc93",
+      "state": "complete"
+    },
+    "confirmation_k10_ef_topk_p13800": {
+      "receipt": "c0ca94844ee99c427f97045899a2ad1d05f36b2e393ede05b61bf045e96fdea2",
+      "state": "complete"
+    },
+    "confirmation_k10_ef_topk_p13900": {
+      "receipt": "6ce1d7dc3a5ca4ae4be87aee3cd79bb6da050ea57f8c1cb8ee253fd6804286e5",
+      "state": "complete"
+    },
+    "confirmation_k10_ef_topk_p14000": {
+      "receipt": "bfd9dfbf1492fb29b86a1da82a5774020e3ce8586128112f9f47734647a2b771",
+      "state": "complete"
+    },
+    "confirmation_k10_event_p13100": {
+      "receipt": "8f38b207c748084c60d261f2507736b7e690e6f8bd6f2f8b71f9140e28456206",
+      "state": "complete"
+    },
+    "confirmation_k10_event_p13200": {
+      "receipt": "fbc3de0b6b5485eca1be0e771eea385607c9bd68e5f490d0502499b1f921b0a1",
+      "state": "complete"
+    },
+    "confirmation_k10_event_p13300": {
+      "receipt": "065a6ac8c0a08129daeb796f8c9a9a45ef7f4fa49db7be1e7b1e24b220587764",
+      "state": "complete"
+    },
+    "confirmation_k10_event_p13400": {
+      "receipt": "1ebfa66f435c81e50f23424c673596976f0032d9df9af138cc0f15d37edf81d6",
+      "state": "complete"
+    },
+    "confirmation_k10_event_p13500": {
+      "receipt": "ee59b5df35e479323fe30f3f69ae65ca22dfc21232f3855b87748c118f2af204",
+      "state": "complete"
+    },
+    "confirmation_k10_event_p13600": {
+      "receipt": "8f01d09f4d7c03dd2157648195d644ca32db3c8b4cbaa70ee32cb895fa30a99f",
+      "state": "complete"
+    },
+    "confirmation_k10_event_p13700": {
+      "receipt": "4b52c1ec77b5a7601d39c08b5cc4369e35437805f6807ebcfb50e4c08cb97017",
+      "state": "complete"
+    },
+    "confirmation_k10_event_p13800": {
+      "receipt": "c308883cf0adfcfd85a41b1cd9dbf85a45304b59e496c6a78bb661b1e982476a",
+      "state": "complete"
+    },
+    "confirmation_k10_event_p13900": {
+      "receipt": "bba4582367a0b401bbe4c86b2b26c82ee887c3abe8eedff9a3e135c60b8aeb89",
+      "state": "complete"
+    },
+    "confirmation_k10_event_p14000": {
+      "receipt": "d84b5b6688e0bf1e9bc0b8812fedb9fbf4565f8b517f1dac9c1fef19f46bdca0",
+      "state": "complete"
+    },
+    "confirmation_k10_stc_p13100": {
+      "receipt": "137e0a20146389d3a3d96bf1c15d96ae4831957a943714d4d84dcb46767f2c08",
+      "state": "complete"
+    },
+    "confirmation_k10_stc_p13200": {
+      "receipt": "b721039f4b753a1a74001dbd909bb91c253e0d75fb0ccc66f54674327f764136",
+      "state": "complete"
+    },
+    "confirmation_k10_stc_p13300": {
+      "receipt": "0223acab28553025c096c805157e6cf37b9f0c84d61b54910506db1846f6ae5a",
+      "state": "complete"
+    },
+    "confirmation_k10_stc_p13400": {
+      "receipt": "0c493b54cd9a56b98ac1e4efd34c781c1f49805e1c3f74fac34804d6bc6650de",
+      "state": "complete"
+    },
+    "confirmation_k10_stc_p13500": {
+      "receipt": "6cc800cd660571934e5960a3b4db7eb440bf07da00fb5e726597f34d9f0cea54",
+      "state": "complete"
+    },
+    "confirmation_k10_stc_p13600": {
+      "receipt": "c991b7200897691d0d00f6b66ee0679b014b8186e88f9e70de197f9c6fc31488",
+      "state": "complete"
+    },
+    "confirmation_k10_stc_p13700": {
+      "receipt": "c920f96f3e096405846d223568649fd1b78a9cc8870d4f8011d39ac8cdfbe49e",
+      "state": "complete"
+    },
+    "confirmation_k10_stc_p13800": {
+      "receipt": "aef2a0c584e932c72e26af54cf7401159b887a5d839d6d71eb62b949b204ea3b",
+      "state": "complete"
+    },
+    "confirmation_k10_stc_p13900": {
+      "receipt": "3d7a46656fa4afa2cffa36ee40bfa393862ec7f3ebcfeba1c0b78a193bb637db",
+      "state": "complete"
+    },
+    "confirmation_k10_stc_p14000": {
+      "receipt": "fcbde3e3f954848b675f07f676282d902aef3d59cbf741f304a0721e57e18454",
+      "state": "complete"
+    },
+    "confirmation_k10_strom_p13100": {
+      "receipt": "71c80b300a0d7d677df9063d1edcfc33305255d19d62ab892b05de3418fe6fd6",
+      "state": "complete"
+    },
+    "confirmation_k10_strom_p13200": {
+      "receipt": "eecab441e0562d4355dfc2b21601dc6b1c9bb2d8394b7c48f1a899b67d582b57",
+      "state": "complete"
+    },
+    "confirmation_k10_strom_p13300": {
+      "receipt": "0d58daefcdcfdf98af551f9cb7299e9f48616c7d7d276a6e523cb66f66072a98",
+      "state": "complete"
+    },
+    "confirmation_k10_strom_p13400": {
+      "receipt": "da4f0fd3a2f255631391a648bc2a0e1ecfc913d622b427a6375f3bda5d8ad162",
+      "state": "complete"
+    },
+    "confirmation_k10_strom_p13500": {
+      "receipt": "00844c1826c313a2e42e345ea9fe6f405c9eadd167a03257220e5788545a9257",
+      "state": "complete"
+    },
+    "confirmation_k10_strom_p13600": {
+      "receipt": "4af52194d99c2fddcb4800d5d44573df52d173f0ddf11dd25fcd298c8b615fae",
+      "state": "complete"
+    },
+    "confirmation_k10_strom_p13700": {
+      "receipt": "eba7c2c14643cc4cede8eae81865490cca7aa31aca30f0c765801f83980d31dc",
+      "state": "complete"
+    },
+    "confirmation_k10_strom_p13800": {
+      "receipt": "e9262ae0d37ca4ce60c027daa7bdf72a0131345dd713f7361d36b5f10291a63b",
+      "state": "complete"
+    },
+    "confirmation_k10_strom_p13900": {
+      "receipt": "aa813c51a30a50367ff657e16cbc3f55f64502e771ad14ad74d93b85897c791a",
+      "state": "complete"
+    },
+    "confirmation_k10_strom_p14000": {
+      "receipt": "7959722e2d1790ab47da7e0984c9d95fde49e96676ade3d29249eba4f8ff2ca5",
+      "state": "complete"
+    },
+    "confirmation_k50_dense_p13100": {
+      "receipt": "34b521a2351d6ea5346c15726784f325e20c62b969118d7bb2621d3546ba8638",
+      "state": "complete"
+    },
+    "confirmation_k50_dense_p13200": {
+      "receipt": "630de223db378716a44da2819e535b2298258347f51175164dc21ad60b192a79",
+      "state": "complete"
+    },
+    "confirmation_k50_dense_p13300": {
+      "receipt": "07bd01f0c4f2c0d835af4de21b372f247e112b3bb64697d1a4c41deb3fd0cad4",
+      "state": "complete"
+    },
+    "confirmation_k50_dense_p13400": {
+      "receipt": "b61284cc403f92e050cb00dc88ad1a58c29d24762eba3b46b5c9ba30f2713c36",
+      "state": "complete"
+    },
+    "confirmation_k50_dense_p13500": {
+      "receipt": "6279d5621b8b2e727c382235db18fcfc917de03f4093d4d71f9588ae496dfa9b",
+      "state": "complete"
+    },
+    "confirmation_k50_dense_p13600": {
+      "receipt": "1ea221e5957d51e81a550dc90639e1df12e880dad4f70f50c0ec48cdcfc6f0b4",
+      "state": "complete"
+    },
+    "confirmation_k50_dense_p13700": {
+      "receipt": "2039033f6fb84171677477a5f72a668060d76200d9e62a51f400970e3c63dd3b",
+      "state": "complete"
+    },
+    "confirmation_k50_dense_p13800": {
+      "receipt": "05da8a14fc1a35a2f464ade94b8aacf35fb9ba821930efbc702ccad0d30ef9df",
+      "state": "complete"
+    },
+    "confirmation_k50_dense_p13900": {
+      "receipt": "8e94a32f4c8762526561a07260a51456d436559c07d2084fc9f996635b0bb826",
+      "state": "complete"
+    },
+    "confirmation_k50_dense_p14000": {
+      "receipt": "8eedfac1ecbea7969f0158fc9c4ed6d4cc96229465f0ef12c2a93f56865ce7a3",
+      "state": "complete"
+    },
+    "confirmation_k50_ef_topk_p13100": {
+      "receipt": "02a283e078c026edf7ff367734e1c9f5700f533b1d96ad8b44e03bd3a0abd2e5",
+      "state": "complete"
+    },
+    "confirmation_k50_ef_topk_p13200": {
+      "receipt": "b47f7b5b71e03f00079532f8a062d9053bc1beca02328294244464594aa12596",
+      "state": "complete"
+    },
+    "confirmation_k50_ef_topk_p13300": {
+      "receipt": "e5a86c9f4a30dca4bca5b6a8022579f68edb1641e3e3b0856fd3d639d9fd576b",
+      "state": "complete"
+    },
+    "confirmation_k50_ef_topk_p13400": {
+      "receipt": "e5be88c622ab442a36b062b9db1a5e7cf265ae2faa49b03acce6a06a13352119",
+      "state": "complete"
+    },
+    "confirmation_k50_ef_topk_p13500": {
+      "receipt": "7fbddf85ef0d4194515f48f35e491625dd948f42977732d46354cb4fdaf5541c",
+      "state": "complete"
+    },
+    "confirmation_k50_ef_topk_p13600": {
+      "receipt": "ca1228bf2ce23dc7ab835832b9b28b2ffebc527a1f6ad9e7a2e9a96c8af39522",
+      "state": "complete"
+    },
+    "confirmation_k50_ef_topk_p13700": {
+      "receipt": "c7c04c0e8dbe6d83171d3807dd5efadc274f8a0c491e46a8f6023a684b7e6526",
+      "state": "complete"
+    },
+    "confirmation_k50_ef_topk_p13800": {
+      "receipt": "0600407e48ecc50acf4df6ebd45e8b86f44f459fd9079cf060afc2ec98838644",
+      "state": "complete"
+    },
+    "confirmation_k50_ef_topk_p13900": {
+      "receipt": "78709bd2625049b30cbe38bf924fb9e148435e9c4546686b4590bd52b0e3d533",
+      "state": "complete"
+    },
+    "confirmation_k50_ef_topk_p14000": {
+      "receipt": "11d7a51fffe9f314f7615fbf6e37b000b3ce394d09cb54a3929db18abb710bad",
+      "state": "complete"
+    },
+    "confirmation_k50_event_p13100": {
+      "receipt": "5855b1b0cb605d03f663bcea0b61151be43c6fc6c8b403f2d3dbb5d838654e1b",
+      "state": "complete"
+    },
+    "confirmation_k50_event_p13200": {
+      "receipt": "d77789d870da8cef5c42a3f30c77df88d400c83e590aea101f5cdcd09c08c3cb",
+      "state": "complete"
+    },
+    "confirmation_k50_event_p13300": {
+      "receipt": "9c162941e75c8b6db3d679b728861c71de60b06ad219abc1ffb1d423844fb386",
+      "state": "complete"
+    },
+    "confirmation_k50_event_p13400": {
+      "receipt": "bcceba9b1010f604f3b2cb3ab501ff81bde0667e2b3372bda353fd4d5f1bd949",
+      "state": "complete"
+    },
+    "confirmation_k50_event_p13500": {
+      "receipt": "1eb2cc417b0712db4ac7df21232f301bfbd420aae4c739938312d69dcb7c2376",
+      "state": "complete"
+    },
+    "confirmation_k50_event_p13600": {
+      "receipt": "614229628b217010765c212a103733825a4e86c1b6bf380474f7e5c0c279e21a",
+      "state": "complete"
+    },
+    "confirmation_k50_event_p13700": {
+      "receipt": "5903149c0c04db60fec7113cce36f804a45b885be9740d43ae6b28b191c026fc",
+      "state": "complete"
+    },
+    "confirmation_k50_event_p13800": {
+      "receipt": "98529a30d0b640c8793395281e216b58fa2d69eefebbfc24d74ae1c886d59c27",
+      "state": "complete"
+    },
+    "confirmation_k50_event_p13900": {
+      "receipt": "ee529fe573ff3f7341900d4ad7f771e41b85cb261a8b8673dce8c6e4a185400d",
+      "state": "complete"
+    },
+    "confirmation_k50_event_p14000": {
+      "receipt": "8acc4305cce3eaa99abc392aa544a7c4cece53dbcbc4abf262448864d1807a06",
+      "state": "complete"
+    },
+    "confirmation_k50_stc_p13100": {
+      "receipt": "4e8a096bf564d907a6343ea1fed02025d2ae936895b6dcae373fed11b4737356",
+      "state": "complete"
+    },
+    "confirmation_k50_stc_p13200": {
+      "receipt": "f5f71b21e2a1ef5608cb67999f5cf1553a2da03d98095b022822341f3d7eed0d",
+      "state": "complete"
+    },
+    "confirmation_k50_stc_p13300": {
+      "receipt": "69f30401322f6c1a38b72d97f1519c80aba18902078a34afaa10e979ec6ca829",
+      "state": "complete"
+    },
+    "confirmation_k50_stc_p13400": {
+      "receipt": "be9afc406bc4555cb03bc16f9f4423567c4d20c6873f8987bb861552322533d1",
+      "state": "complete"
+    },
+    "confirmation_k50_stc_p13500": {
+      "receipt": "4f3089685aa006c89e5aa32f13bdf4fa031390a9ddeb96b9a6b306c3e0cf460c",
+      "state": "complete"
+    },
+    "confirmation_k50_stc_p13600": {
+      "receipt": "d8a7c425332dbd9053eb607422351948b8fb2862b58c3f46f91fe91f9a5ab6da",
+      "state": "complete"
+    },
+    "confirmation_k50_stc_p13700": {
+      "receipt": "87fdd416e93da68edb83d5a98cde0ebb926f5ef1390c6c163822f59cfed563fe",
+      "state": "complete"
+    },
+    "confirmation_k50_stc_p13800": {
+      "receipt": "676e9a2a2438d7c6a65a0890349e488513beca1a428affa4eec28fc2a41ba625",
+      "state": "complete"
+    },
+    "confirmation_k50_stc_p13900": {
+      "receipt": "964c07e90b18285ee5e3c00ee84b6a5dffb6e5254a81e31a62d729abeadd293f",
+      "state": "complete"
+    },
+    "confirmation_k50_stc_p14000": {
+      "receipt": "0996fab969f518c32fccbb886c13cf45a862bda16da3f9acc9804df56566bcf6",
+      "state": "complete"
+    },
+    "confirmation_k50_strom_p13100": {
+      "receipt": "07f0913589f0c9e7f70a4a85e47dbfb60ac94dce99e4aae0f05b30dee1c69c99",
+      "state": "complete"
+    },
+    "confirmation_k50_strom_p13200": {
+      "receipt": "b2515b28725621d01a9b7d58a27c6267852469533ae5c01ad2bc24a9c090c6d1",
+      "state": "complete"
+    },
+    "confirmation_k50_strom_p13300": {
+      "receipt": "21f34f4a7fb444a3cbbd82ddd911c2986cb513b9fe825d86559d6f3717306da9",
+      "state": "complete"
+    },
+    "confirmation_k50_strom_p13400": {
+      "receipt": "ec80ed5d2b52d723fd82951ffa8e6466bb6f823b522c3f321cbccdb40911d1cd",
+      "state": "complete"
+    },
+    "confirmation_k50_strom_p13500": {
+      "receipt": "0898372efba6bff0722e63f25e4fe97210e40b5d9fd0408eb1ca9a6903f7049d",
+      "state": "complete"
+    },
+    "confirmation_k50_strom_p13600": {
+      "receipt": "00700b019b74df1eb6e403148bd77b42cc36025b594b4b24f12eba0a8b33e2a1",
+      "state": "complete"
+    },
+    "confirmation_k50_strom_p13700": {
+      "receipt": "f5cff557671ab883998d62f61b82f0496b03a5fdaa1de034fbc95828cbc0bf0c",
+      "state": "complete"
+    },
+    "confirmation_k50_strom_p13800": {
+      "receipt": "be213bdea2288f4e58bb8330e8cbcff4dc4ff45a8c2d38e48aa4921772c2b66f",
+      "state": "complete"
+    },
+    "confirmation_k50_strom_p13900": {
+      "receipt": "4296e4feebf82ca8e7d3d62da0186da3054a5e9309c7445d5695c1cad82d042a",
+      "state": "complete"
+    },
+    "confirmation_k50_strom_p14000": {
+      "receipt": "ff5d384602353fab6dbcb2266f4b59b280f542340aaca2bcd8e8806ba9445a0d",
+      "state": "complete"
+    }
+  },
+  "round_fingerprints_prefixes_frames_reconstruction_and_terminal_components_verified": true,
+  "training": false
+}
